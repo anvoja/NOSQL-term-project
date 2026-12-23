@@ -1,7 +1,12 @@
 # přihlašovací údaje a lokální konfigurace
 .env
 *.env
+.env.*
 !.env.example
+keyfile
+keyfile.*
+mongo-keyfile
+*.key
 
 # Python a Jupyter
 __pycache__/
@@ -14,7 +19,15 @@ venv/
 .DS_Store
 Thumbs.db
 *.log
+*.transcript
+diagnostics*.txt
 *.tmp
+*.temp
+.tmp/
+tmp/
 *~
 .idea/
 .vscode/
+
+# místní exporty zadání
+assignment/

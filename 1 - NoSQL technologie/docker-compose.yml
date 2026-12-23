@@ -1,6 +1,302 @@
-# Celé řešení 1. části se spouští příkazem: docker compose up -d
-# Konfigurovatelné hodnoty (verze obrazů, hesla, porty, cesty) načítejte ze souboru .env.
-# Bez atributu version, verze obrazů explicitně (tag latest je zakázán),
-# healthcheck u každé databázové služby, inicializační služby přes depends_on s podmínkami.
+# MongoDB infrastructure for Part 1. Start from this directory.
+x-mongo: &mongo
+  image: "${MONGO_IMAGE:?Copy .env.example to .env}"
+  networks: [mongo]
 
-services: {}
+x-health: &health
+  test:
+    - CMD-SHELL
+    - >-
+      mongosh --quiet --norc
+      "mongodb://127.0.0.1:$${MONGO_PORT}/admin?$${MONGO_HEALTH_OPTIONS:-}serverSelectionTimeoutMS=2000"
+      --eval 'quit(db.runCommand({ping: 1}).ok === 1 ? 0 : 1)'
+  interval: 20s
+  timeout: 8s
+  start_period: 30s
+  retries: 12
+
+x-daemon: &daemon
+  <<: *mongo
+  restart: unless-stopped
+  stop_grace_period: 45s
+  healthcheck: *health
+  depends_on:
+    key-init: {condition: service_completed_successfully}
+
+x-key: &key mongo-keyfile:/run/mongo-key:ro
+x-scripts: &scripts "${MONGO_SCRIPTS_DIR:-./scripts}:/scripts:ro"
+
+x-shard-env: &shard-env
+  MONGO_PORT: "${MONGO_SHARD_PORT:-27018}"
+  MONGO_HEALTH_OPTIONS: "directConnection=true&"
+  WIREDTIGER_CACHE_GB: "${MONGO_SHARD_CACHE_GB:-0.30}"
+
+x-shard: &shard
+  <<: *daemon
+  mem_limit: "${MONGO_SHARD_MEMORY:-512m}"
+  tmpfs: [/data/configdb]
+  entrypoint: [bash, -ec]
+  command:
+    - |
+      exec /usr/local/bin/docker-entrypoint.sh mongod --shardsvr --replSet "$$REPLICA_SET" \
+        --port "$$MONGO_PORT" --bind_ip_all --dbpath /data/db \
+        --keyFile /run/mongo-key/keyfile --wiredTigerCacheSizeGB "$$WIREDTIGER_CACHE_GB"
+
+x-config: &config
+  <<: *daemon
+  mem_limit: "${MONGO_CONFIG_MEMORY:-448m}"
+  tmpfs: [/data/db]
+  environment:
+    MONGO_PORT: "${MONGO_CONFIG_PORT:-27019}"
+    MONGO_HEALTH_OPTIONS: "directConnection=true&"
+  command:
+    - mongod
+    - --configsvr
+    - --replSet
+    - csrs
+    - --port
+    - "${MONGO_CONFIG_PORT:-27019}"
+    - --bind_ip_all
+    - --dbpath
+    - /data/configdb
+    - --keyFile
+    - /run/mongo-key/keyfile
+    - --wiredTigerCacheSizeGB
+    - "${MONGO_CONFIG_CACHE_GB:-0.256}"
+
+x-client-env: &client-env
+  HOME: /tmp
+  MONGO_APP_DB: "${MONGO_APP_DB:-precast_quality}"
+  MONGO_WAIT_SECONDS: "${MONGO_WAIT_SECONDS:-150}"
+
+x-client: &client
+  image: "${MONGO_IMAGE:?Copy .env.example to .env}"
+  user: mongodb
+  restart: "no"
+  volumes: [*scripts]
+  tmpfs: [/data/db, /data/configdb]
+
+x-replica-init: &replica-init
+  <<: *client
+  mem_limit: 192m
+  entrypoint:
+    - timeout
+    - "${MONGO_INIT_TIMEOUT_SECONDS:-600}s"
+    - mongosh
+    - --quiet
+    - --norc
+    - --nodb
+    - --file
+  command: [/scripts/init/init-replica-set.js]
+
+services:
+  key-init:
+    <<: *client
+    network_mode: none
+    user: root
+    mem_limit: 96m
+    entrypoint: [bash, /scripts/init/generate-keyfile.sh]
+    command: []
+    volumes:
+      - *scripts
+      - mongo-keyfile:/run/mongo-key
+      - cfg-1-data:/state/cfg-1:ro
+      - cfg-2-data:/state/cfg-2:ro
+      - cfg-3-data:/state/cfg-3:ro
+      - shard01-1-data:/state/shard01-1:ro
+      - shard01-2-data:/state/shard01-2:ro
+      - shard01-3-data:/state/shard01-3:ro
+      - shard02-1-data:/state/shard02-1:ro
+      - shard02-2-data:/state/shard02-2:ro
+      - shard02-3-data:/state/shard02-3:ro
+      - shard03-1-data:/state/shard03-1:ro
+      - shard03-2-data:/state/shard03-2:ro
+      - shard03-3-data:/state/shard03-3:ro
+
+  cfg-1:
+    <<: *config
+    volumes: [*key, "cfg-1-data:/data/configdb"]
+  cfg-2:
+    <<: *config
+    volumes: [*key, "cfg-2-data:/data/configdb"]
+  cfg-3:
+    <<: *config
+    volumes: [*key, "cfg-3-data:/data/configdb"]
+
+  shard01-1:
+    <<: *shard
+    environment: &shard01-env {<<: *shard-env, REPLICA_SET: shard01}
+    volumes: [*key, "shard01-1-data:/data/db"]
+  shard01-2:
+    <<: *shard
+    environment: *shard01-env
+    volumes: [*key, "shard01-2-data:/data/db"]
+  shard01-3:
+    <<: *shard
+    environment: *shard01-env
+    volumes: [*key, "shard01-3-data:/data/db"]
+
+  shard02-1:
+    <<: *shard
+    environment: &shard02-env {<<: *shard-env, REPLICA_SET: shard02}
+    volumes: [*key, "shard02-1-data:/data/db"]
+  shard02-2:
+    <<: *shard
+    environment: *shard02-env
+    volumes: [*key, "shard02-2-data:/data/db"]
+  shard02-3:
+    <<: *shard
+    environment: *shard02-env
+    volumes: [*key, "shard02-3-data:/data/db"]
+
+  shard03-1:
+    <<: *shard
+    environment: &shard03-env {<<: *shard-env, REPLICA_SET: shard03}
+    volumes: [*key, "shard03-1-data:/data/db"]
+  shard03-2:
+    <<: *shard
+    environment: *shard03-env
+    volumes: [*key, "shard03-2-data:/data/db"]
+  shard03-3:
+    <<: *shard
+    environment: *shard03-env
+    volumes: [*key, "shard03-3-data:/data/db"]
+
+  init-csrs:
+    <<: *replica-init
+    network_mode: service:cfg-1
+    environment:
+      <<: *client-env
+      REPLICA_SET: csrs
+      MONGO_PORT: "${MONGO_CONFIG_PORT:-27019}"
+    depends_on:
+      cfg-1: {condition: service_healthy}
+      cfg-2: {condition: service_healthy}
+      cfg-3: {condition: service_healthy}
+
+  init-shard01:
+    <<: *replica-init
+    network_mode: service:shard01-1
+    environment:
+      <<: [*client-env, *shard01-env]
+      MONGO_SHARD_SETUP_PASSWORD: "${MONGO_SHARD01_SETUP_PASSWORD:?Missing shard01 setup password}"
+      MONGO_SHARD_MONITOR_PASSWORD: "${MONGO_SHARD01_MONITOR_PASSWORD:?Missing shard01 monitor password}"
+    depends_on:
+      shard01-1: {condition: service_healthy}
+      shard01-2: {condition: service_healthy}
+      shard01-3: {condition: service_healthy}
+
+  init-shard02:
+    <<: *replica-init
+    network_mode: service:shard02-1
+    environment:
+      <<: [*client-env, *shard02-env]
+      MONGO_SHARD_SETUP_PASSWORD: "${MONGO_SHARD02_SETUP_PASSWORD:?Missing shard02 setup password}"
+      MONGO_SHARD_MONITOR_PASSWORD: "${MONGO_SHARD02_MONITOR_PASSWORD:?Missing shard02 monitor password}"
+    depends_on:
+      shard02-1: {condition: service_healthy}
+      shard02-2: {condition: service_healthy}
+      shard02-3: {condition: service_healthy}
+
+  init-shard03:
+    <<: *replica-init
+    network_mode: service:shard03-1
+    environment:
+      <<: [*client-env, *shard03-env]
+      MONGO_SHARD_SETUP_PASSWORD: "${MONGO_SHARD03_SETUP_PASSWORD:?Missing shard03 setup password}"
+      MONGO_SHARD_MONITOR_PASSWORD: "${MONGO_SHARD03_MONITOR_PASSWORD:?Missing shard03 monitor password}"
+    depends_on:
+      shard03-1: {condition: service_healthy}
+      shard03-2: {condition: service_healthy}
+      shard03-3: {condition: service_healthy}
+
+  mongos:
+    <<: *daemon
+    user: mongodb
+    mem_limit: "${MONGOS_MEMORY:-384m}"
+    tmpfs: [/data/db, /data/configdb]
+    environment:
+      MONGO_PORT: "${MONGOS_PORT:-27017}"
+      HOME: /tmp
+    volumes: [*key]
+    command:
+      - mongos
+      - --configdb
+      - "csrs/cfg-1:${MONGO_CONFIG_PORT:-27019},cfg-2:${MONGO_CONFIG_PORT:-27019},cfg-3:${MONGO_CONFIG_PORT:-27019}"
+      - --port
+      - "${MONGOS_PORT:-27017}"
+      - --bind_ip_all
+      - --keyFile
+      - /run/mongo-key/keyfile
+    depends_on:
+      key-init: {condition: service_completed_successfully}
+      init-csrs: {condition: service_completed_successfully}
+      init-shard01: {condition: service_completed_successfully}
+      init-shard02: {condition: service_completed_successfully}
+      init-shard03: {condition: service_completed_successfully}
+
+  init-cluster:
+    <<: *client
+    network_mode: service:mongos
+    mem_limit: 320m
+    entrypoint:
+      - timeout
+      - "${MONGO_INIT_TIMEOUT_SECONDS:-600}s"
+      - mongosh
+      - --quiet
+      - --norc
+      - --nodb
+      - --file
+    command: [/scripts/init/init-cluster.js]
+    environment:
+      <<: *client-env
+      MONGOS_PORT: "${MONGOS_PORT:-27017}"
+      MONGO_SHARD_PORT: "${MONGO_SHARD_PORT:-27018}"
+      MONGO_CLUSTER_SETUP_PASSWORD: "${MONGO_CLUSTER_SETUP_PASSWORD:?Missing cluster setup password}"
+      MONGO_CLUSTER_MONITOR_PASSWORD: "${MONGO_CLUSTER_MONITOR_PASSWORD:?Missing cluster monitor password}"
+      MONGO_QUALITY_WRITER_PASSWORD: "${MONGO_QUALITY_WRITER_PASSWORD:?Missing writer password}"
+      MONGO_QUALITY_READER_PASSWORD: "${MONGO_QUALITY_READER_PASSWORD:?Missing reader password}"
+    depends_on:
+      mongos: {condition: service_healthy}
+
+  check:
+    <<: *client
+    profiles: [tools]
+    networks: [mongo]
+    mem_limit: 256m
+    entrypoint: [bash, /scripts/check.sh]
+    command: []
+    environment:
+      <<: *client-env
+      MONGOS_PORT: "${MONGOS_PORT:-27017}"
+      MONGO_CONFIG_PORT: "${MONGO_CONFIG_PORT:-27019}"
+      MONGO_SHARD_PORT: "${MONGO_SHARD_PORT:-27018}"
+      MONGO_CLUSTER_MONITOR_PASSWORD: "${MONGO_CLUSTER_MONITOR_PASSWORD:?Missing cluster monitor password}"
+      MONGO_QUALITY_WRITER_PASSWORD: "${MONGO_QUALITY_WRITER_PASSWORD:?Missing writer password}"
+      MONGO_QUALITY_READER_PASSWORD: "${MONGO_QUALITY_READER_PASSWORD:?Missing reader password}"
+      MONGO_SHARD01_MONITOR_PASSWORD: "${MONGO_SHARD01_MONITOR_PASSWORD:?Missing shard01 monitor password}"
+      MONGO_SHARD02_MONITOR_PASSWORD: "${MONGO_SHARD02_MONITOR_PASSWORD:?Missing shard02 monitor password}"
+      MONGO_SHARD03_MONITOR_PASSWORD: "${MONGO_SHARD03_MONITOR_PASSWORD:?Missing shard03 monitor password}"
+    depends_on:
+      mongos: {condition: service_healthy}
+      init-cluster: {condition: service_completed_successfully}
+
+networks:
+  mongo:
+    driver: bridge
+    internal: true
+
+volumes:
+  mongo-keyfile:
+  cfg-1-data:
+  cfg-2-data:
+  cfg-3-data:
+  shard01-1-data:
+  shard01-2-data:
+  shard01-3-data:
+  shard02-1-data:
+  shard02-2-data:
+  shard02-3-data:
+  shard03-1-data:
+  shard03-2-data:
+  shard03-3-data:

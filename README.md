@@ -1,6 +1,6 @@
 # Semestrální práce – NoSQL databáze a Elastic Stack
 
-> **Stav projektu:** přípravná fáze. Doplňte rozhodnutí a osobní údaje níže; technické konfigurace se připraví po výběru datasetů a témat.
+> Infrastruktura MongoDB v první části je implementovaná a ověřená. Aplikační data, kolekce a analytické dotazy patří do další etapy. [Popis první části](NoSQL_technologie/README.md).
 
 ## Identifikace práce
 
@@ -44,13 +44,13 @@ Tento seznam sleduje kroky, které ovlivňují obě části. Požadavky na jedno
 
 | Cesta | Obsah | Hotovo |
 |---|---|---|
-| `1 - NoSQL technologie/data/` | datové soubory, Jupyter notebook s analýzou dat a `requirements.txt` | ☐ |
-| `1 - NoSQL technologie/docker-compose.yml` | spuštění celého řešení 1. části jedním příkazem | ☐ |
-| `1 - NoSQL technologie/.env.example` | vzor konfigurace a přihlašovacích údajů | ☐ |
-| `1 - NoSQL technologie/HOWTO.md` | postup nasazení řešení | ☐ |
-| `1 - NoSQL technologie/queries.txt` | 15 netriviálních dotazů do databáze (zároveň popsaných v `README.md`) | ☐ |
-| `1 - NoSQL technologie/scripts/` | inicializační skripty a kontrolní skript (např. `check.sh`) | ☐ |
-| `1 - NoSQL technologie/README.md` | popis řešení 1. části | ☐ |
+| `NoSQL_technologie/data/` | datové soubory, Jupyter notebook s analýzou dat a `requirements.txt` | ☐ |
+| `NoSQL_technologie/docker-compose.yml` | spuštění celého řešení 1. části jedním příkazem | ☐ |
+| `NoSQL_technologie/.env.example` | vzor konfigurace a přihlašovacích údajů | ☐ |
+| `NoSQL_technologie/HOWTO.md` | postup nasazení řešení | ☐ |
+| `NoSQL_technologie/queries.txt` | 15 netriviálních dotazů do databáze (zároveň popsaných v `README.md`) | ☐ |
+| `NoSQL_technologie/scripts/` | inicializační skripty a kontrolní skript (např. `check.sh`) | ☐ |
+| `NoSQL_technologie/README.md` | popis řešení 1. části | ☐ |
 | `2 - Elastic Stack/data/` | datové soubory, Jupyter notebook s analýzou dat a `requirements.txt` | ☐ |
 | `2 - Elastic Stack/docker-compose.yml` | spuštění celého řešení 2. části jedním příkazem | ☐ |
 | `2 - Elastic Stack/.env.example` | vzor konfigurace a přihlašovacích údajů | ☐ |
@@ -67,7 +67,7 @@ Tento seznam sleduje kroky, které ovlivňují obě části. Požadavky na jedno
 Každá část se připravuje a spouští samostatně ze své složky. Před prvním spuštěním vytvořte lokální `.env` z dodaného vzoru a potom spusťte Compose:
 
 ```powershell
-Set-Location "1 - NoSQL technologie"
+Set-Location "NoSQL_technologie"
 Copy-Item .env.example .env
 docker compose up -d
 ```
