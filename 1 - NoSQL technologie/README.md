@@ -114,7 +114,7 @@ Soubory obsahují stav fiktivního závodu ke konci roku 2025, jeden dokument Mo
 | [production_records.json](data/production_records.json) | 44 667 | 11 096 521 |
 | [inspections.json](data/inspections.json) | 44 613 | 9 811 775 |
 
-Příkazy z této složky vyžadují Python 3.11 nebo novější. První příkaz instaluje připnutá data časových zón. Generátor i validátor potom běží samostatně bez clusteru.
+Příkazy z této složky používají Python. První příkaz instaluje připnuté knihovny pro notebook a data časových zón pro generátor i validátor. Ověřená verze Pythonu je 3.14.4.
 
 ```powershell
 python -m pip install -r data/requirements.txt
@@ -123,6 +123,18 @@ python data/generator/validate_data.py
 ```
 
 Validátor finální soubory přijal a při dvou spuštěních generátoru se shodovaly jejich SHA-256. Datový model popisuje formát, pravidla integrity, kontrolní součty a postup ověření. [Datový model a reprodukce](../docs/mongodb-data-model.md).
+
+### Průzkumná analýza v Jupyteru
+
+V notebooku je profil polí každého souboru, šest grafů, kontroly integrity a porovnání kandidátních polí pro shard key. Všechny čtyři vazby mají 100% shodu a 2 385 neúspěšných kontrol má odpovídající opravu. Ke konci snímku 54 výrobků čekalo na odbednění a finální kontrolu. U 42 282 běžných operací je očekávaný prázdný odkaz na vyvolávající kontrolu. Průzkum nenašel neočekávané chybějící hodnoty ani nekladné délky operací. [Notebook s uloženými výsledky](data/analyza_dat.ipynb).
+
+Ranní směna zahrnuje 86,80 % operací a 89,84 % člověkohodin. Z 44 613 kontrol vzešlo 3 080 jednotlivých vad u 2 248 výrobků. Pro návrh shard key je podstatných 14 094 různých hodnot `product_id` v každé ze dvou navazujících kolekcí. Naproti tomu `inspections.result` má tři hodnoty a na `PASSED` připadá 94,49 % kontrol.
+
+Po instalaci závislostí výše lze z této složky zopakovat průzkum v čerstvém jádře příkazem níže. Ověření na Windows s Pythonem 3.14.4 a nbconvert 7.16.6 uložilo výstupy všech 25 kódových buněk. SHA-256 všech tří vstupů před a po běhu se shodovaly. Notebook čte lokální soubory a lze jej provozovat samostatně bez MongoDB i Dockeru.
+
+```powershell
+python -m nbconvert --to notebook --execute --inplace --ExecutePreprocessor.record_timing=False data/analyza_dat.ipynb
+```
 
 ## Dotazy
 
@@ -143,6 +155,7 @@ Při zpracování první části jsem využila nástroje OpenAI ChatGPT a Codex.
 - Běhová zkouška odhalila nepodporované `await` na nejvyšší úrovni souborů pro `mongosh`, pasivní členy v `hello.passives` a chybu při zpracování adresy z `listShards`. Oprávnění lokálních správců zůstala v databázi `admin` daného shardu. Globální `cluster_setup` používá `userAdminAnyDatabase`, protože musí přidělit role také v `precast_quality`.
 - V datové etapě jsem využila Codex při rozpracování tříkolekčního modelu, tvorbě generátoru, nezávislého validátoru a plánu dotazů. Codex ověřil opakované generování a reakci validátoru na záměrné chyby v kopiích dat.
 - První test generátoru vykázal 73,783 % využití stolů. Po zvýšení počtu plánovaných stolů ze 52 na 54, posílení ranního obsazení bednění a výztuže a úpravě časového rozvržení simulace dosáhla 81,686 %. Při ověřování na Windows se také projevila chyba přístupu k dočasnému adresáři. Generátor nyní připraví nové soubory v cílovém adresáři a poté jimi nahradí výstupy.
+- Codex jsem využila k přípravě průzkumného notebooku, kontrole mezikolekčních vazeb a ověření výstupů v čerstvém jádře Jupyter. Při prohlídce vykreslených grafů Codex opravil překryv legendy se sloupci a zmenšil překrývající se značky odlehlých hodnot v krabicových grafech.
 
 ## Zdroje a nástroje
 
@@ -151,10 +164,15 @@ Při zpracování první části jsem využila nástroje OpenAI ChatGPT a Codex.
 - [Docker Official Images – manifest MongoDB](https://github.com/docker-library/official-images/blob/master/library/mongo)
 - [Docker – omezení prostředků kontejnerů](https://docs.docker.com/engine/containers/resource_constraints/)
 - [Docker – pořadí startu služeb](https://docs.docker.com/compose/how-tos/startup-order/)
+- [IPython](https://ipython.org/)
+- [Jupyter – nbconvert](https://nbconvert.readthedocs.io/)
+- [Matplotlib](https://matplotlib.org/)
 - [MongoDB – Extended JSON](https://www.mongodb.com/docs/manual/reference/mongodb-extended-json/)
 - [MongoDB – nasazení shardovaného clusteru](https://www.mongodb.com/docs/manual/tutorial/deploy-shard-cluster/)
 - [MongoDB – nasazení shardovaného clusteru s keyfile](https://www.mongodb.com/docs/manual/tutorial/deploy-sharded-cluster-with-keyfile-access-control/)
 - [MongoDB – poznámky k vydání 9.0](https://www.mongodb.com/docs/manual/release-notes/9.0/)
+- [NumPy](https://numpy.org/)
+- [pandas](https://pandas.pydata.org/)
 - [Python – zoneinfo](https://docs.python.org/3/library/zoneinfo.html)
 - [tzdata – databáze časových zón](https://pypi.org/project/tzdata/2026.2/)
 - [Zadání semestrální práce v kurzu](https://kurzy.uhk.cz/mod/page/view.php?id=391355)

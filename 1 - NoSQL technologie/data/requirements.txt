@@ -1,5 +1,12 @@
-# Knihovny Pythonu použité v analýze dat včetně verzí, např.:
-# pandas==X.Y.Z
+# Analýza a vykreslení dat
+pandas==3.0.2
+numpy==2.4.4
+matplotlib==3.10.8
+
+# Spuštění a uložení výstupů notebooku
+ipykernel==7.1.0
+ipython==9.10.0
+nbconvert==7.16.6
 
 # IANA databáze časových zón pro generování a validaci dat
 tzdata==2026.2
