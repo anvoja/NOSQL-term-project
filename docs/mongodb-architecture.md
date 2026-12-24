@@ -2,11 +2,11 @@
 
 První část semestrální práce sleduje výrobu a kvalitu prefabrikovaných betonových prvků. Tato etapa dodává zabezpečený cluster a kontejnerovou kontrolu infrastruktury. Aplikační databáze bude `precast_quality`. V této etapě vznikají účty s právy k databázi, aplikační kolekce vzniknou v datové etapě.
 
-**Stav ověření.** Compose a skripty prošly statickou kontrolou i spuštěním MongoDB 9.0.9 v izolovaném projektu na Windows s Rancher Desktop a WSL 2. Kontrola prošla při čistém a opakovaném startu i po restartu. Fyzický host měl 31,7 GiB a Docker Engine přibližně 15,5 GiB. Autorka na svém počítači potvrdila také úspěšný start a návratový kód `0` z `docker compose run --rm --no-deps check`. Samostatný test na fyzickém 16GB počítači zůstává otevřený. [Výsledky zkoušek](../NoSQL_technologie/HOWTO.md#výsledky-běhových-zkoušek), [Zadání v kurzu](https://kurzy.uhk.cz/mod/page/view.php?id=391355), [AGENTS.md](../NoSQL_technologie/AGENTS.md), [Požadavky](requirements.md).
+**Stav ověření.** Compose a skripty prošly statickou kontrolou i spuštěním MongoDB 9.0.9 v izolovaném projektu na Windows s Rancher Desktop a WSL 2. Kontrola prošla při čistém a opakovaném startu i po restartu. Fyzický host měl 31,7 GiB a Docker Engine přibližně 15,5 GiB. Autorka na svém počítači potvrdila také úspěšný start a návratový kód `0` z `docker compose run --rm --no-deps check`. Samostatný test na fyzickém 16GB počítači zůstává otevřený. [Výsledky zkoušek](../1%20-%20NoSQL%20technologie/HOWTO.md#výsledky-běhových-zkoušek), [Zadání v kurzu](https://kurzy.uhk.cz/mod/page/view.php?id=391355), [AGENTS.md](../1%20-%20NoSQL%20technologie/AGENTS.md), [Požadavky](requirements.md).
 
 ## 1. Obraz a topologie
 
-Export aktuální topologie je vložený přímo v README první části. Po úpravě editovatelného zdroje lze SVG znovu vytvořit příkazem `node docs/diagrams/mongodb-topology.mjs` z kořene repozitáře. [README první části](../NoSQL_technologie/README.md#schéma-a-popis-architektury), [zdroj schématu](diagrams/mongodb-topology.mjs).
+Export aktuální topologie je vložený přímo v README první části. Po úpravě editovatelného zdroje lze SVG znovu vytvořit příkazem `node docs/diagrams/mongodb-topology.mjs` z kořene repozitáře. [README první části](../1%20-%20NoSQL%20technologie/README.md#schéma-a-popis-architektury), [zdroj schématu](diagrams/mongodb-topology.mjs).
 
 Na základě rozhodnutí pro řadu MongoDB 9.0 používají všechny služby `mongo:9.0.9-resolute` připnutý v `.env.example`. Oficiální seznam Docker obrazů potvrzuje tento linuxový tag pro `amd64`. Poznámky k MongoDB uvádějí i opravu 9.0.10, kterou ověřený seznam oficiálních obrazů zatím neobsahuje. Tabulka zadání k 1. 10. 2026 uvádí původní řadu 8.3. Compass Web je plánovaná volba po ověření základního clusteru. [Docker Official Images – manifest tagů](https://github.com/docker-library/official-images/blob/master/library/mongo), [Docker Hub – linux/amd64 tagy](https://hub.docker.com/r/amd64/mongo/tags), [MongoDB 9.0 – poznámky k vydání](https://www.mongodb.com/docs/manual/release-notes/9.0/).
 
@@ -138,39 +138,7 @@ Při čistém startu a ověřování činil nejvyšší odečtený součet `dock
 
 ## 5. Datový model a distribuce v další etapě
 
-Následující návrh vychází z dodaného diagramu a je podkladem pro datovou etapu. `products` eviduje výrobky a zakázky, `production_records` jejich výrobní operace a `inspections` kontrolu jakosti vztaženou k výrobku a výrobnímu záznamu.
-
-```mermaid
-erDiagram
-    products ||--o{ production_records : "product_id"
-    products ||--o{ inspections : "product_id"
-    production_records ||--o{ inspections : "production_record_id"
-    products {
-        int _id
-        string order_id
-        string product_type
-        object dimensions
-        date planned_date
-        date dispatch_date
-    }
-    production_records {
-        int _id
-        int product_id
-        string operation
-        string station
-        date started_at
-        date finished_at
-        array workers
-    }
-    inspections {
-        int _id
-        int product_id
-        int production_record_id
-        date inspected_at
-        boolean passed
-        array defects
-    }
-```
+Lokálně ověřené soubory `products`, `production_records` a `inspections` zachycují výrobky, výrobní operace a kontroly kvality. Import a volba shard key jsou plánované. [Datový model a diagram vazeb](mongodb-data-model.md#kolekce-a-vazby), [plán dotazů](mongodb-query-plan.md).
 
 | Kolekce | Kandidát k porovnání |
 | --- | --- |
@@ -178,12 +146,12 @@ erDiagram
 | `production_records` | `{ product_id: "hashed" }` |
 | `inspections` | `{ product_id: "hashed" }` |
 
-Pokud budou největší `production_records`, porovnání rozložení se zaměří především na ně. Rozsahová strategie s výslovným rozdělením před importem zůstává druhou variantou (NEJ-10). Rostoucí rozsahový klíč koncentruje nové zápisy na poslední rozsah. Hash stejného `product_id` řadí shodný klíč do stejného rozsahu dané kolekce, mezi různými kolekcemi však sám o sobě nezaručuje stejný fyzický shard. Definitivní klíče a shardované kolekce se vyberou po návrhu dotazů, s využitím metrik `analyzeShardKey` a naměřeného rozložení `$shardedDataDistribution`. Kontrola musí prokázat data na všech třech shardech. [MongoDB – hashed sharding](https://www.mongodb.com/docs/manual/core/hashed-sharding/), [příprava rozsahů](https://www.mongodb.com/docs/manual/tutorial/create-chunks-in-sharded-cluster/), [analyzeShardKey](https://www.mongodb.com/docs/manual/reference/method/db.collection.analyzeshardkey/).
+Nejvíce dokumentů má ve vstupních datech `production_records`. Porovnání rozložení se zaměří především na tuto kolekci. Rozsahová strategie s výslovným rozdělením před importem zůstává druhou variantou (NEJ-10). Rostoucí rozsahový klíč koncentruje nové zápisy na poslední rozsah. Hash stejného `product_id` řadí shodný klíč do stejného rozsahu dané kolekce, mezi různými kolekcemi však sám o sobě nezaručuje stejný fyzický shard. Definitivní klíče a shardované kolekce se vyberou s využitím skutečných dotazů, metrik `analyzeShardKey` a naměřeného rozložení `$shardedDataDistribution`. Kontrola musí prokázat data na všech třech shardech. [MongoDB – hashed sharding](https://www.mongodb.com/docs/manual/core/hashed-sharding/), [příprava rozsahů](https://www.mongodb.com/docs/manual/tutorial/create-chunks-in-sharded-cluster/), [analyzeShardKey](https://www.mongodb.com/docs/manual/reference/method/db.collection.analyzeshardkey/).
 
 ## 6. Organizace kódu
 
 ```text
-NoSQL_technologie/
+1 - NoSQL technologie/
 ├── .env.example
 ├── docker-compose.yml
 └── scripts/

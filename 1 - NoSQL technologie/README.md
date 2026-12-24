@@ -2,7 +2,7 @@
 
 ## Úvod
 
-Práce sleduje výrobní proces a kvalitu prefabrikovaných betonových prvků. Zabezpečený cluster běží lokálně v jednom projektu Docker Compose. Datová etapa zahrnuje vytvoření a validaci aplikačních kolekcí, generování a import syntetických dat, výběr shard key a analytické dotazy. Compass Web je plánovaná služba.
+Práce sleduje výrobní proces a kvalitu prefabrikovaných betonových prvků. Zabezpečený cluster běží lokálně v jednom projektu Docker Compose. Tři syntetické vstupní soubory jsou připravené a prošly lokální validací. Vytvoření aplikačních kolekcí, import, výběr shard key, analytické dotazy a Compass Web zůstávají plánované.
 
 Použitý obraz je `mongo:9.0.9-resolute`. Konkrétní tag pro Linux amd64 je v seznamu Docker Official Images. Tentýž obraz dodává `mongod`, `mongos` a `mongosh` pro kontroly i inicializaci. [Docker Official Images](https://github.com/docker-library/official-images/blob/master/library/mongo), [MongoDB 9.0](https://www.mongodb.com/docs/manual/release-notes/9.0/).
 
@@ -88,7 +88,7 @@ Výchozí limity jsou 512 MiB pro datový uzel, 448 MiB pro config server a 384 
 
 ## Případ užití
 
-Infrastruktura připravuje projekt pro společnou analýzu prefabrikovaných výrobků, výrobních operací a kontrol kvality v dokumentovém modelu.
+Model zachycuje výrobky, výrobní operace a kontroly kvality v jednom fiktivním závodě. Umožňuje zkoumat dobu a pracnost výroby, odchylku od plánu, využití paralelních činností, výkonnost linek, vady, opravy a vyřazení.
 
 ## Výhody a nevýhody
 
@@ -106,19 +106,31 @@ Skript `check` ověřuje všech dvanáct členů, tři registrované shardy, kon
 
 ## Dataset
 
-Plánované kolekce `products`, `production_records` a `inspections` mají vazby na výrobek a výrobní záznam. [Návrh datového modelu](../docs/mongodb-architecture.md#5-datový-model-a-distribuce-v-další-etapě).
+Soubory obsahují stav fiktivního závodu ke konci roku 2025, jeden dokument MongoDB Extended JSON na řádek. Výroba je naplánovaná pro 261 pracovních dnů, 150 zakázek a 60 stolů ve třech halách. Simulované využití stolů v pracovní době vyšlo 81,686 %.
+
+| Soubor | Dokumenty | Bajty |
+| --- | ---: | ---: |
+| [products.json](data/products.json) | 14 094 | 9 036 819 |
+| [production_records.json](data/production_records.json) | 44 667 | 11 096 521 |
+| [inspections.json](data/inspections.json) | 44 613 | 9 811 775 |
+
+Příkazy z této složky vyžadují Python 3.11 nebo novější. První příkaz instaluje připnutá data časových zón. Generátor i validátor potom běží samostatně bez clusteru.
+
+```powershell
+python -m pip install -r data/requirements.txt
+python data/generator/generate_data.py
+python data/generator/validate_data.py
+```
+
+Validátor finální soubory přijal a při dvou spuštěních generátoru se shodovaly jejich SHA-256. Datový model popisuje formát, pravidla integrity, kontrolní součty a postup ověření. [Datový model a reprodukce](../docs/mongodb-data-model.md).
 
 ## Dotazy
 
-Analytické dotazy a jejich výsledky vzniknou po importu dat.
-
-### Dotaz 1
-
-Čeká na datovou etapu.
+Plán obsahuje jedenáct analytických dotazů nad výrobou a kontrolami, porovnání indexu a tři experimenty s clusterem. Přesné příkazy a konzolové výsledky vzniknou po přípravě kolekcí a importu dat. [Plán 15 dotazů a experimentů](../docs/mongodb-query-plan.md).
 
 ## Závěr
 
-Čistý a opakovaný start, restart uzlu s routerem i ověření účtů proběhly na MongoDB 9.0.9. Běhová kontrola potvrdila, že v `precast_quality` nevznikly žádné kolekce. Výchozí paměťové limity zůstaly zachované a cílový test na fyzickém 16GB počítači se ještě provede. [Výsledky běhových zkoušek](HOWTO.md#výsledky-běhových-zkoušek).
+Čistý a opakovaný start, restart uzlu s routerem i ověření účtů proběhly na MongoDB 9.0.9. Běhová kontrola potvrdila prázdnou aplikační databázi `precast_quality`. Datová etapa zatím ověřila soubory mimo cluster. Další kroky jsou tvorba databázové struktury, import, analýzy a experimenty. Cílový test na fyzickém 16GB počítači je otevřený. [Výsledky běhových zkoušek](HOWTO.md#výsledky-běhových-zkoušek).
 
 ## Prohlášení o použití AI
 
@@ -129,15 +141,20 @@ Při zpracování první části jsem využila nástroje OpenAI ChatGPT a Codex.
 - Původní návrh datového modelu jsem upravila na kolekce `products`, `production_records` a `inspections`. Rozhodla jsem o použití MongoDB 9.0 a o odložení výběru konečného shard key do datové etapy.
 - Při kontrole implementace byla opravena podmínka v shellovém ověření vlastnictví a módu keyfile. Nestačilo spoléhat na `set -e` uvnitř funkce volané z podmínky, proto musí úspěšně projít všechny jednotlivé kontroly.
 - Běhová zkouška odhalila nepodporované `await` na nejvyšší úrovni souborů pro `mongosh`, pasivní členy v `hello.passives` a chybu při zpracování adresy z `listShards`. Oprávnění lokálních správců zůstala v databázi `admin` daného shardu. Globální `cluster_setup` používá `userAdminAnyDatabase`, protože musí přidělit role také v `precast_quality`.
+- V datové etapě jsem využila Codex při rozpracování tříkolekčního modelu, tvorbě generátoru, nezávislého validátoru a plánu dotazů. Codex ověřil opakované generování a reakci validátoru na záměrné chyby v kopiích dat.
+- První test generátoru vykázal 73,783 % využití stolů. Po zvýšení počtu plánovaných stolů ze 52 na 54, posílení ranního obsazení bednění a výztuže a úpravě časového rozvržení simulace dosáhla 81,686 %. Při ověřování na Windows se také projevila chyba přístupu k dočasnému adresáři. Generátor nyní připraví nové soubory v cílovém adresáři a poté jimi nahradí výstupy.
 
 ## Zdroje a nástroje
 
+- [ChatGPT – OpenAI](https://chatgpt.com/)
 - [Codex – OpenAI](https://openai.com/codex/)
 - [Docker Official Images – manifest MongoDB](https://github.com/docker-library/official-images/blob/master/library/mongo)
 - [Docker – omezení prostředků kontejnerů](https://docs.docker.com/engine/containers/resource_constraints/)
 - [Docker – pořadí startu služeb](https://docs.docker.com/compose/how-tos/startup-order/)
-- [ChatGPT – OpenAI](https://chatgpt.com/)
+- [MongoDB – Extended JSON](https://www.mongodb.com/docs/manual/reference/mongodb-extended-json/)
 - [MongoDB – nasazení shardovaného clusteru](https://www.mongodb.com/docs/manual/tutorial/deploy-shard-cluster/)
 - [MongoDB – nasazení shardovaného clusteru s keyfile](https://www.mongodb.com/docs/manual/tutorial/deploy-sharded-cluster-with-keyfile-access-control/)
 - [MongoDB – poznámky k vydání 9.0](https://www.mongodb.com/docs/manual/release-notes/9.0/)
+- [Python – zoneinfo](https://docs.python.org/3/library/zoneinfo.html)
+- [tzdata – databáze časových zón](https://pypi.org/project/tzdata/2026.2/)
 - [Zadání semestrální práce v kurzu](https://kurzy.uhk.cz/mod/page/view.php?id=391355)

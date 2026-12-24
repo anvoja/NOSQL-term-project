@@ -1,0 +1,278 @@
+{
+  "year": 2025,
+  "timezone": "Europe/Prague",
+  "seed": 42,
+  "order_count": 150,
+  "scheduled_tables_per_day": 54,
+  "halls": {
+    "H01": {
+      "lines": ["L01", "L02"],
+      "product_types": ["COLUMN", "BEAM", "SLAB"]
+    },
+    "H02": {
+      "lines": ["L03", "L04"],
+      "product_types": ["COLUMN", "BEAM", "WALL", "STAIR"]
+    },
+    "H03": {
+      "lines": ["L05", "L06"],
+      "product_types": [
+        "WALL",
+        "SLAB",
+        "PARKING_SLAB"
+      ]
+    }
+  },
+  "tables_per_line": 10,
+  "shifts": {
+    "MORNING": ["06:00", "14:00"],
+    "AFTERNOON": ["14:00", "22:00"]
+  },
+  "workforce": {
+    "formwork": 40,
+    "reinforcement": 40,
+    "concreting": 30,
+    "product_repair": 10,
+    "formwork_inspector": 4,
+    "reinforcement_inspector": 4,
+    "final_inspector": 4
+  },
+  "morning_workers": {
+    "formwork": 26,
+    "reinforcement": 24
+  },
+  "schedule": {
+    "planned_start_minutes_after_open": [15, 75],
+    "actual_release_minutes_after_open": [0, 35],
+    "planned_finish_minutes_after_open": [165, 580],
+    "dispatch_workdays": [1, 3],
+    "dispatch_minutes_after_open": 600,
+    "demold_minutes_after_open": 40,
+    "demold_table_stagger_minutes": 3,
+    "max_search_days": 366
+  },
+  "inspection_minutes": {
+    "FORMWORK_INSPECTION": 16,
+    "REINFORCEMENT_INSPECTION": 18,
+    "FINAL_INSPECTION": 21
+  },
+  "defect_codes": {
+    "FORMWORK_INSPECTION": [
+      "INCORRECT_DIMENSIONS",
+      "INCORRECT_POSITION",
+      "MISSING_INSERT",
+      "DAMAGED_FORMWORK",
+      "DIRTY_FORMWORK"
+    ],
+    "REINFORCEMENT_INSPECTION": [
+      "INCORRECT_POSITION",
+      "MISSING_REINFORCEMENT",
+      "INCORRECT_REINFORCEMENT",
+      "INSUFFICIENT_COVER"
+    ],
+    "FINAL_INSPECTION": [
+      "INCORRECT_DIMENSIONS",
+      "INCORRECT_POSITION",
+      "MISSING_INSERT",
+      "INSUFFICIENT_COVER",
+      "SURFACE_DEFECT",
+      "CRACK",
+      "EDGE_DAMAGE",
+      "HONEYCOMBING"
+    ]
+  },
+  "quality": {
+    "severity_points": {
+      "MINOR": 1,
+      "MAJOR": 3,
+      "CRITICAL": 10
+    },
+    "severity_weights": [78, 18, 4],
+    "defect_count_weights": [78, 18, 4],
+    "max_pre_repairs": 2,
+    "max_final_attempts": 3,
+    "rejection_score": 10,
+    "post_repair_probability_factor": 0.25,
+    "final_nonrepairable_probabilities": {
+      "MINOR": 0.025,
+      "MAJOR": 0.12,
+      "CRITICAL": 0.45
+    }
+  },
+  "line_defect_factors": {
+    "L01": [0.85, 1.04, 0.87],
+    "L02": [1.1, 0.95, 1.17],
+    "L03": [0.84, 0.9, 0.91],
+    "L04": [1.2, 1.18, 1.25],
+    "L05": [0.93, 0.87, 0.85],
+    "L06": [1.14, 1.13, 1.21]
+  },
+  "concrete_density_kg_m3": 2400,
+  "duration_noise": [0.8, 1.2],
+  "reference_team_size": 2,
+  "minimum_duration_minutes": 12,
+  "product_types": {
+    "COLUMN": {
+      "dimensions": {
+        "length_mm": [3000, 7500],
+        "width_mm": [300, 550],
+        "height_mm": [300, 550]
+      },
+      "fill_fraction": [0.92, 0.99],
+      "concrete_volume_m3": [0.23, 2.4],
+      "reinforcement_kg_per_m3": [100, 170],
+      "weight_kg": [540, 6200],
+      "concrete_grades": ["C35/45", "C40/50"],
+      "formwork_complexity": [0.87, 1.13],
+      "reinforcement_complexity": [0.85, 1.18],
+      "operation_minutes": [74, 76, 41],
+      "repair_base_minutes": [15, 17, 28],
+      "operation_team": [
+        [1, 2],
+        [1, 2],
+        [2, 3]
+      ],
+      "repair_team": [
+        [1, 2],
+        [1, 2],
+        [1, 2]
+      ],
+      "first_defect_probabilities": [0.04, 0.08, 0.04]
+    },
+    "BEAM": {
+      "dimensions": {
+        "length_mm": [4000, 9500],
+        "width_mm": [280, 500],
+        "height_mm": [450, 850]
+      },
+      "fill_fraction": [0.69, 0.92],
+      "concrete_volume_m3": [0.33, 4],
+      "reinforcement_kg_per_m3": [105, 180],
+      "weight_kg": [770, 10400],
+      "concrete_grades": ["C35/45", "C40/50"],
+      "formwork_complexity": [0.93, 1.2],
+      "reinforcement_complexity": [0.92, 1.22],
+      "operation_minutes": [88, 83, 45],
+      "repair_base_minutes": [16, 18, 31],
+      "operation_team": [
+        [1, 2],
+        [1, 2],
+        [2, 3]
+      ],
+      "repair_team": [
+        [1, 2],
+        [1, 2],
+        [1, 2]
+      ],
+      "first_defect_probabilities": [0.05, 0.09, 0.05]
+    },
+    "WALL": {
+      "dimensions": {
+        "length_mm": [2600, 6200],
+        "width_mm": [2000, 3100],
+        "height_mm": [140, 260]
+      },
+      "fill_fraction": [0.61, 0.98],
+      "concrete_volume_m3": [0.42, 5],
+      "reinforcement_kg_per_m3": [65, 135],
+      "weight_kg": [1100, 12900],
+      "concrete_grades": ["C30/37", "C35/45"],
+      "formwork_complexity": [0.87, 1.22],
+      "reinforcement_complexity": [0.78, 1.11],
+      "operation_minutes": [85, 70, 43],
+      "repair_base_minutes": [17, 15, 32],
+      "operation_team": [
+        [1, 2],
+        [1, 2],
+        [2, 3]
+      ],
+      "repair_team": [
+        [1, 2],
+        [1, 2],
+        [1, 2]
+      ],
+      "first_defect_probabilities": [0.08, 0.06, 0.07]
+    },
+    "SLAB": {
+      "dimensions": {
+        "length_mm": [2500, 7200],
+        "width_mm": [1100, 2500],
+        "height_mm": [130, 220]
+      },
+      "fill_fraction": [0.78, 0.99],
+      "concrete_volume_m3": [0.26, 4],
+      "reinforcement_kg_per_m3": [65, 120],
+      "weight_kg": [670, 10200],
+      "concrete_grades": ["C30/37", "C35/45"],
+      "formwork_complexity": [0.78, 1.02],
+      "reinforcement_complexity": [0.82, 1.06],
+      "operation_minutes": [60, 61, 37],
+      "repair_base_minutes": [13, 15, 25],
+      "operation_team": [
+        [1, 2],
+        [1, 2],
+        [2, 3]
+      ],
+      "repair_team": [
+        [1, 2],
+        [1, 2],
+        [1, 2]
+      ],
+      "first_defect_probabilities": [0.03, 0.04, 0.03]
+    },
+    "STAIR": {
+      "dimensions": {
+        "length_mm": [2500, 4600],
+        "width_mm": [950, 1650],
+        "height_mm": [1000, 2350]
+      },
+      "fill_fraction": [0.14, 0.3],
+      "concrete_volume_m3": [0.32, 5.4],
+      "reinforcement_kg_per_m3": [90, 155],
+      "weight_kg": [755, 13700],
+      "concrete_grades": ["C35/45", "C40/50"],
+      "formwork_complexity": [1.16, 1.44],
+      "reinforcement_complexity": [1.04, 1.35],
+      "operation_minutes": [96, 91, 46],
+      "repair_base_minutes": [20, 19, 37],
+      "operation_team": [
+        [1, 2],
+        [1, 2],
+        [2, 3]
+      ],
+      "repair_team": [
+        [1, 2],
+        [1, 2],
+        [1, 2]
+      ],
+      "first_defect_probabilities": [0.12, 0.1, 0.09]
+    },
+    "PARKING_SLAB": {
+      "dimensions": {
+        "length_mm": [3900, 8100],
+        "width_mm": [1750, 2800],
+        "height_mm": [180, 330]
+      },
+      "fill_fraction": [0.62, 0.86],
+      "concrete_volume_m3": [0.72, 6.6],
+      "reinforcement_kg_per_m3": [85, 165],
+      "weight_kg": [1760, 16900],
+      "concrete_grades": ["C35/45", "C40/50"],
+      "formwork_complexity": [0.81, 1.14],
+      "reinforcement_complexity": [0.91, 1.18],
+      "operation_minutes": [66, 72, 48],
+      "repair_base_minutes": [14, 17, 34],
+      "operation_team": [
+        [1, 2],
+        [1, 2],
+        [2, 3]
+      ],
+      "repair_team": [
+        [1, 2],
+        [1, 2],
+        [1, 2]
+      ],
+      "first_defect_probabilities": [0.03, 0.05, 0.04]
+    }
+  },
+  "repair_minutes_per_point": [4, 5, 7]
+}
