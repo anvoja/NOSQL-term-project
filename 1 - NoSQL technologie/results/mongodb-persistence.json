@@ -1,0 +1,379 @@
+{
+  "project": "precast-persistence-20261228-c3a7",
+  "hostRamBytes": 34029125632,
+  "docker": {
+    "memoryBytes": 16605446144,
+    "architecture": "x86_64",
+    "os": "linux",
+    "kernel": "6.6.87.2-microsoft-standard-WSL2",
+    "version": "29.9.2"
+  },
+  "composeVersion": "5.7.0",
+  "image": "mongo:9.0.9-resolute",
+  "imageDownloadMeasured": false,
+  "commandSequence": [
+    "up -d --pull never",
+    "wait for data-init",
+    "check",
+    "down",
+    "up -d --pull never",
+    "wait for data-init",
+    "check",
+    "check-analysis",
+    "check-validation"
+  ],
+  "before": {
+    "timestamp": "2026-12-28T17:43:14+00:00",
+    "upSeconds": 46.153,
+    "untilDataInitExitSeconds": 326.043,
+    "dataInitExitCode": 0,
+    "checkExitCode": 0,
+    "checkConfirmation": "Cluster infrastructure verified.",
+    "counts": {
+      "products": 14094,
+      "production_records": 44667,
+      "inspections": 44613
+    },
+    "dataInit": {
+      "products": {
+        "imported": 14094,
+        "matched": 0,
+        "skipped": 0
+      },
+      "production_records": {
+        "imported": 44667,
+        "matched": 0,
+        "skipped": 0
+      },
+      "inspections": {
+        "imported": 44613,
+        "matched": 0,
+        "skipped": 0
+      }
+    },
+    "ids": {
+      "data-init": "32a54ec84bbec2a33b418895f459a9c77d4a52fe2b50bf8a4853b6dd03838f95",
+      "init-cluster": "82fb68989b51cf530468dffe41d9b7b38ed10c870c182e5ee9c230b27ddfb454",
+      "mongos": "33131d18f91dcaf95e386e066a7f5890e846799f48f2f149318241f949d78c1f",
+      "init-shard02": "fd32be1c45d3ee755e8fed0099c15c2b8c6cb83f27fe38bd5c081b178807715c",
+      "init-shard03": "cc5f4f9682976e20d24f12a515231e21ef14146b295aca18bbc8a0c28e436a3c",
+      "init-csrs": "2e9608c7c54eadc8c88838a81dfcdcf3b89c79303d3cd3212fa0dd15a15750dd",
+      "init-shard01": "60db762aba98c1231ab9c3e27c348e85c9571c12620325ecb03efc218d927ef1",
+      "cfg-1": "d20a00b2478d297cf6237a98485321163f996e0b6a99e4903345071fbc80a68b",
+      "shard01-2": "b874e57e59e7809e77eda56966d755dd601d44e94dd7123400880f26f55d5d81",
+      "shard01-3": "4f6210074a105697fd9c13232c0b6a482bf21f3ab0ef39531f21bbebd01e476c",
+      "shard03-1": "b4c3db451996aea520066c3f3ac5240e824192a20b8425f5502f74f615113166",
+      "cfg-3": "67d687a5aadd02c0b9e2332ecc412d223036aa591d4c7b151f64e22aa26daafd",
+      "shard02-1": "f853ebbdee8b12ad236b308a0c32afef46e006aa29b86d5f3d12c9e8e4f80587",
+      "shard02-3": "48f9216223614b39bdccdb4f6c2220937fc5f808466ef107d55d73e8ff892590",
+      "shard01-1": "ad6fb8ee91502bdda34ecc76a871bc13210d2e185cfc5b739e48377aa39a9160",
+      "shard03-2": "e10c5260ce66b2ea049463605b4d5c9d615bc05370c423715703a01e3506e6f8",
+      "shard03-3": "c635d3a37eccbf78798defd7a2b252305b376c510e2ca8a762cc133f3b3e6933",
+      "shard02-2": "a69ffc3690b7e0d2ba2b960d71e6df4ff5f8df7db161d00316a0804f87dc0628",
+      "cfg-2": "66b6ff5896cc8bbf67ef9778fb2400ba9d6e25498630a280432c76f0d1816639",
+      "key-init": "87fb1b90ee85cc1792eafdc0ae89b30bb87b55b8801bb78ccf9267a6013b059e"
+    },
+    "states": {
+      "data-init": "exited 0",
+      "init-cluster": "exited 0",
+      "mongos": "healthy",
+      "init-shard02": "exited 0",
+      "init-shard03": "exited 0",
+      "init-csrs": "exited 0",
+      "init-shard01": "exited 0",
+      "cfg-1": "healthy",
+      "shard01-2": "healthy",
+      "shard01-3": "healthy",
+      "shard03-1": "healthy",
+      "cfg-3": "healthy",
+      "shard02-1": "healthy",
+      "shard02-3": "healthy",
+      "shard01-1": "healthy",
+      "shard03-2": "healthy",
+      "shard03-3": "healthy",
+      "shard02-2": "healthy",
+      "cfg-2": "healthy",
+      "key-init": "exited 0"
+    },
+    "mounts": {
+      "shard01-1": {
+        "dbPath": "/data/db",
+        "dataVolume": "precast-persistence-20261228-c3a7_shard01-1-data",
+        "keyfileVolume": "precast-persistence-20261228-c3a7_mongo-keyfile"
+      },
+      "shard01-2": {
+        "dbPath": "/data/db",
+        "dataVolume": "precast-persistence-20261228-c3a7_shard01-2-data",
+        "keyfileVolume": "precast-persistence-20261228-c3a7_mongo-keyfile"
+      },
+      "shard01-3": {
+        "dbPath": "/data/db",
+        "dataVolume": "precast-persistence-20261228-c3a7_shard01-3-data",
+        "keyfileVolume": "precast-persistence-20261228-c3a7_mongo-keyfile"
+      },
+      "shard02-1": {
+        "dbPath": "/data/db",
+        "dataVolume": "precast-persistence-20261228-c3a7_shard02-1-data",
+        "keyfileVolume": "precast-persistence-20261228-c3a7_mongo-keyfile"
+      },
+      "shard02-2": {
+        "dbPath": "/data/db",
+        "dataVolume": "precast-persistence-20261228-c3a7_shard02-2-data",
+        "keyfileVolume": "precast-persistence-20261228-c3a7_mongo-keyfile"
+      },
+      "shard02-3": {
+        "dbPath": "/data/db",
+        "dataVolume": "precast-persistence-20261228-c3a7_shard02-3-data",
+        "keyfileVolume": "precast-persistence-20261228-c3a7_mongo-keyfile"
+      },
+      "shard03-1": {
+        "dbPath": "/data/db",
+        "dataVolume": "precast-persistence-20261228-c3a7_shard03-1-data",
+        "keyfileVolume": "precast-persistence-20261228-c3a7_mongo-keyfile"
+      },
+      "shard03-2": {
+        "dbPath": "/data/db",
+        "dataVolume": "precast-persistence-20261228-c3a7_shard03-2-data",
+        "keyfileVolume": "precast-persistence-20261228-c3a7_mongo-keyfile"
+      },
+      "shard03-3": {
+        "dbPath": "/data/db",
+        "dataVolume": "precast-persistence-20261228-c3a7_shard03-3-data",
+        "keyfileVolume": "precast-persistence-20261228-c3a7_mongo-keyfile"
+      },
+      "cfg-1": {
+        "dbPath": "/data/configdb",
+        "dataVolume": "precast-persistence-20261228-c3a7_cfg-1-data",
+        "keyfileVolume": "precast-persistence-20261228-c3a7_mongo-keyfile"
+      },
+      "cfg-2": {
+        "dbPath": "/data/configdb",
+        "dataVolume": "precast-persistence-20261228-c3a7_cfg-2-data",
+        "keyfileVolume": "precast-persistence-20261228-c3a7_mongo-keyfile"
+      },
+      "cfg-3": {
+        "dbPath": "/data/configdb",
+        "dataVolume": "precast-persistence-20261228-c3a7_cfg-3-data",
+        "keyfileVolume": "precast-persistence-20261228-c3a7_mongo-keyfile"
+      }
+    }
+  },
+  "after": {
+    "timestamp": "2026-12-28T17:47:22+00:00",
+    "upSeconds": 58.513,
+    "untilDataInitExitSeconds": 157.999,
+    "dataInitExitCode": 0,
+    "checkExitCode": 0,
+    "checkConfirmation": "Cluster infrastructure verified.",
+    "counts": {
+      "products": 14094,
+      "production_records": 44667,
+      "inspections": 44613
+    },
+    "dataInit": {
+      "products": {
+        "imported": 0,
+        "matched": 0,
+        "skipped": 14094
+      },
+      "production_records": {
+        "imported": 0,
+        "matched": 0,
+        "skipped": 44667
+      },
+      "inspections": {
+        "imported": 0,
+        "matched": 0,
+        "skipped": 44613
+      }
+    },
+    "ids": {
+      "data-init": "498451571bf1b3f34e3970ba37013fc7ca8f277c7e8df81b1fe9bce4f81d9211",
+      "init-cluster": "c42c624d2a17fdc8431f295b13bc9b4f3fd6a6e6ee022ee7aebbf69ee2b32489",
+      "mongos": "3071d927835712d19b1aa94120b82e55cc173b971fa142a65c2c246ea0e1ec42",
+      "init-csrs": "4e69ab3c1de4e14d131432f2bf503e69cc259d0a0e1f83258e22dbb4ad8fe888",
+      "init-shard02": "c2e6007f2ebe909e028b25390ecd34d05f836788cceb3e152a615e25e4e6c16f",
+      "init-shard01": "efeee9e8fbe6386a24aa246d23e8cb6e5a826ea5c724bdf3b51a0b725d7fbae0",
+      "init-shard03": "76c2ddf0310181c7e665675d2fa45933afc1d2e693ff94bee02b706a7668c4f1",
+      "shard02-1": "dbc81abe86103d8ffcfeb7d379330fb25202ac8b3f49eb9c5a52bacc475a006e",
+      "shard02-2": "258a6a897fac9824806ef6b5062f7998269b9fe91906ad2a35122e7418713986",
+      "shard01-2": "0925aba56998de1a2ea3030d62c8ae282984cbea3210d5d0f6e3b456a413bb3b",
+      "shard01-1": "b19dd75e381dbfb8a34fd6071c7b6711639a46a7e8c7b61bc63d6d833a84d0d8",
+      "shard02-3": "8ca01761ee35288af2778353970f9fb5b24e265bc2effaf4c65d7904410f03e4",
+      "cfg-3": "5ea96f02999d6f6bc7ced9431e5a97fc8f84548a663a9e7f46a5b20747f7f12f",
+      "shard03-2": "d4cac247ed09dfc34e1d823abdcd5398ec98235c310e10c2ac9bcb446bd89a6c",
+      "shard01-3": "076e5c7a422c4f16d7f06601ba3f113e4684cf3a9ed9bc7b3515389a90982f15",
+      "cfg-2": "e948ee1698982d96befa5be4f04277e94fc04e6b40d23cf8c6c075d96e4c8dd0",
+      "shard03-1": "d8fda93b4380f886218c0d4609aa34c188207710a5b2904cb8db83efdc768dc5",
+      "shard03-3": "26ca517af3958636677acec84a9868af2f40d43c58d43c443e9bdd978126b9de",
+      "cfg-1": "17410152da20c1ee3e390061dda87df9701b369105c1ec66ddeb78198a95c617",
+      "key-init": "8fb66f8ad39f1de71840d8b07ccc22c46edf44eac96b3db4773abffff3bdd517"
+    },
+    "states": {
+      "data-init": "exited 0",
+      "init-cluster": "exited 0",
+      "mongos": "healthy",
+      "init-csrs": "exited 0",
+      "init-shard02": "exited 0",
+      "init-shard01": "exited 0",
+      "init-shard03": "exited 0",
+      "shard02-1": "healthy",
+      "shard02-2": "healthy",
+      "shard01-2": "healthy",
+      "shard01-1": "healthy",
+      "shard02-3": "healthy",
+      "cfg-3": "healthy",
+      "shard03-2": "healthy",
+      "shard01-3": "healthy",
+      "cfg-2": "healthy",
+      "shard03-1": "healthy",
+      "shard03-3": "healthy",
+      "cfg-1": "healthy",
+      "key-init": "exited 0"
+    },
+    "mounts": {
+      "shard01-1": {
+        "dbPath": "/data/db",
+        "dataVolume": "precast-persistence-20261228-c3a7_shard01-1-data",
+        "keyfileVolume": "precast-persistence-20261228-c3a7_mongo-keyfile"
+      },
+      "shard01-2": {
+        "dbPath": "/data/db",
+        "dataVolume": "precast-persistence-20261228-c3a7_shard01-2-data",
+        "keyfileVolume": "precast-persistence-20261228-c3a7_mongo-keyfile"
+      },
+      "shard01-3": {
+        "dbPath": "/data/db",
+        "dataVolume": "precast-persistence-20261228-c3a7_shard01-3-data",
+        "keyfileVolume": "precast-persistence-20261228-c3a7_mongo-keyfile"
+      },
+      "shard02-1": {
+        "dbPath": "/data/db",
+        "dataVolume": "precast-persistence-20261228-c3a7_shard02-1-data",
+        "keyfileVolume": "precast-persistence-20261228-c3a7_mongo-keyfile"
+      },
+      "shard02-2": {
+        "dbPath": "/data/db",
+        "dataVolume": "precast-persistence-20261228-c3a7_shard02-2-data",
+        "keyfileVolume": "precast-persistence-20261228-c3a7_mongo-keyfile"
+      },
+      "shard02-3": {
+        "dbPath": "/data/db",
+        "dataVolume": "precast-persistence-20261228-c3a7_shard02-3-data",
+        "keyfileVolume": "precast-persistence-20261228-c3a7_mongo-keyfile"
+      },
+      "shard03-1": {
+        "dbPath": "/data/db",
+        "dataVolume": "precast-persistence-20261228-c3a7_shard03-1-data",
+        "keyfileVolume": "precast-persistence-20261228-c3a7_mongo-keyfile"
+      },
+      "shard03-2": {
+        "dbPath": "/data/db",
+        "dataVolume": "precast-persistence-20261228-c3a7_shard03-2-data",
+        "keyfileVolume": "precast-persistence-20261228-c3a7_mongo-keyfile"
+      },
+      "shard03-3": {
+        "dbPath": "/data/db",
+        "dataVolume": "precast-persistence-20261228-c3a7_shard03-3-data",
+        "keyfileVolume": "precast-persistence-20261228-c3a7_mongo-keyfile"
+      },
+      "cfg-1": {
+        "dbPath": "/data/configdb",
+        "dataVolume": "precast-persistence-20261228-c3a7_cfg-1-data",
+        "keyfileVolume": "precast-persistence-20261228-c3a7_mongo-keyfile"
+      },
+      "cfg-2": {
+        "dbPath": "/data/configdb",
+        "dataVolume": "precast-persistence-20261228-c3a7_cfg-2-data",
+        "keyfileVolume": "precast-persistence-20261228-c3a7_mongo-keyfile"
+      },
+      "cfg-3": {
+        "dbPath": "/data/configdb",
+        "dataVolume": "precast-persistence-20261228-c3a7_cfg-3-data",
+        "keyfileVolume": "precast-persistence-20261228-c3a7_mongo-keyfile"
+      }
+    }
+  },
+  "volumes": {
+    "precast-persistence-20261228-c3a7_cfg-1-data": {
+      "createdAt": "2026-12-28T18:37:16+01:00",
+      "driver": "local",
+      "composeVolume": "cfg-1-data"
+    },
+    "precast-persistence-20261228-c3a7_cfg-2-data": {
+      "createdAt": "2026-12-28T18:37:16+01:00",
+      "driver": "local",
+      "composeVolume": "cfg-2-data"
+    },
+    "precast-persistence-20261228-c3a7_cfg-3-data": {
+      "createdAt": "2026-12-28T18:37:16+01:00",
+      "driver": "local",
+      "composeVolume": "cfg-3-data"
+    },
+    "precast-persistence-20261228-c3a7_mongo-keyfile": {
+      "createdAt": "2026-12-28T18:37:16+01:00",
+      "driver": "local",
+      "composeVolume": "mongo-keyfile"
+    },
+    "precast-persistence-20261228-c3a7_shard01-1-data": {
+      "createdAt": "2026-12-28T18:37:16+01:00",
+      "driver": "local",
+      "composeVolume": "shard01-1-data"
+    },
+    "precast-persistence-20261228-c3a7_shard01-2-data": {
+      "createdAt": "2026-12-28T18:37:16+01:00",
+      "driver": "local",
+      "composeVolume": "shard01-2-data"
+    },
+    "precast-persistence-20261228-c3a7_shard01-3-data": {
+      "createdAt": "2026-12-28T18:37:16+01:00",
+      "driver": "local",
+      "composeVolume": "shard01-3-data"
+    },
+    "precast-persistence-20261228-c3a7_shard02-1-data": {
+      "createdAt": "2026-12-28T18:37:16+01:00",
+      "driver": "local",
+      "composeVolume": "shard02-1-data"
+    },
+    "precast-persistence-20261228-c3a7_shard02-2-data": {
+      "createdAt": "2026-12-28T18:37:16+01:00",
+      "driver": "local",
+      "composeVolume": "shard02-2-data"
+    },
+    "precast-persistence-20261228-c3a7_shard02-3-data": {
+      "createdAt": "2026-12-28T18:37:16+01:00",
+      "driver": "local",
+      "composeVolume": "shard02-3-data"
+    },
+    "precast-persistence-20261228-c3a7_shard03-1-data": {
+      "createdAt": "2026-12-28T18:37:16+01:00",
+      "driver": "local",
+      "composeVolume": "shard03-1-data"
+    },
+    "precast-persistence-20261228-c3a7_shard03-2-data": {
+      "createdAt": "2026-12-28T18:37:16+01:00",
+      "driver": "local",
+      "composeVolume": "shard03-2-data"
+    },
+    "precast-persistence-20261228-c3a7_shard03-3-data": {
+      "createdAt": "2026-12-28T18:37:16+01:00",
+      "driver": "local",
+      "composeVolume": "shard03-3-data"
+    }
+  },
+  "containerIdsChanged": 20,
+  "retainedVolumes": 13,
+  "diagnosticExitCodes": {
+    "check-analysis": 0,
+    "check-validation": 0
+  },
+  "otherHealthy": 39,
+  "verifiedWiredTigerFileOn": [
+    "cfg-1",
+    "shard01-1"
+  ],
+  "afterTestStop": {
+    "stoppedRunningServices": 13,
+    "retainedVolumes": 13
+  }
+}

@@ -1,6 +1,6 @@
 # Semestrální práce – NoSQL databáze a Elastic Stack
 
-> V první části je ověřená infrastruktura MongoDB a připravené tři reprodukovatelné soubory syntetických dat. Kolekce, import a spustitelné analytické dotazy jsou plánované. [Popis první části](1%20-%20NoSQL%20technologie/README.md).
+> V první části běží zabezpečený cluster MongoDB s automatickým importem tří syntetických datových sad o výrobě prefabrikátů. Dokumentace obsahuje 15 ověřených příkladů a zkoušku perzistence po znovuvytvoření kontejnerů. [Popis první části](1%20-%20NoSQL%20technologie/README.md).
 
 ## Identifikace práce
 

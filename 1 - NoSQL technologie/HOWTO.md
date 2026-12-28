@@ -22,12 +22,16 @@ docker compose exec mongos mongosh --host 127.0.0.1 --port 27017 --username qual
 
 - Docker Engine s Linux kontejnery a aktuální Docker Compose s podporou podmíněných závislostí. Na Windows odpovídá Linux backend Docker Desktop nebo jiný funkční Linux Docker Engine.
 - Cílová platforma je x86_64 s AVX a 16 GB RAM. Výchozí součet limitů běžících databázových kontejnerů je 6 336 MiB. Skutečné minimum se změří při běhu.
-- Skutečný běh ověřen na Windows s Rancher Desktop, Linux/x86_64 a WSL 2 (`6.6.87.2-microsoft-standard-WSL2`). Compose měl verzi v5.7.0. Host měl 31,7 GiB RAM a Docker Engine přibližně 15,5 GiB. Fyzická konfigurace 16 GB zatím nebyla otestována.
+- Skutečný běh ověřen na Windows s Rancher Desktop a Docker Engine 29.9.2 na Linuxu x86_64 ve WSL 2 (`6.6.87.2-microsoft-standard-WSL2`). Compose měl verzi v5.7.0. Při testu perzistence Windows hlásil 34 029 125 632 bajtů RAM (31,69 GiB), Docker Engine 16 605 446 144 bajtů (15,47 GiB). Test na fyzickém 16GB počítači zůstává otevřený.
 
 ## Orientační čas nastartování
 
-- Čistý start z připraveného obrazu po dokončení `data-init` trval **245,77 s**. Samotné `up -d` skončilo po **36,91 s**, když už import běžel na pozadí. Čas stažení obrazu se samostatně neměřil.
-- Při výslovném opakování trval `data-init` nad úplným stavem **39,95 s**. Proběhly úplné kontroly obsahu a přeskočilo se všech 103 374 shodných dokumentů.
+| Běh 28. 12. 2026 | Konec `up -d` | Od začátku `up -d` do úspěšného konce `data-init` |
+| --- | ---: | ---: |
+| První start z prázdných volumes s lokálním obrazem | 46,153 s | 326,043 s |
+| Opakovaný start po vytvoření nových kontejnerů se zachovanými volumes | 58,513 s | 157,999 s |
+
+Oba běhy použily `--pull never`. Čas stažení obrazu do prázdné cache ani první start včetně stažení nebyly změřeny. V dřívějším ověření s připraveným obrazem skončilo samotné `up -d` po 36,91 s a od jeho začátku do konce `data-init` uběhlo 245,77 s. Samostatný opakovaný běh služby `data-init` nad úplným stavem tehdy trval 39,95 s a přeskočil všech 103 374 dokumentů. [Měření obou startů při testu perzistence](results/mongodb-persistence.json).
 
 ## Kontrolní seznam
 
@@ -232,3 +236,39 @@ Měřeno přes `mongos` v databázi `admin` voláním `keyCharacteristics: true`
 | `products` | `_id: "hashed"` | 14 094 | 14 094 | 1 | `not monotonic`, korelace 0 |
 | `production_records` | `product_id: "hashed"` | 44 667 | 14 094 | 6 | `not monotonic`, korelace 0 |
 | `inspections` | `product_id: "hashed"` | 44 613 | 14 094 | 6 | `not monotonic`, korelace 0 |
+
+## Ověření perzistence po znovuvytvoření kontejnerů
+
+Zvolte dosud nepoužité jméno vyhrazeného projektu. Ověřte, že následující dva příkazy vrátí prázdné výsledky, případně zvolte jiné jméno. Příklady se spouštějí ze složky první části v PowerShellu nebo Bash.
+
+```text
+docker ps -a --filter label=com.docker.compose.project=nosql-mongo-persistence -q
+docker volume ls --filter label=com.docker.compose.project=nosql-mongo-persistence -q
+```
+
+```text
+docker compose --env-file .env.example -p nosql-mongo-persistence up -d
+docker compose --env-file .env.example -p nosql-mongo-persistence wait data-init
+docker compose --env-file .env.example -p nosql-mongo-persistence run --rm --no-deps -T check
+docker compose --env-file .env.example -p nosql-mongo-persistence ps -a -q
+docker volume ls --filter label=com.docker.compose.project=nosql-mongo-persistence -q
+docker compose --env-file .env.example -p nosql-mongo-persistence down
+docker volume ls --filter label=com.docker.compose.project=nosql-mongo-persistence -q
+docker compose --env-file .env.example -p nosql-mongo-persistence up -d
+docker compose --env-file .env.example -p nosql-mongo-persistence wait data-init
+docker compose --env-file .env.example -p nosql-mongo-persistence ps -a -q
+docker compose --env-file .env.example -p nosql-mongo-persistence logs --no-log-prefix data-init
+docker compose --env-file .env.example -p nosql-mongo-persistence run --rm --no-deps -T check
+```
+
+Po prvním startu zaznamenejte ID kontejnerů a názvy a čas vytvoření volumes, který ukáže `docker volume inspect --format '{{.Name}} {{.CreatedAt}} {{.Driver}}' NAZEV_VOLUME`. Po příkazu `down` ověřte, že všechny tyto volumes zůstaly zachované. Po druhém startu mají mít kontejnery nová ID, volumes shodné názvy i časy vytvoření a kontrola stejné počty dokumentů. V logu druhého `data-init` mají být všechny shodné dokumenty ve sloupci `skipped`. Příkaz `down` bez přepínače pro odstranění volumes odstraňuje kontejnery a síť vybraného projektu. [Docker – Compose down](https://docs.docker.com/reference/cli/docker/compose/down/).
+
+V projektu `precast-persistence-20261228-c3a7` dostalo všech 20 kontejnerů po znovuvytvoření nová ID. Všech 13 volumes mělo před odstraněním kontejnerů, po něm i po novém startu stejný název, čas vytvoření a ovladač `local`. Devět datových volumes bylo znovu připojeno do `/data/db`, tři konfigurační do `/data/configdb` a třinácté se zachovaným keyfile do `/run/mongo-key`. Příklad skutečného názvu je `precast-persistence-20261228-c3a7_shard01-1-data`.
+
+| Kolekce | Logický počet před | Logický počet po | Vloženo při opakování | Přeskočeno po kontrole obsahu |
+| --- | ---: | ---: | ---: | ---: |
+| `products` | 14 094 | 14 094 | 0 | 14 094 |
+| `production_records` | 44 667 | 44 667 | 0 | 44 667 |
+| `inspections` | 44 613 | 44 613 | 0 | 44 613 |
+
+Před i po znovuvytvoření prošel `check` s kódem 0. Znovu ověřil infrastrukturu, oprávnění, indexy, schémata a distribuci všech tří kolekcí. Po opakovaném startu skončilo 7 inicializátorů s kódem 0 a všech 13 databázových služeb bylo zdravých. Obě doplňkové kontroly `check-analysis` a `check-validation` prošly také. Stav 39 dříve zdravých databázových kontejnerů mimo testovaný projekt se zachoval. Před závěrečným zastavením testu byly ověřeny soubory `WiredTiger.wt` na službách `cfg-1` a `shard01-1`. Závěrečný `stop` zastavil služby tohoto testu a ponechal všech 13 volumes. [Evidence identit, připojení, počtů a časů](results/mongodb-persistence.json).
