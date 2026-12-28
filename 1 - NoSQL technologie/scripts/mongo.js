@@ -50,24 +50,30 @@ function userAccount(user, passwordVariable, roles) {
     return {user, password: setting(passwordVariable), roles};
 }
 
+function qualityWriter() {
+    return userAccount("quality_writer", "MONGO_QUALITY_WRITER_PASSWORD",
+        [{role: "readWrite", db: setting("MONGO_APP_DB")}]);
+}
+
+function qualityReader() {
+    return userAccount("quality_reader", "MONGO_QUALITY_READER_PASSWORD",
+        [{role: "read", db: setting("MONGO_APP_DB")}]);
+}
+
 function appAccounts() {
-    const db = setting("MONGO_APP_DB");
-    return [
-        userAccount("quality_writer", "MONGO_QUALITY_WRITER_PASSWORD", [{role: "readWrite", db}]),
-        userAccount("quality_reader", "MONGO_QUALITY_READER_PASSWORD", [{role: "read", db}]),
-    ];
+    return [qualityWriter(), qualityReader()];
 }
 
 function adminRole(role) {
     return {role, db: "admin"};
 }
 
-async function openMongo(hosts, {account, direct = false, replicaSet} = {}) {
+async function openMongo(hosts, {account, direct = false, replicaSet, socketTimeoutMS = 12000} = {}) {
     const options = [
         "authSource=admin",
         "connectTimeoutMS=2500",
         "serverSelectionTimeoutMS=3500",
-        "socketTimeoutMS=12000",
+        `socketTimeoutMS=${socketTimeoutMS}`,
         "maxPoolSize=2",
     ];
     if (direct) {

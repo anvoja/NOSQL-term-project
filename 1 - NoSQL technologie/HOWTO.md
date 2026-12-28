@@ -2,12 +2,14 @@
 
 ## Postup nasazení
 
-Po získání repozitáře (`git clone` nebo rozbalení) otevřete složku `NoSQL_technologie`. Při prvním spuštění vytvořte `.env` ze vzoru. Inicializace se provede automaticky. `up -d` startuje služby na pozadí, stav ověřte příkazem `check`.
+Po získání repozitáře (`git clone` nebo rozbalení) otevřete složku `1 - NoSQL technologie`. Při prvním spuštění vytvořte `.env` ze vzoru. Compose po registraci shardů automaticky spustí `data-init`. Příkaz `check` čeká na jeho úspěšné dokončení. Do staršího lokálního `.env` doplňte `MONGO_QUALITY_ANALYST_PASSWORD` podle vzoru a zachovejte dosavadní přihlašovací údaje k existujícím účtům.
 
 ```powershell
 Copy-Item .env.example .env
 docker compose up -d
 docker compose run --rm check
+docker compose run --rm check-analysis
+docker compose run --rm check-validation
 ```
 
 V Linuxu použijte `cp .env.example .env`. Zbývající příkazy jsou stejné. Pro interaktivní `mongosh` lze po inicializaci spustit příkaz níže a zadat heslo čtenáře ze svého `.env` na výzvu programu.
@@ -24,17 +26,70 @@ docker compose exec mongos mongosh --host 127.0.0.1 --port 27017 --username qual
 
 ## Orientační čas nastartování
 
-- Stažení obrazu proběhlo, jeho čas se samostatně neměřil. Čistý start z připraveného obrazu včetně `check` trval **39,8 s**.
-- Opakovaný start a ověření nad zachovanými volumes trvaly **7,4 s**.
+- Čistý start z připraveného obrazu po dokončení `data-init` trval **245,77 s**. Samotné `up -d` skončilo po **36,91 s**, když už import běžel na pozadí. Čas stažení obrazu se samostatně neměřil.
+- Při výslovném opakování trval `data-init` nad úplným stavem **39,95 s**. Proběhly úplné kontroly obsahu a přeskočilo se všech 103 374 shodných dokumentů.
 
 ## Kontrolní seznam
 
 | Kontrola | Příkaz | Očekávaný výsledek |
 | --- | --- | --- |
-| Stav běžících služeb i inicializátorů | `docker compose ps -a` | Dvanáct `mongod` a `mongos` běží a jsou `healthy`. `key-init`, čtyři `init-*` sad a `init-cluster` mají `Exited (0)`. |
-| Stav clusteru a přístupů | `docker compose run --rm check` | Tři registrované shardy, jedna primární a dvě sekundární instance na sadu, replikace, konečné priority, oprávnění a návratový kód `0`. |
-| Diagnostika už běžícího projektu | `docker compose run --rm --no-deps check` | Vypíše dostupné části clusteru, aniž by spustil závislosti. Při neshodě vrací nenulový kód. |
-| Logy inicializace | `docker compose logs key-init init-csrs init-shard01 init-shard02 init-shard03 init-cluster` | Dokončené fáze nebo název a bezpečný kód chybové fáze. |
+| Stav běžících služeb i inicializátorů | `docker compose ps -a` | Dvanáct `mongod` a `mongos` běží a jsou `healthy`. Sedm inicializátorů až po `data-init` má `Exited (0)`. |
+| Stav clusteru, přístupů a dat | `docker compose run --rm check` | Tři shardy, zdravé repliky, 103 374 logických dokumentů, ověřené indexy, validace, rozsahy a nenulové počty na každém shardu. Kontrola července očekává 1 305 finálních kontrol. |
+| Diagnostika infrastruktury | `docker compose run --rm --no-deps -e MONGO_CHECK_INFRA_ONLY=1 check` | Ověří stav běžícího clusteru a oprávnění samostatně. |
+| Metriky zvolených klíčů | `docker compose run --rm check-analysis` | Samostatný autentizovaný výpis `analyzeShardKey` pro všechny tři klíče. |
+| Přijetí a odmítnutí dokumentů | `docker compose run --rm check-validation` | Platné dokumenty projdou, neplatné skončí výhradně kódem 121. Služba používá dočasné testovací kolekce a odstraňuje jen kolekce vytvořené v daném běhu. |
+| Logy importu | `docker compose logs data-init` | Stav kontrolních součtů, hranice a vlastníci počátečních rozsahů, počty vložených, nalezených a přeskočených řádků a čas. |
+
+## Spuštění dotazů a ověření
+
+Z této složky lze na inicializovaném clusteru spustit dotazy 1–11 následujícím příkazem v PowerShellu 7. Služba `check` poskytne připnutý obraz a interní přístup k routeru. Skript spouští pouze čtecí bloky přes účet `quality_reader` a načítá `queries.txt` z připojení pouze pro čtení.
+
+```powershell
+$mount = (Resolve-Path -LiteralPath 'queries.txt').ProviderPath + ':/queries.txt:ro'
+docker compose run --rm --no-deps -T --volume $mount --entrypoint mongosh check --quiet --norc --nodb --file /scripts/run-queries.js
+```
+
+V Bash se cesta nastaví jako `mount="$(pwd)/queries.txt:/queries.txt:ro"` a Dockeru se předá přes `--volume "$mount"`. Výstup má jeden dokument Extended JSON na příklad. Jednotlivý blok z `queries.txt` lze také vložit do přihlášeného `mongosh` přes `mongos`. [Kanónické dotazy](queries.txt), [uložené úplné výsledky dotazů 1–11](results/mongodb-queries-01-11.jsonl).
+
+### Oddělený pokus s indexem
+
+Pro dotaz 12 použijte samostatný naplněný Compose projekt. Následující příkazy vytvoří nový testovací projekt při dosud volném názvu `nosql-mongo-query-test`. Pokud už máte vyhrazený projekt s aktuálním importem, použijte jeho název.
+
+```powershell
+docker compose --env-file .env.example -p nosql-mongo-query-test up -d
+docker compose --env-file .env.example -p nosql-mongo-query-test run --rm check
+$mount = (Resolve-Path -LiteralPath 'queries.txt').ProviderPath + ':/queries.txt:ro'
+docker compose --env-file .env.example -p nosql-mongo-query-test run --rm --no-deps -T --volume $mount -e MONGO_QUERY_MODE=index -e MONGO_QUERY_ISOLATED=1 --entrypoint mongosh check --quiet --norc --nodb --file /scripts/run-queries.js
+docker compose --env-file .env.example -p nosql-mongo-query-test stop
+```
+
+Režim `index` použije účet `quality_writer`. Na začátku vyžaduje absenci cílového názvu i stejného klíče. Po měření v `finally` odstraní jen dočasný `idx_inspections_type_date`, který v probíhajícím pokusu vytvořil. Porovná i úplný stav indexů před a po pokusu. V případě nuceného ukončení procesu nejprve zkontrolujte `db.getSiblingDB("precast_quality").inspections.getIndexes()`. Pokud index zůstal z tohoto pokusu, lze v tomtéž testovacím projektu odstranit konkrétně `db.getSiblingDB("precast_quality").inspections.dropIndex("idx_inspections_type_date")`. Zastavení projektu zachová volumes. [Uložená měření, plány a kontrola obnovených indexů](results/mongodb-query-12.json).
+
+### Kontrolní hodnoty
+
+Uložené výsledky porovná samostatný skript s původními NDJSON soubory. Bere v úvahu místní týdny včetně změn letního času a práci oprav dělí nezávisle přes přesné zlomky. Vyžaduje Python s daty časových zón z `data/requirements.txt`.
+
+```powershell
+python scripts/checks/verify-query-results.py
+python scripts/render-query-docs.py --check
+```
+
+| Dotaz | Kontrola shodná ve vstupu a v MongoDB |
+| --- | --- |
+| 1 | 13 969 úspěšně dokončených výrobků |
+| 2 | 5 158 783 člověkominut |
+| 3 | 14 040 ukončených výrobků s betonáží |
+| 4 | 13 780 kladných překryvů |
+| 5 | 14 094 zahájených betonáží a 0 záporných čekání |
+| 6 | 3 080 vad u 2 248 různých výrobků |
+| 7 | 39 820 prvních úspěšných kontrol |
+| 8 | 127 749 člověkominut před rozdělením i po něm |
+| 9 | 44 613 kontrol a 2 456 neúspěšných výsledků |
+| 10 | 13 969 kusů, 6 783 po termínu, 7 169 před termínem, 17 přesně |
+| 11 | 71 vyřazených kusů v 59 zakázkách, 293 284,3 kg |
+| 12 | 1 305 shodných červencových kontrol v obou variantách |
+
+Při běhu na MongoDB 9.0.9 přes `mongos` v již naplněném izolovaném projektu `precast-data-20261228-e71b` prošly oba režimy. Pět uložených časů `executionStats` bez indexu bylo 5, 5, 4, 4, 5 ms, s indexem 1, 2, 2, 2, 1 ms. Opakování celého pokusu vrátilo 4, 4, 4, 4, 4 ms bez indexu a 2, 1, 2, 1, 2 ms s indexem. V obou pokusech byly výsledky shodné a v kolekci `inspections` nakonec zůstaly tři původní indexy. Následný `check` potvrdil 103 374 dokumentů, ověřená oprávnění a očekávanou distribuci.
 
 ## Ověření v odděleném projektu
 
@@ -43,21 +98,24 @@ Zvolte dosud nepoužité jméno Compose projektu (níže `nosql-mongo-test`). St
 ```text
 docker compose --env-file .env.example -p nosql-mongo-test config --quiet
 docker compose --env-file .env.example -p nosql-mongo-test up -d
+docker compose --env-file .env.example -p nosql-mongo-test wait data-init
 docker compose --env-file .env.example -p nosql-mongo-test run --rm check
+docker compose --env-file .env.example -p nosql-mongo-test run --rm check-analysis
+docker compose --env-file .env.example -p nosql-mongo-test run --rm check-validation
 docker compose --env-file .env.example -p nosql-mongo-test ps -a
 docker compose --env-file .env.example -p nosql-mongo-test up -d
-docker compose --env-file .env.example -p nosql-mongo-test run --rm check
-docker compose --env-file .env.example -p nosql-mongo-test restart shard01-1 mongos
-docker compose --env-file .env.example -p nosql-mongo-test run --rm check
+docker compose --env-file .env.example -p nosql-mongo-test run --rm --no-deps data-init
+docker compose --env-file .env.example -p nosql-mongo-test restart mongos
+docker compose --env-file .env.example -p nosql-mongo-test run --rm --no-deps check
 ```
 
 Pro samostatnou zkoušku idempotence je potřeba skutečně znovu spustit inicializátory nad stejnými volumes. Ověřte opětovné spuštění i stav, kdy byl proces přerušen po založení `shard_setup` a před sjednocením priorit. Zkontrolujte také opakovaný start s primárem zvoleným mimo člena `-1`. Ověřte, že při chybě konfigurace skript nic neobnovuje nuceně.
 
-Paměť se měří při startu a v klidu přes `docker compose stats --no-stream`. `docker inspect` nad konkrétními kontejnery ukazuje `.State.OOMKilled` a `.RestartCount`. Později změřte i import a agregace.
+Paměť během importu vzorkujte přes `docker stats --no-stream` nad kontejnerem `data-init` ze druhého terminálu. `docker inspect` nad konkrétními kontejnery ukazuje `.State.OOMKilled` a `.RestartCount`. Pro test obnovy v dalším odděleném projektu lze nastavit menší dávku, počkat na potvrzené vložení části dat, ukončit pouze `data-init` a znovu jej spustit. Z logu se mají dát oddělit již shodné dokumenty od doplněných. Při běžném provozu je dávka 1 000 dokumentů. Měření paměti finálních agregací zůstává otevřené.
 
 ## Výsledky běhových zkoušek
 
-Autorka projektu potvrdila, že na svém počítači spustila infrastrukturu příkazem `docker compose up -d` a že následný příkaz `docker compose run --rm --no-deps check` skončil s návratovým kódem `0`. Toto ověření pokrývá cluster a oprávnění. Generování, import a distribuce aplikačních dat patří do další etapy.
+Autorka projektu potvrdila, že na svém počítači spustila infrastrukturu příkazem `docker compose up -d` a že tehdejší příkaz `docker compose run --rm --no-deps check` skončil s návratovým kódem `0`. Toto historické ověření pokrývalo cluster a oprávnění.
 
 Dne 22. 12. 2026 proběhlo následující ověření s připnutým obrazem `mongo:9.0.9-resolute`, hodnotami z `.env.example` a samostatnými volumes v projektu `nosql-mongo-verified-20261222-7d41`. Tento projekt zůstal běžet.
 
@@ -71,8 +129,54 @@ Dne 22. 12. 2026 proběhlo následující ověření s připnutým obrazem `mong
 | `stat` na config serveru a `listCollections` čtecím účtem | Klíč měl vlastníka `mongodb:mongodb` a režim `0400`. Aplikační databáze vykázala 0 kolekcí. |
 | `docker compose stats --no-stream` a vzorkování sondy | Nejvyšší odečtený součet při inicializaci a ověřování 2 221 MiB, jednorázový odečet v klidu 1 745 MiB. Jedna sonda `mongosh` měla vzorkovanou špičku RSS 272 748 KiB. |
 
-Při vývoji se také ověřilo pokračování nad existujícími sadami s dočasnými prioritami a opakování bootstrapu routeru po zamítnutí vytvoření účtu. Starší dvakrát použitá testovací prostředí byla zastavena se zachovanými volumes. Nebyl použit `docker compose down -v`. Fyzický 16GB host, produkční zátěž a praktické měření při importu a agregacích zbývají.
+Při vývoji infrastruktury se také ověřilo pokračování nad existujícími sadami s dočasnými prioritami a opakování bootstrapu routeru po zamítnutí vytvoření účtu. Starší dvakrát použitá testovací prostředí byla zastavena se zachovanými volumes. Otevřený zůstává test na fyzickém 16GB hostu a měření finálních agregačních dotazů.
 
 ### Pozorování k prostředí Dockeru
 
 Docker při ověření vypsal upozornění `Your kernel does not support swap limit capabilities or the cgroup is not mounted. Memory limited without swap.` Hláška se týká podpory samostatného limitu swapu v hostitelském prostředí. Limity RAM `mem_limit` v konfiguraci Compose zůstávají nastavené. [Docker – omezení prostředků kontejnerů](https://docs.docker.com/engine/containers/resource_constraints/).
+
+## Běhové ověření aplikační vrstvy
+
+Dne 28. 12. 2026 proběhly zkoušky na Windows, Rancher Desktop a WSL 2. Docker Engine 29.9.2 měl přibližně 15,47 GiB paměti. Testy použily připnutý `mongo:9.0.9-resolute`, Compose v5.7.0 a samostatné pojmenované volumes projektů `precast-data-20261228-e71b` a `precast-recovery-20261228-a9f2`.
+
+| Zkouška | Pozorovaný výsledek |
+| --- | --- |
+| `config --quiet`, čisté `up -d`, `docker wait` na `data-init` | Kódy 0, všech 13 databázových služeb zdravých a všech 7 inicializátorů skončilo s kódem 0. Import vložil 14 094, 44 667 a 44 613 dokumentů. |
+| `run --rm check` | Kód 0. Logické počty a součty vlastněných dokumentů se shodují. `FINAL_INSPECTION` v intervalu `[2025-06-30T22:00:00Z, 2025-07-31T22:00:00Z)` má 1 305 dokumentů. Přístup kontrolovanými účty odpovídal rolím. |
+| `run --rm --no-deps check-validation` | Kód 0. Tři platné příklady prošly a deset neplatných skončilo kódem `DocumentValidationFailure` 121. Ověřený vzorek měl `_id` typu `int`, celé desetinné měření i objem typu `double` a čas typu `date`. |
+| `run --rm --no-deps check-analysis` | Kód 0 při provedení příkazu v `admin`. Příkaz má v MongoDB 9.0.9 také požadavek na oprávnění `find` pro analyzovaný jmenný prostor. Výsledky jsou níže. |
+| Druhé `up -d` a výslovné `run --rm --no-deps data-init` | Kód 0, celkem 0 vložených, 0 nalezených při upsertu a 103 374 přeskočených po porovnání obsahu. |
+| `stop shard01-1 shard01-2 shard01-3 mongos`, `up -d`, `run --rm --no-deps check` | Kontrola s kódem 0 potvrdila zdravou replikaci a stejný součet dokumentů, rozložení a počet červencových kontrol. Služby použily zachované volumes. |
+| Přerušení po potvrzení první kolekce v samostatném projektu | `stop -t 0 data-init` skončil pro kontejner kódem 143. Další `up -d data-init` dokončil import s kódem 0. Přeskočil 14 094 výrobků a 1 000 operací, vložil zbývajících 43 667 operací a všech 44 613 kontrol. Úplná následná kontrola vrátila kód 0. |
+| Konflikt již uložených dat v projektu obnovy | Změnu hmotnosti výrobku `_id=1` importér rozpoznal jako odlišný obsah a skončil kódem 1. Testovací změna byla vrácena. |
+| Paměť a restarty kontejnerů | Na jednom čistém běhu mělo 20 kontejnerů při kontrole `OOMKilled=false` a `RestartCount=0`. Ze 103 odečtů `docker stats --no-stream` pro `data-init` během jeho běhu vyšlo **193,6–233,5 MiB** při limitu 384 MiB. Upserty včetně čtení vstupů trvaly **182,36 s** a celá služba **207,96 s**. |
+
+### Rozsahy a počty
+
+MongoDB 9.0.9 přijala požadavek s `numInitialChunks: 6`, ale použila vestavěné rozdělení prázdné hashované kolekce. Před importem i po něm byly **3 chunky v každé kolekci**, po jednom na každém shardu. Pro všechny tři kolekce byly pozorované hranice polouzavřených intervalů v hashovaném prostoru následující. Hranice mohou mít při jiném nasazení jiné vlastníky.
+
+| Vlastník | Dolní mez včetně | Horní mez bez této hodnoty |
+| --- | --- | --- |
+| `shard03` | `MinKey` | −3074457345618258602 |
+| `shard01` | −3074457345618258602 | 3074457345618258602 |
+| `shard02` | 3074457345618258602 | `MaxKey` |
+
+Výstup níže je z `$shardedDataDistribution`. Bajty vyjadřují velikost nekomprimovaných dat vlastněných jednotlivým shardem podle statistik serveru. V tomto běhu vlastnil každý shard jediný chunk dané kolekce, takže hodnota zároveň vyjadřuje objem dat v tomto chunku. Údaje počítají jen vlastněné dokumenty bez replik a indexů. `sh.status(true)` potvrdil hranice, vlastníky a zapnuté vyrovnávání kolekcí. `getShardDistribution()` zobrazil distribuci a velikost pro každou kolekci.
+
+| Kolekce | `shard01` dokumenty / B | `shard02` dokumenty / B | `shard03` dokumenty / B |
+| --- | ---: | ---: | ---: |
+| `products` | 4 762 / 2 419 096 | 4 567 / 2 320 036 | 4 765 / 2 420 620 |
+| `production_records` | 15 051 / 2 889 792 | 14 502 / 2 784 384 | 15 114 / 2 901 888 |
+| `inspections` | 15 033 / 2 826 204 | 14 489 / 2 723 932 | 15 091 / 2 837 108 |
+
+Ve všech devíti dvojicích kolekce a shard bylo 0 osiřelých dokumentů a 0 osiřelých bajtů. Při kontrole zdraví měl každý shard jeden primár a dva zdravé sekundáry. Vzorkované zpoždění sekundárů podle `optimeDate` bylo 0 s pro datové shardy a 1 s pro dva sekundáry CSRS. Jde o okamžik kontroly.
+
+### Výsledky analyzeShardKey
+
+Měřeno přes `mongos` v databázi `admin` voláním `keyCharacteristics: true`, `sampleRate: 1` a `readWriteDistribution: false`. Metriky popisují hodnoty klíče a jejich vztah k pořadí uložených záznamů. Směrování aplikační zátěže zůstává k ověření měřením budoucích dotazů.
+
+| Kolekce | Klíč | Vzorek | Kardinalita | Maximální četnost | Monotónnost |
+| --- | --- | ---: | ---: | ---: | --- |
+| `products` | `_id: "hashed"` | 14 094 | 14 094 | 1 | `not monotonic`, korelace 0 |
+| `production_records` | `product_id: "hashed"` | 44 667 | 14 094 | 6 | `not monotonic`, korelace 0 |
+| `inspections` | `product_id: "hashed"` | 44 613 | 14 094 | 6 | `not monotonic`, korelace 0 |

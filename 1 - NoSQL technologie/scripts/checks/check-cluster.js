@@ -1,5 +1,7 @@
 load("/scripts/mongo.js");
 load("/scripts/checks/check-security.js");
+load("/scripts/application.js");
+load("/scripts/checks/check-data.js");
 
 async function checkReplicaSet(name, hosts, account, report) {
     const hellos = [];
@@ -78,6 +80,12 @@ async function checkCluster() {
         await checkReplicaSet(name, replicaHosts(name, shardPort), account, report);
     }
     await report("Account permissions", async () => await checkSecurity(router, monitor));
+    if (process.env.MONGO_CHECK_INFRA_ONLY !== "1") {
+        await report("Application data", async () => {
+            const connection = await openMongo(router, {account: monitor, socketTimeoutMS: 120000});
+            await checkApplication(router, connection);
+        });
+    }
     requireState(errors.length === 0, `Cluster verification failed (${errors.length} checks)`);
     print("Cluster infrastructure verified.");
 }

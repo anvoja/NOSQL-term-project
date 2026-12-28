@@ -1,6 +1,6 @@
 # Plán analytických dotazů a clusterových experimentů
 
-Prvních jedenáct dotazů vychází z vygenerovaných souborů závodu. Dotazy 12–15 závisí na budoucím importu a připravené testovací databázi. Výstupy níže popisují očekávaná pole. Přesné příkazy, výsledky a jejich interpretace vzniknou při realizaci. Typy a vztahy jsou v [datovém modelu](mongodb-data-model.md).
+Dotazy 1–11 a indexový experiment 12 jsou implementované a ověřené na MongoDB 9.0.9. Tři clusterové experimenty 13–15 zůstávají plánované. Níže jsou návrhové postupy. Kanónické příkazy a skutečné výstupy jsou v [queries.txt](../1%20-%20NoSQL%20technologie/queries.txt) a [README první části](../1%20-%20NoSQL%20technologie/README.md#dotazy). Typy a vztahy jsou v [datovém modelu](mongodb-data-model.md).
 
 ## 1. Průměrná a mediánová doba výroby podle typu
 
@@ -70,7 +70,7 @@ Prvních jedenáct dotazů vychází z vygenerovaných souborů závodu. Dotazy 
 - **Otázka.** Které vadě připadá největší podíl z celkového času stráveného opravami?
 - **Vstupy.** `production_records.operation`, `triggered_by_inspection_id`, `started_at`, `finished_at`, `workers` a `inspections._id`, `inspection_type`, `defects.code`.
 - **Postup.** Vybrat dokončené opravy a vypočítat člověkohodiny. Pomocí `$lookup` připojit vyvolávající kontrolu, před `$unwind` počet vad použít k rozdělení člověkohodin rovným dílem. Nakonec sečíst podle kódu a fáze.
-- **Výstup.** Typ kontroly, kód vady, počet přiřazení a alokované člověkohodiny.
+- **Výstup.** Kód vady, počet relevantních oprav, alokované člověkohodiny, průměr na opravu a rozpad podle typu kontroly. Kontrolní součet vychází z přesných jednotek před převodem na hodiny.
 - **Netrivialita.** Dělení před rozbalením pole zachovává celkový objem práce. Rovnoměrná alokace je analytický předpoklad.
 - **Okraje.** Rozpracované opravy se odliší. Nepřipojitelný doklad nebo prázdné pole vad znamená chybu integrity. Neopravitelné vady se bez odpovídající opravy neobjeví ve výsledku.
 
@@ -105,7 +105,7 @@ Prvních jedenáct dotazů vychází z vygenerovaných souborů závodu. Dotazy 
 
 - **Otázka.** Zlepší složený index vyhledávání finálních kontrol v daném časovém období se sestupným časovým pořadím?
 - **Vstupy.** `inspections.inspection_type`, `inspected_at` a stabilní interval s výsledky, například červenec 2025.
-- **Postup.** Vyhodnotit stejný výběr s řazením před vytvořením indexu a po něm pomocí `explain("executionStats")`. Kandidátem je index s přesnou podmínkou typu kontroly před časovým rozsahem a řazením. Udržet stejný rozsah, data, topologii a projekci. Porovnat skutečně vybrané plány a měření zopakovat. [MongoDB – výstup explain](https://www.mongodb.com/docs/manual/reference/explain-results/).
+- **Postup.** Vyhodnotit stejný výběr s řazením před vytvořením indexu a po něm pomocí `explain("executionStats")`. Použitý index `idx_inspections_type_date` obsahuje typ kontroly a sestupný čas. Udržet stejný rozsah, data, topologii a projekci. Porovnat pět měření v každé variantě a poté obnovit původní stav indexů. [MongoDB – výstup explain](https://www.mongodb.com/docs/manual/reference/explain-results/).
 - **Výstup.** Varianta, plán a použité indexy, počet shardů, `nReturned`, `totalKeysExamined`, `totalDocsExamined`, čas vykonání.
 - **Netrivialita.** Ověřuje vliv indexu na vyhledávání a řazení uvnitř shardů i případné slučování výsledků na routeru.
 - **Okraje.** Čas ovlivňuje cache a malá sada, proto je důležitý počet prohlédnutých klíčů a dokumentů. Index může plánovač odmítnout. Obě varianty musí vrátit stejný počet výsledků.

@@ -25,6 +25,7 @@ x-daemon: &daemon
 
 x-key: &key mongo-keyfile:/run/mongo-key:ro
 x-scripts: &scripts "${MONGO_SCRIPTS_DIR:-./scripts}:/scripts:ro"
+x-app-data: &app-data "${MONGO_DATA_DIR:-./data}:/application-data:ro"
 
 x-shard-env: &shard-env
   MONGO_PORT: "${MONGO_SHARD_PORT:-27018}"
@@ -259,6 +260,25 @@ services:
     depends_on:
       mongos: {condition: service_healthy}
 
+  data-init:
+    <<: *client
+    networks: [mongo]
+    mem_limit: "${MONGO_DATA_INIT_MEMORY:-384m}"
+    volumes: [*scripts, *app-data]
+    entrypoint: [timeout, "${MONGO_DATA_INIT_TIMEOUT_SECONDS:-900}s", mongosh, --quiet, --norc, --nodb, --file]
+    command: [/scripts/init/data-init.js]
+    environment:
+      <<: *client-env
+      MONGOS_PORT: "${MONGOS_PORT:-27017}"
+      MONGO_SHARD_PORT: "${MONGO_SHARD_PORT:-27018}"
+      MONGO_DATA_PATH: /application-data
+      MONGO_IMPORT_BATCH_SIZE: "${MONGO_IMPORT_BATCH_SIZE:-1000}"
+      MONGO_CLUSTER_SETUP_PASSWORD: "${MONGO_CLUSTER_SETUP_PASSWORD:?Missing cluster setup password}"
+      MONGO_QUALITY_WRITER_PASSWORD: "${MONGO_QUALITY_WRITER_PASSWORD:?Missing writer password}"
+      MONGO_QUALITY_ANALYST_PASSWORD: "${MONGO_QUALITY_ANALYST_PASSWORD:?Missing shard-analysis password}"
+    depends_on:
+      init-cluster: {condition: service_completed_successfully}
+
   check:
     <<: *client
     profiles: [tools]
@@ -279,7 +299,37 @@ services:
       MONGO_SHARD03_MONITOR_PASSWORD: "${MONGO_SHARD03_MONITOR_PASSWORD:?Missing shard03 monitor password}"
     depends_on:
       mongos: {condition: service_healthy}
-      init-cluster: {condition: service_completed_successfully}
+      data-init: {condition: service_completed_successfully}
+
+  check-analysis:
+    <<: *client
+    profiles: [tools]
+    networks: [mongo]
+    mem_limit: 256m
+    entrypoint: [timeout, 180s, mongosh, --quiet, --norc, --nodb, --file]
+    command: [/scripts/checks/check-analysis.js]
+    environment:
+      <<: *client-env
+      MONGOS_PORT: "${MONGOS_PORT:-27017}"
+      MONGO_QUALITY_ANALYST_PASSWORD: "${MONGO_QUALITY_ANALYST_PASSWORD:?Missing shard-analysis password}"
+    depends_on:
+      data-init: {condition: service_completed_successfully}
+
+  check-validation:
+    <<: *client
+    profiles: [tools]
+    networks: [mongo]
+    mem_limit: 256m
+    volumes: [*scripts, *app-data]
+    entrypoint: [timeout, 180s, mongosh, --quiet, --norc, --nodb, --file]
+    command: [/scripts/checks/check-validation.js]
+    environment:
+      <<: *client-env
+      MONGOS_PORT: "${MONGOS_PORT:-27017}"
+      MONGO_DATA_PATH: /application-data
+      MONGO_QUALITY_WRITER_PASSWORD: "${MONGO_QUALITY_WRITER_PASSWORD:?Missing writer password}"
+    depends_on:
+      data-init: {condition: service_completed_successfully}
 
 networks:
   mongo:

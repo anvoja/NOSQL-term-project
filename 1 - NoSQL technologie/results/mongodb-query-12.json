@@ -1,0 +1,3644 @@
+{
+  "query": 12,
+  "resultCount": 1305,
+  "identicalResults": true,
+  "restoredIndexes": [
+    "_id_",
+    "idx_inspections_product_hashed",
+    "idx_inspections_product_type_attempt"
+  ],
+  "sample": [
+    {
+      "_id": 25814,
+      "product_id": 8154,
+      "inspected_at": {
+        "$date": "2025-07-31T15:30:00Z"
+      },
+      "inspection_type": "FINAL_INSPECTION",
+      "result": "PASSED"
+    },
+    {
+      "_id": 25810,
+      "product_id": 8153,
+      "inspected_at": {
+        "$date": "2025-07-31T15:30:00Z"
+      },
+      "inspection_type": "FINAL_INSPECTION",
+      "result": "PASSED"
+    },
+    {
+      "_id": 25804,
+      "product_id": 8151,
+      "inspected_at": {
+        "$date": "2025-07-31T15:09:00Z"
+      },
+      "inspection_type": "FINAL_INSPECTION",
+      "result": "PASSED"
+    }
+  ],
+  "baseline": {
+    "measurements": [
+      {
+        "run": 1,
+        "nReturned": 1305,
+        "totalDocsExamined": 44613,
+        "totalKeysExamined": 0,
+        "executionTimeMillis": 5,
+        "routerStage": "SHARD_MERGE_SORT",
+        "targetedShards": 3,
+        "shards": [
+          {
+            "shard": "shard01",
+            "stages": [
+              "PROJECTION_DEFAULT",
+              "SORT",
+              "SHARDING_FILTER",
+              "COLLSCAN"
+            ],
+            "indexes": [],
+            "nReturned": 428,
+            "docsExamined": 15033,
+            "keysExamined": 0,
+            "executionTimeMillis": 4,
+            "executionTimeMillisEstimate": 0
+          },
+          {
+            "shard": "shard02",
+            "stages": [
+              "PROJECTION_DEFAULT",
+              "SORT",
+              "SHARDING_FILTER",
+              "COLLSCAN"
+            ],
+            "indexes": [],
+            "nReturned": 429,
+            "docsExamined": 14489,
+            "keysExamined": 0,
+            "executionTimeMillis": 4,
+            "executionTimeMillisEstimate": 0
+          },
+          {
+            "shard": "shard03",
+            "stages": [
+              "PROJECTION_DEFAULT",
+              "SORT",
+              "SHARDING_FILTER",
+              "COLLSCAN"
+            ],
+            "indexes": [],
+            "nReturned": 448,
+            "docsExamined": 15091,
+            "keysExamined": 0,
+            "executionTimeMillis": 4,
+            "executionTimeMillisEstimate": 0
+          }
+        ],
+        "winningPlan": {
+          "stage": "SHARD_MERGE_SORT",
+          "shards": [
+            {
+              "explainVersion": "1",
+              "shardName": "shard03",
+              "connectionString": "shard03/shard03-1:27018,shard03-2:27018,shard03-3:27018",
+              "serverInfo": {
+                "host": "9930e7435bbd",
+                "port": 27018,
+                "version": "9.0.9",
+                "gitVersion": "3c0ef9430ed5f00da8d56f89630cacfa5a37ae0d"
+              },
+              "namespace": "precast_quality.inspections",
+              "parsedQuery": {
+                "$and": [
+                  {
+                    "inspection_type": {
+                      "$eq": "FINAL_INSPECTION"
+                    }
+                  },
+                  {
+                    "inspected_at": {
+                      "$lt": {
+                        "$date": "2025-07-31T22:00:00Z"
+                      }
+                    }
+                  },
+                  {
+                    "inspected_at": {
+                      "$gte": {
+                        "$date": "2025-06-30T22:00:00Z"
+                      }
+                    }
+                  }
+                ]
+              },
+              "indexFilterSet": false,
+              "queryHash": "5F6ED8FB",
+              "planCacheShapeHash": "5F6ED8FB",
+              "planCacheKey": "9E11CA37",
+              "optimizationTimeMillis": 0,
+              "optimizationTimeMicros": 256,
+              "maxIndexedOrSolutionsReached": false,
+              "maxIndexedAndSolutionsReached": false,
+              "maxScansToExplodeReached": false,
+              "prunedSimilarIndexes": false,
+              "winningPlan": {
+                "isCached": false,
+                "stage": "PROJECTION_DEFAULT",
+                "transformBy": {
+                  "_id": 1,
+                  "product_id": 1,
+                  "inspection_type": 1,
+                  "inspected_at": 1,
+                  "result": 1,
+                  "$sortKey": {
+                    "$meta": "sortKey"
+                  }
+                },
+                "inputStage": {
+                  "stage": "SORT",
+                  "sortPattern": {
+                    "inspected_at": -1
+                  },
+                  "memLimit": 104857600,
+                  "type": "simple",
+                  "inputStage": {
+                    "stage": "SHARDING_FILTER",
+                    "inputStage": {
+                      "stage": "COLLSCAN",
+                      "filter": {
+                        "$and": [
+                          {
+                            "inspection_type": {
+                              "$eq": "FINAL_INSPECTION"
+                            }
+                          },
+                          {
+                            "inspected_at": {
+                              "$lt": {
+                                "$date": "2025-07-31T22:00:00Z"
+                              }
+                            }
+                          },
+                          {
+                            "inspected_at": {
+                              "$gte": {
+                                "$date": "2025-06-30T22:00:00Z"
+                              }
+                            }
+                          }
+                        ]
+                      },
+                      "nss": "precast_quality.inspections",
+                      "direction": "forward"
+                    }
+                  }
+                }
+              },
+              "rejectedPlans": []
+            },
+            {
+              "explainVersion": "1",
+              "shardName": "shard02",
+              "connectionString": "shard02/shard02-1:27018,shard02-2:27018,shard02-3:27018",
+              "serverInfo": {
+                "host": "7beb1154a039",
+                "port": 27018,
+                "version": "9.0.9",
+                "gitVersion": "3c0ef9430ed5f00da8d56f89630cacfa5a37ae0d"
+              },
+              "namespace": "precast_quality.inspections",
+              "parsedQuery": {
+                "$and": [
+                  {
+                    "inspection_type": {
+                      "$eq": "FINAL_INSPECTION"
+                    }
+                  },
+                  {
+                    "inspected_at": {
+                      "$lt": {
+                        "$date": "2025-07-31T22:00:00Z"
+                      }
+                    }
+                  },
+                  {
+                    "inspected_at": {
+                      "$gte": {
+                        "$date": "2025-06-30T22:00:00Z"
+                      }
+                    }
+                  }
+                ]
+              },
+              "indexFilterSet": false,
+              "queryHash": "5F6ED8FB",
+              "planCacheShapeHash": "5F6ED8FB",
+              "planCacheKey": "9E11CA37",
+              "optimizationTimeMillis": 0,
+              "optimizationTimeMicros": 253,
+              "maxIndexedOrSolutionsReached": false,
+              "maxIndexedAndSolutionsReached": false,
+              "maxScansToExplodeReached": false,
+              "prunedSimilarIndexes": false,
+              "winningPlan": {
+                "isCached": false,
+                "stage": "PROJECTION_DEFAULT",
+                "transformBy": {
+                  "_id": 1,
+                  "product_id": 1,
+                  "inspection_type": 1,
+                  "inspected_at": 1,
+                  "result": 1,
+                  "$sortKey": {
+                    "$meta": "sortKey"
+                  }
+                },
+                "inputStage": {
+                  "stage": "SORT",
+                  "sortPattern": {
+                    "inspected_at": -1
+                  },
+                  "memLimit": 104857600,
+                  "type": "simple",
+                  "inputStage": {
+                    "stage": "SHARDING_FILTER",
+                    "inputStage": {
+                      "stage": "COLLSCAN",
+                      "filter": {
+                        "$and": [
+                          {
+                            "inspection_type": {
+                              "$eq": "FINAL_INSPECTION"
+                            }
+                          },
+                          {
+                            "inspected_at": {
+                              "$lt": {
+                                "$date": "2025-07-31T22:00:00Z"
+                              }
+                            }
+                          },
+                          {
+                            "inspected_at": {
+                              "$gte": {
+                                "$date": "2025-06-30T22:00:00Z"
+                              }
+                            }
+                          }
+                        ]
+                      },
+                      "nss": "precast_quality.inspections",
+                      "direction": "forward"
+                    }
+                  }
+                }
+              },
+              "rejectedPlans": []
+            },
+            {
+              "explainVersion": "1",
+              "shardName": "shard01",
+              "connectionString": "shard01/shard01-1:27018,shard01-2:27018,shard01-3:27018",
+              "serverInfo": {
+                "host": "4202ca84d5d1",
+                "port": 27018,
+                "version": "9.0.9",
+                "gitVersion": "3c0ef9430ed5f00da8d56f89630cacfa5a37ae0d"
+              },
+              "namespace": "precast_quality.inspections",
+              "parsedQuery": {
+                "$and": [
+                  {
+                    "inspection_type": {
+                      "$eq": "FINAL_INSPECTION"
+                    }
+                  },
+                  {
+                    "inspected_at": {
+                      "$lt": {
+                        "$date": "2025-07-31T22:00:00Z"
+                      }
+                    }
+                  },
+                  {
+                    "inspected_at": {
+                      "$gte": {
+                        "$date": "2025-06-30T22:00:00Z"
+                      }
+                    }
+                  }
+                ]
+              },
+              "indexFilterSet": false,
+              "queryHash": "5F6ED8FB",
+              "planCacheShapeHash": "5F6ED8FB",
+              "planCacheKey": "9E11CA37",
+              "optimizationTimeMillis": 0,
+              "optimizationTimeMicros": 257,
+              "maxIndexedOrSolutionsReached": false,
+              "maxIndexedAndSolutionsReached": false,
+              "maxScansToExplodeReached": false,
+              "prunedSimilarIndexes": false,
+              "winningPlan": {
+                "isCached": false,
+                "stage": "PROJECTION_DEFAULT",
+                "transformBy": {
+                  "_id": 1,
+                  "product_id": 1,
+                  "inspection_type": 1,
+                  "inspected_at": 1,
+                  "result": 1,
+                  "$sortKey": {
+                    "$meta": "sortKey"
+                  }
+                },
+                "inputStage": {
+                  "stage": "SORT",
+                  "sortPattern": {
+                    "inspected_at": -1
+                  },
+                  "memLimit": 104857600,
+                  "type": "simple",
+                  "inputStage": {
+                    "stage": "SHARDING_FILTER",
+                    "inputStage": {
+                      "stage": "COLLSCAN",
+                      "filter": {
+                        "$and": [
+                          {
+                            "inspection_type": {
+                              "$eq": "FINAL_INSPECTION"
+                            }
+                          },
+                          {
+                            "inspected_at": {
+                              "$lt": {
+                                "$date": "2025-07-31T22:00:00Z"
+                              }
+                            }
+                          },
+                          {
+                            "inspected_at": {
+                              "$gte": {
+                                "$date": "2025-06-30T22:00:00Z"
+                              }
+                            }
+                          }
+                        ]
+                      },
+                      "nss": "precast_quality.inspections",
+                      "direction": "forward"
+                    }
+                  }
+                }
+              },
+              "rejectedPlans": []
+            }
+          ]
+        }
+      },
+      {
+        "run": 2,
+        "nReturned": 1305,
+        "totalDocsExamined": 44613,
+        "totalKeysExamined": 0,
+        "executionTimeMillis": 5,
+        "routerStage": "SHARD_MERGE_SORT",
+        "targetedShards": 3,
+        "shards": [
+          {
+            "shard": "shard01",
+            "stages": [
+              "PROJECTION_DEFAULT",
+              "SORT",
+              "SHARDING_FILTER",
+              "COLLSCAN"
+            ],
+            "indexes": [],
+            "nReturned": 428,
+            "docsExamined": 15033,
+            "keysExamined": 0,
+            "executionTimeMillis": 4,
+            "executionTimeMillisEstimate": 0
+          },
+          {
+            "shard": "shard02",
+            "stages": [
+              "PROJECTION_DEFAULT",
+              "SORT",
+              "SHARDING_FILTER",
+              "COLLSCAN"
+            ],
+            "indexes": [],
+            "nReturned": 429,
+            "docsExamined": 14489,
+            "keysExamined": 0,
+            "executionTimeMillis": 4,
+            "executionTimeMillisEstimate": 0
+          },
+          {
+            "shard": "shard03",
+            "stages": [
+              "PROJECTION_DEFAULT",
+              "SORT",
+              "SHARDING_FILTER",
+              "COLLSCAN"
+            ],
+            "indexes": [],
+            "nReturned": 448,
+            "docsExamined": 15091,
+            "keysExamined": 0,
+            "executionTimeMillis": 4,
+            "executionTimeMillisEstimate": 2
+          }
+        ],
+        "winningPlan": {
+          "stage": "SHARD_MERGE_SORT",
+          "shards": [
+            {
+              "explainVersion": "1",
+              "shardName": "shard02",
+              "connectionString": "shard02/shard02-1:27018,shard02-2:27018,shard02-3:27018",
+              "serverInfo": {
+                "host": "7beb1154a039",
+                "port": 27018,
+                "version": "9.0.9",
+                "gitVersion": "3c0ef9430ed5f00da8d56f89630cacfa5a37ae0d"
+              },
+              "namespace": "precast_quality.inspections",
+              "parsedQuery": {
+                "$and": [
+                  {
+                    "inspection_type": {
+                      "$eq": "FINAL_INSPECTION"
+                    }
+                  },
+                  {
+                    "inspected_at": {
+                      "$lt": {
+                        "$date": "2025-07-31T22:00:00Z"
+                      }
+                    }
+                  },
+                  {
+                    "inspected_at": {
+                      "$gte": {
+                        "$date": "2025-06-30T22:00:00Z"
+                      }
+                    }
+                  }
+                ]
+              },
+              "indexFilterSet": false,
+              "queryHash": "5F6ED8FB",
+              "planCacheShapeHash": "5F6ED8FB",
+              "planCacheKey": "9E11CA37",
+              "optimizationTimeMillis": 0,
+              "optimizationTimeMicros": 107,
+              "maxIndexedOrSolutionsReached": false,
+              "maxIndexedAndSolutionsReached": false,
+              "maxScansToExplodeReached": false,
+              "prunedSimilarIndexes": false,
+              "winningPlan": {
+                "isCached": false,
+                "stage": "PROJECTION_DEFAULT",
+                "transformBy": {
+                  "_id": 1,
+                  "product_id": 1,
+                  "inspection_type": 1,
+                  "inspected_at": 1,
+                  "result": 1,
+                  "$sortKey": {
+                    "$meta": "sortKey"
+                  }
+                },
+                "inputStage": {
+                  "stage": "SORT",
+                  "sortPattern": {
+                    "inspected_at": -1
+                  },
+                  "memLimit": 104857600,
+                  "type": "simple",
+                  "inputStage": {
+                    "stage": "SHARDING_FILTER",
+                    "inputStage": {
+                      "stage": "COLLSCAN",
+                      "filter": {
+                        "$and": [
+                          {
+                            "inspection_type": {
+                              "$eq": "FINAL_INSPECTION"
+                            }
+                          },
+                          {
+                            "inspected_at": {
+                              "$lt": {
+                                "$date": "2025-07-31T22:00:00Z"
+                              }
+                            }
+                          },
+                          {
+                            "inspected_at": {
+                              "$gte": {
+                                "$date": "2025-06-30T22:00:00Z"
+                              }
+                            }
+                          }
+                        ]
+                      },
+                      "nss": "precast_quality.inspections",
+                      "direction": "forward"
+                    }
+                  }
+                }
+              },
+              "rejectedPlans": []
+            },
+            {
+              "explainVersion": "1",
+              "shardName": "shard03",
+              "connectionString": "shard03/shard03-1:27018,shard03-2:27018,shard03-3:27018",
+              "serverInfo": {
+                "host": "9930e7435bbd",
+                "port": 27018,
+                "version": "9.0.9",
+                "gitVersion": "3c0ef9430ed5f00da8d56f89630cacfa5a37ae0d"
+              },
+              "namespace": "precast_quality.inspections",
+              "parsedQuery": {
+                "$and": [
+                  {
+                    "inspection_type": {
+                      "$eq": "FINAL_INSPECTION"
+                    }
+                  },
+                  {
+                    "inspected_at": {
+                      "$lt": {
+                        "$date": "2025-07-31T22:00:00Z"
+                      }
+                    }
+                  },
+                  {
+                    "inspected_at": {
+                      "$gte": {
+                        "$date": "2025-06-30T22:00:00Z"
+                      }
+                    }
+                  }
+                ]
+              },
+              "indexFilterSet": false,
+              "queryHash": "5F6ED8FB",
+              "planCacheShapeHash": "5F6ED8FB",
+              "planCacheKey": "9E11CA37",
+              "optimizationTimeMillis": 0,
+              "optimizationTimeMicros": 125,
+              "maxIndexedOrSolutionsReached": false,
+              "maxIndexedAndSolutionsReached": false,
+              "maxScansToExplodeReached": false,
+              "prunedSimilarIndexes": false,
+              "winningPlan": {
+                "isCached": false,
+                "stage": "PROJECTION_DEFAULT",
+                "transformBy": {
+                  "_id": 1,
+                  "product_id": 1,
+                  "inspection_type": 1,
+                  "inspected_at": 1,
+                  "result": 1,
+                  "$sortKey": {
+                    "$meta": "sortKey"
+                  }
+                },
+                "inputStage": {
+                  "stage": "SORT",
+                  "sortPattern": {
+                    "inspected_at": -1
+                  },
+                  "memLimit": 104857600,
+                  "type": "simple",
+                  "inputStage": {
+                    "stage": "SHARDING_FILTER",
+                    "inputStage": {
+                      "stage": "COLLSCAN",
+                      "filter": {
+                        "$and": [
+                          {
+                            "inspection_type": {
+                              "$eq": "FINAL_INSPECTION"
+                            }
+                          },
+                          {
+                            "inspected_at": {
+                              "$lt": {
+                                "$date": "2025-07-31T22:00:00Z"
+                              }
+                            }
+                          },
+                          {
+                            "inspected_at": {
+                              "$gte": {
+                                "$date": "2025-06-30T22:00:00Z"
+                              }
+                            }
+                          }
+                        ]
+                      },
+                      "nss": "precast_quality.inspections",
+                      "direction": "forward"
+                    }
+                  }
+                }
+              },
+              "rejectedPlans": []
+            },
+            {
+              "explainVersion": "1",
+              "shardName": "shard01",
+              "connectionString": "shard01/shard01-1:27018,shard01-2:27018,shard01-3:27018",
+              "serverInfo": {
+                "host": "4202ca84d5d1",
+                "port": 27018,
+                "version": "9.0.9",
+                "gitVersion": "3c0ef9430ed5f00da8d56f89630cacfa5a37ae0d"
+              },
+              "namespace": "precast_quality.inspections",
+              "parsedQuery": {
+                "$and": [
+                  {
+                    "inspection_type": {
+                      "$eq": "FINAL_INSPECTION"
+                    }
+                  },
+                  {
+                    "inspected_at": {
+                      "$lt": {
+                        "$date": "2025-07-31T22:00:00Z"
+                      }
+                    }
+                  },
+                  {
+                    "inspected_at": {
+                      "$gte": {
+                        "$date": "2025-06-30T22:00:00Z"
+                      }
+                    }
+                  }
+                ]
+              },
+              "indexFilterSet": false,
+              "queryHash": "5F6ED8FB",
+              "planCacheShapeHash": "5F6ED8FB",
+              "planCacheKey": "9E11CA37",
+              "optimizationTimeMillis": 0,
+              "optimizationTimeMicros": 146,
+              "maxIndexedOrSolutionsReached": false,
+              "maxIndexedAndSolutionsReached": false,
+              "maxScansToExplodeReached": false,
+              "prunedSimilarIndexes": false,
+              "winningPlan": {
+                "isCached": false,
+                "stage": "PROJECTION_DEFAULT",
+                "transformBy": {
+                  "_id": 1,
+                  "product_id": 1,
+                  "inspection_type": 1,
+                  "inspected_at": 1,
+                  "result": 1,
+                  "$sortKey": {
+                    "$meta": "sortKey"
+                  }
+                },
+                "inputStage": {
+                  "stage": "SORT",
+                  "sortPattern": {
+                    "inspected_at": -1
+                  },
+                  "memLimit": 104857600,
+                  "type": "simple",
+                  "inputStage": {
+                    "stage": "SHARDING_FILTER",
+                    "inputStage": {
+                      "stage": "COLLSCAN",
+                      "filter": {
+                        "$and": [
+                          {
+                            "inspection_type": {
+                              "$eq": "FINAL_INSPECTION"
+                            }
+                          },
+                          {
+                            "inspected_at": {
+                              "$lt": {
+                                "$date": "2025-07-31T22:00:00Z"
+                              }
+                            }
+                          },
+                          {
+                            "inspected_at": {
+                              "$gte": {
+                                "$date": "2025-06-30T22:00:00Z"
+                              }
+                            }
+                          }
+                        ]
+                      },
+                      "nss": "precast_quality.inspections",
+                      "direction": "forward"
+                    }
+                  }
+                }
+              },
+              "rejectedPlans": []
+            }
+          ]
+        }
+      },
+      {
+        "run": 3,
+        "nReturned": 1305,
+        "totalDocsExamined": 44613,
+        "totalKeysExamined": 0,
+        "executionTimeMillis": 4,
+        "routerStage": "SHARD_MERGE_SORT",
+        "targetedShards": 3,
+        "shards": [
+          {
+            "shard": "shard01",
+            "stages": [
+              "PROJECTION_DEFAULT",
+              "SORT",
+              "SHARDING_FILTER",
+              "COLLSCAN"
+            ],
+            "indexes": [],
+            "nReturned": 428,
+            "docsExamined": 15033,
+            "keysExamined": 0,
+            "executionTimeMillis": 4,
+            "executionTimeMillisEstimate": 3
+          },
+          {
+            "shard": "shard02",
+            "stages": [
+              "PROJECTION_DEFAULT",
+              "SORT",
+              "SHARDING_FILTER",
+              "COLLSCAN"
+            ],
+            "indexes": [],
+            "nReturned": 429,
+            "docsExamined": 14489,
+            "keysExamined": 0,
+            "executionTimeMillis": 4,
+            "executionTimeMillisEstimate": 2
+          },
+          {
+            "shard": "shard03",
+            "stages": [
+              "PROJECTION_DEFAULT",
+              "SORT",
+              "SHARDING_FILTER",
+              "COLLSCAN"
+            ],
+            "indexes": [],
+            "nReturned": 448,
+            "docsExamined": 15091,
+            "keysExamined": 0,
+            "executionTimeMillis": 4,
+            "executionTimeMillisEstimate": 1
+          }
+        ],
+        "winningPlan": {
+          "stage": "SHARD_MERGE_SORT",
+          "shards": [
+            {
+              "explainVersion": "1",
+              "shardName": "shard03",
+              "connectionString": "shard03/shard03-1:27018,shard03-2:27018,shard03-3:27018",
+              "serverInfo": {
+                "host": "9930e7435bbd",
+                "port": 27018,
+                "version": "9.0.9",
+                "gitVersion": "3c0ef9430ed5f00da8d56f89630cacfa5a37ae0d"
+              },
+              "namespace": "precast_quality.inspections",
+              "parsedQuery": {
+                "$and": [
+                  {
+                    "inspection_type": {
+                      "$eq": "FINAL_INSPECTION"
+                    }
+                  },
+                  {
+                    "inspected_at": {
+                      "$lt": {
+                        "$date": "2025-07-31T22:00:00Z"
+                      }
+                    }
+                  },
+                  {
+                    "inspected_at": {
+                      "$gte": {
+                        "$date": "2025-06-30T22:00:00Z"
+                      }
+                    }
+                  }
+                ]
+              },
+              "indexFilterSet": false,
+              "queryHash": "5F6ED8FB",
+              "planCacheShapeHash": "5F6ED8FB",
+              "planCacheKey": "9E11CA37",
+              "optimizationTimeMillis": 0,
+              "optimizationTimeMicros": 88,
+              "maxIndexedOrSolutionsReached": false,
+              "maxIndexedAndSolutionsReached": false,
+              "maxScansToExplodeReached": false,
+              "prunedSimilarIndexes": false,
+              "winningPlan": {
+                "isCached": false,
+                "stage": "PROJECTION_DEFAULT",
+                "transformBy": {
+                  "_id": 1,
+                  "product_id": 1,
+                  "inspection_type": 1,
+                  "inspected_at": 1,
+                  "result": 1,
+                  "$sortKey": {
+                    "$meta": "sortKey"
+                  }
+                },
+                "inputStage": {
+                  "stage": "SORT",
+                  "sortPattern": {
+                    "inspected_at": -1
+                  },
+                  "memLimit": 104857600,
+                  "type": "simple",
+                  "inputStage": {
+                    "stage": "SHARDING_FILTER",
+                    "inputStage": {
+                      "stage": "COLLSCAN",
+                      "filter": {
+                        "$and": [
+                          {
+                            "inspection_type": {
+                              "$eq": "FINAL_INSPECTION"
+                            }
+                          },
+                          {
+                            "inspected_at": {
+                              "$lt": {
+                                "$date": "2025-07-31T22:00:00Z"
+                              }
+                            }
+                          },
+                          {
+                            "inspected_at": {
+                              "$gte": {
+                                "$date": "2025-06-30T22:00:00Z"
+                              }
+                            }
+                          }
+                        ]
+                      },
+                      "nss": "precast_quality.inspections",
+                      "direction": "forward"
+                    }
+                  }
+                }
+              },
+              "rejectedPlans": []
+            },
+            {
+              "explainVersion": "1",
+              "shardName": "shard02",
+              "connectionString": "shard02/shard02-1:27018,shard02-2:27018,shard02-3:27018",
+              "serverInfo": {
+                "host": "7beb1154a039",
+                "port": 27018,
+                "version": "9.0.9",
+                "gitVersion": "3c0ef9430ed5f00da8d56f89630cacfa5a37ae0d"
+              },
+              "namespace": "precast_quality.inspections",
+              "parsedQuery": {
+                "$and": [
+                  {
+                    "inspection_type": {
+                      "$eq": "FINAL_INSPECTION"
+                    }
+                  },
+                  {
+                    "inspected_at": {
+                      "$lt": {
+                        "$date": "2025-07-31T22:00:00Z"
+                      }
+                    }
+                  },
+                  {
+                    "inspected_at": {
+                      "$gte": {
+                        "$date": "2025-06-30T22:00:00Z"
+                      }
+                    }
+                  }
+                ]
+              },
+              "indexFilterSet": false,
+              "queryHash": "5F6ED8FB",
+              "planCacheShapeHash": "5F6ED8FB",
+              "planCacheKey": "9E11CA37",
+              "optimizationTimeMillis": 0,
+              "optimizationTimeMicros": 135,
+              "maxIndexedOrSolutionsReached": false,
+              "maxIndexedAndSolutionsReached": false,
+              "maxScansToExplodeReached": false,
+              "prunedSimilarIndexes": false,
+              "winningPlan": {
+                "isCached": false,
+                "stage": "PROJECTION_DEFAULT",
+                "transformBy": {
+                  "_id": 1,
+                  "product_id": 1,
+                  "inspection_type": 1,
+                  "inspected_at": 1,
+                  "result": 1,
+                  "$sortKey": {
+                    "$meta": "sortKey"
+                  }
+                },
+                "inputStage": {
+                  "stage": "SORT",
+                  "sortPattern": {
+                    "inspected_at": -1
+                  },
+                  "memLimit": 104857600,
+                  "type": "simple",
+                  "inputStage": {
+                    "stage": "SHARDING_FILTER",
+                    "inputStage": {
+                      "stage": "COLLSCAN",
+                      "filter": {
+                        "$and": [
+                          {
+                            "inspection_type": {
+                              "$eq": "FINAL_INSPECTION"
+                            }
+                          },
+                          {
+                            "inspected_at": {
+                              "$lt": {
+                                "$date": "2025-07-31T22:00:00Z"
+                              }
+                            }
+                          },
+                          {
+                            "inspected_at": {
+                              "$gte": {
+                                "$date": "2025-06-30T22:00:00Z"
+                              }
+                            }
+                          }
+                        ]
+                      },
+                      "nss": "precast_quality.inspections",
+                      "direction": "forward"
+                    }
+                  }
+                }
+              },
+              "rejectedPlans": []
+            },
+            {
+              "explainVersion": "1",
+              "shardName": "shard01",
+              "connectionString": "shard01/shard01-1:27018,shard01-2:27018,shard01-3:27018",
+              "serverInfo": {
+                "host": "4202ca84d5d1",
+                "port": 27018,
+                "version": "9.0.9",
+                "gitVersion": "3c0ef9430ed5f00da8d56f89630cacfa5a37ae0d"
+              },
+              "namespace": "precast_quality.inspections",
+              "parsedQuery": {
+                "$and": [
+                  {
+                    "inspection_type": {
+                      "$eq": "FINAL_INSPECTION"
+                    }
+                  },
+                  {
+                    "inspected_at": {
+                      "$lt": {
+                        "$date": "2025-07-31T22:00:00Z"
+                      }
+                    }
+                  },
+                  {
+                    "inspected_at": {
+                      "$gte": {
+                        "$date": "2025-06-30T22:00:00Z"
+                      }
+                    }
+                  }
+                ]
+              },
+              "indexFilterSet": false,
+              "queryHash": "5F6ED8FB",
+              "planCacheShapeHash": "5F6ED8FB",
+              "planCacheKey": "9E11CA37",
+              "optimizationTimeMillis": 0,
+              "optimizationTimeMicros": 134,
+              "maxIndexedOrSolutionsReached": false,
+              "maxIndexedAndSolutionsReached": false,
+              "maxScansToExplodeReached": false,
+              "prunedSimilarIndexes": false,
+              "winningPlan": {
+                "isCached": false,
+                "stage": "PROJECTION_DEFAULT",
+                "transformBy": {
+                  "_id": 1,
+                  "product_id": 1,
+                  "inspection_type": 1,
+                  "inspected_at": 1,
+                  "result": 1,
+                  "$sortKey": {
+                    "$meta": "sortKey"
+                  }
+                },
+                "inputStage": {
+                  "stage": "SORT",
+                  "sortPattern": {
+                    "inspected_at": -1
+                  },
+                  "memLimit": 104857600,
+                  "type": "simple",
+                  "inputStage": {
+                    "stage": "SHARDING_FILTER",
+                    "inputStage": {
+                      "stage": "COLLSCAN",
+                      "filter": {
+                        "$and": [
+                          {
+                            "inspection_type": {
+                              "$eq": "FINAL_INSPECTION"
+                            }
+                          },
+                          {
+                            "inspected_at": {
+                              "$lt": {
+                                "$date": "2025-07-31T22:00:00Z"
+                              }
+                            }
+                          },
+                          {
+                            "inspected_at": {
+                              "$gte": {
+                                "$date": "2025-06-30T22:00:00Z"
+                              }
+                            }
+                          }
+                        ]
+                      },
+                      "nss": "precast_quality.inspections",
+                      "direction": "forward"
+                    }
+                  }
+                }
+              },
+              "rejectedPlans": []
+            }
+          ]
+        }
+      },
+      {
+        "run": 4,
+        "nReturned": 1305,
+        "totalDocsExamined": 44613,
+        "totalKeysExamined": 0,
+        "executionTimeMillis": 4,
+        "routerStage": "SHARD_MERGE_SORT",
+        "targetedShards": 3,
+        "shards": [
+          {
+            "shard": "shard01",
+            "stages": [
+              "PROJECTION_DEFAULT",
+              "SORT",
+              "SHARDING_FILTER",
+              "COLLSCAN"
+            ],
+            "indexes": [],
+            "nReturned": 428,
+            "docsExamined": 15033,
+            "keysExamined": 0,
+            "executionTimeMillis": 4,
+            "executionTimeMillisEstimate": 1
+          },
+          {
+            "shard": "shard02",
+            "stages": [
+              "PROJECTION_DEFAULT",
+              "SORT",
+              "SHARDING_FILTER",
+              "COLLSCAN"
+            ],
+            "indexes": [],
+            "nReturned": 429,
+            "docsExamined": 14489,
+            "keysExamined": 0,
+            "executionTimeMillis": 3,
+            "executionTimeMillisEstimate": 0
+          },
+          {
+            "shard": "shard03",
+            "stages": [
+              "PROJECTION_DEFAULT",
+              "SORT",
+              "SHARDING_FILTER",
+              "COLLSCAN"
+            ],
+            "indexes": [],
+            "nReturned": 448,
+            "docsExamined": 15091,
+            "keysExamined": 0,
+            "executionTimeMillis": 4,
+            "executionTimeMillisEstimate": 3
+          }
+        ],
+        "winningPlan": {
+          "stage": "SHARD_MERGE_SORT",
+          "shards": [
+            {
+              "explainVersion": "1",
+              "shardName": "shard02",
+              "connectionString": "shard02/shard02-1:27018,shard02-2:27018,shard02-3:27018",
+              "serverInfo": {
+                "host": "7beb1154a039",
+                "port": 27018,
+                "version": "9.0.9",
+                "gitVersion": "3c0ef9430ed5f00da8d56f89630cacfa5a37ae0d"
+              },
+              "namespace": "precast_quality.inspections",
+              "parsedQuery": {
+                "$and": [
+                  {
+                    "inspection_type": {
+                      "$eq": "FINAL_INSPECTION"
+                    }
+                  },
+                  {
+                    "inspected_at": {
+                      "$lt": {
+                        "$date": "2025-07-31T22:00:00Z"
+                      }
+                    }
+                  },
+                  {
+                    "inspected_at": {
+                      "$gte": {
+                        "$date": "2025-06-30T22:00:00Z"
+                      }
+                    }
+                  }
+                ]
+              },
+              "indexFilterSet": false,
+              "queryHash": "5F6ED8FB",
+              "planCacheShapeHash": "5F6ED8FB",
+              "planCacheKey": "9E11CA37",
+              "optimizationTimeMillis": 0,
+              "optimizationTimeMicros": 108,
+              "maxIndexedOrSolutionsReached": false,
+              "maxIndexedAndSolutionsReached": false,
+              "maxScansToExplodeReached": false,
+              "prunedSimilarIndexes": false,
+              "winningPlan": {
+                "isCached": false,
+                "stage": "PROJECTION_DEFAULT",
+                "transformBy": {
+                  "_id": 1,
+                  "product_id": 1,
+                  "inspection_type": 1,
+                  "inspected_at": 1,
+                  "result": 1,
+                  "$sortKey": {
+                    "$meta": "sortKey"
+                  }
+                },
+                "inputStage": {
+                  "stage": "SORT",
+                  "sortPattern": {
+                    "inspected_at": -1
+                  },
+                  "memLimit": 104857600,
+                  "type": "simple",
+                  "inputStage": {
+                    "stage": "SHARDING_FILTER",
+                    "inputStage": {
+                      "stage": "COLLSCAN",
+                      "filter": {
+                        "$and": [
+                          {
+                            "inspection_type": {
+                              "$eq": "FINAL_INSPECTION"
+                            }
+                          },
+                          {
+                            "inspected_at": {
+                              "$lt": {
+                                "$date": "2025-07-31T22:00:00Z"
+                              }
+                            }
+                          },
+                          {
+                            "inspected_at": {
+                              "$gte": {
+                                "$date": "2025-06-30T22:00:00Z"
+                              }
+                            }
+                          }
+                        ]
+                      },
+                      "nss": "precast_quality.inspections",
+                      "direction": "forward"
+                    }
+                  }
+                }
+              },
+              "rejectedPlans": []
+            },
+            {
+              "explainVersion": "1",
+              "shardName": "shard01",
+              "connectionString": "shard01/shard01-1:27018,shard01-2:27018,shard01-3:27018",
+              "serverInfo": {
+                "host": "4202ca84d5d1",
+                "port": 27018,
+                "version": "9.0.9",
+                "gitVersion": "3c0ef9430ed5f00da8d56f89630cacfa5a37ae0d"
+              },
+              "namespace": "precast_quality.inspections",
+              "parsedQuery": {
+                "$and": [
+                  {
+                    "inspection_type": {
+                      "$eq": "FINAL_INSPECTION"
+                    }
+                  },
+                  {
+                    "inspected_at": {
+                      "$lt": {
+                        "$date": "2025-07-31T22:00:00Z"
+                      }
+                    }
+                  },
+                  {
+                    "inspected_at": {
+                      "$gte": {
+                        "$date": "2025-06-30T22:00:00Z"
+                      }
+                    }
+                  }
+                ]
+              },
+              "indexFilterSet": false,
+              "queryHash": "5F6ED8FB",
+              "planCacheShapeHash": "5F6ED8FB",
+              "planCacheKey": "9E11CA37",
+              "optimizationTimeMillis": 0,
+              "optimizationTimeMicros": 145,
+              "maxIndexedOrSolutionsReached": false,
+              "maxIndexedAndSolutionsReached": false,
+              "maxScansToExplodeReached": false,
+              "prunedSimilarIndexes": false,
+              "winningPlan": {
+                "isCached": false,
+                "stage": "PROJECTION_DEFAULT",
+                "transformBy": {
+                  "_id": 1,
+                  "product_id": 1,
+                  "inspection_type": 1,
+                  "inspected_at": 1,
+                  "result": 1,
+                  "$sortKey": {
+                    "$meta": "sortKey"
+                  }
+                },
+                "inputStage": {
+                  "stage": "SORT",
+                  "sortPattern": {
+                    "inspected_at": -1
+                  },
+                  "memLimit": 104857600,
+                  "type": "simple",
+                  "inputStage": {
+                    "stage": "SHARDING_FILTER",
+                    "inputStage": {
+                      "stage": "COLLSCAN",
+                      "filter": {
+                        "$and": [
+                          {
+                            "inspection_type": {
+                              "$eq": "FINAL_INSPECTION"
+                            }
+                          },
+                          {
+                            "inspected_at": {
+                              "$lt": {
+                                "$date": "2025-07-31T22:00:00Z"
+                              }
+                            }
+                          },
+                          {
+                            "inspected_at": {
+                              "$gte": {
+                                "$date": "2025-06-30T22:00:00Z"
+                              }
+                            }
+                          }
+                        ]
+                      },
+                      "nss": "precast_quality.inspections",
+                      "direction": "forward"
+                    }
+                  }
+                }
+              },
+              "rejectedPlans": []
+            },
+            {
+              "explainVersion": "1",
+              "shardName": "shard03",
+              "connectionString": "shard03/shard03-1:27018,shard03-2:27018,shard03-3:27018",
+              "serverInfo": {
+                "host": "9930e7435bbd",
+                "port": 27018,
+                "version": "9.0.9",
+                "gitVersion": "3c0ef9430ed5f00da8d56f89630cacfa5a37ae0d"
+              },
+              "namespace": "precast_quality.inspections",
+              "parsedQuery": {
+                "$and": [
+                  {
+                    "inspection_type": {
+                      "$eq": "FINAL_INSPECTION"
+                    }
+                  },
+                  {
+                    "inspected_at": {
+                      "$lt": {
+                        "$date": "2025-07-31T22:00:00Z"
+                      }
+                    }
+                  },
+                  {
+                    "inspected_at": {
+                      "$gte": {
+                        "$date": "2025-06-30T22:00:00Z"
+                      }
+                    }
+                  }
+                ]
+              },
+              "indexFilterSet": false,
+              "queryHash": "5F6ED8FB",
+              "planCacheShapeHash": "5F6ED8FB",
+              "planCacheKey": "9E11CA37",
+              "optimizationTimeMillis": 0,
+              "optimizationTimeMicros": 85,
+              "maxIndexedOrSolutionsReached": false,
+              "maxIndexedAndSolutionsReached": false,
+              "maxScansToExplodeReached": false,
+              "prunedSimilarIndexes": false,
+              "winningPlan": {
+                "isCached": false,
+                "stage": "PROJECTION_DEFAULT",
+                "transformBy": {
+                  "_id": 1,
+                  "product_id": 1,
+                  "inspection_type": 1,
+                  "inspected_at": 1,
+                  "result": 1,
+                  "$sortKey": {
+                    "$meta": "sortKey"
+                  }
+                },
+                "inputStage": {
+                  "stage": "SORT",
+                  "sortPattern": {
+                    "inspected_at": -1
+                  },
+                  "memLimit": 104857600,
+                  "type": "simple",
+                  "inputStage": {
+                    "stage": "SHARDING_FILTER",
+                    "inputStage": {
+                      "stage": "COLLSCAN",
+                      "filter": {
+                        "$and": [
+                          {
+                            "inspection_type": {
+                              "$eq": "FINAL_INSPECTION"
+                            }
+                          },
+                          {
+                            "inspected_at": {
+                              "$lt": {
+                                "$date": "2025-07-31T22:00:00Z"
+                              }
+                            }
+                          },
+                          {
+                            "inspected_at": {
+                              "$gte": {
+                                "$date": "2025-06-30T22:00:00Z"
+                              }
+                            }
+                          }
+                        ]
+                      },
+                      "nss": "precast_quality.inspections",
+                      "direction": "forward"
+                    }
+                  }
+                }
+              },
+              "rejectedPlans": []
+            }
+          ]
+        }
+      },
+      {
+        "run": 5,
+        "nReturned": 1305,
+        "totalDocsExamined": 44613,
+        "totalKeysExamined": 0,
+        "executionTimeMillis": 5,
+        "routerStage": "SHARD_MERGE_SORT",
+        "targetedShards": 3,
+        "shards": [
+          {
+            "shard": "shard01",
+            "stages": [
+              "PROJECTION_DEFAULT",
+              "SORT",
+              "SHARDING_FILTER",
+              "COLLSCAN"
+            ],
+            "indexes": [],
+            "nReturned": 428,
+            "docsExamined": 15033,
+            "keysExamined": 0,
+            "executionTimeMillis": 4,
+            "executionTimeMillisEstimate": 0
+          },
+          {
+            "shard": "shard02",
+            "stages": [
+              "PROJECTION_DEFAULT",
+              "SORT",
+              "SHARDING_FILTER",
+              "COLLSCAN"
+            ],
+            "indexes": [],
+            "nReturned": 429,
+            "docsExamined": 14489,
+            "keysExamined": 0,
+            "executionTimeMillis": 4,
+            "executionTimeMillisEstimate": 0
+          },
+          {
+            "shard": "shard03",
+            "stages": [
+              "PROJECTION_DEFAULT",
+              "SORT",
+              "SHARDING_FILTER",
+              "COLLSCAN"
+            ],
+            "indexes": [],
+            "nReturned": 448,
+            "docsExamined": 15091,
+            "keysExamined": 0,
+            "executionTimeMillis": 5,
+            "executionTimeMillisEstimate": 0
+          }
+        ],
+        "winningPlan": {
+          "stage": "SHARD_MERGE_SORT",
+          "shards": [
+            {
+              "explainVersion": "1",
+              "shardName": "shard01",
+              "connectionString": "shard01/shard01-1:27018,shard01-2:27018,shard01-3:27018",
+              "serverInfo": {
+                "host": "4202ca84d5d1",
+                "port": 27018,
+                "version": "9.0.9",
+                "gitVersion": "3c0ef9430ed5f00da8d56f89630cacfa5a37ae0d"
+              },
+              "namespace": "precast_quality.inspections",
+              "parsedQuery": {
+                "$and": [
+                  {
+                    "inspection_type": {
+                      "$eq": "FINAL_INSPECTION"
+                    }
+                  },
+                  {
+                    "inspected_at": {
+                      "$lt": {
+                        "$date": "2025-07-31T22:00:00Z"
+                      }
+                    }
+                  },
+                  {
+                    "inspected_at": {
+                      "$gte": {
+                        "$date": "2025-06-30T22:00:00Z"
+                      }
+                    }
+                  }
+                ]
+              },
+              "indexFilterSet": false,
+              "queryHash": "5F6ED8FB",
+              "planCacheShapeHash": "5F6ED8FB",
+              "planCacheKey": "9E11CA37",
+              "optimizationTimeMillis": 0,
+              "optimizationTimeMicros": 161,
+              "maxIndexedOrSolutionsReached": false,
+              "maxIndexedAndSolutionsReached": false,
+              "maxScansToExplodeReached": false,
+              "prunedSimilarIndexes": false,
+              "winningPlan": {
+                "isCached": false,
+                "stage": "PROJECTION_DEFAULT",
+                "transformBy": {
+                  "_id": 1,
+                  "product_id": 1,
+                  "inspection_type": 1,
+                  "inspected_at": 1,
+                  "result": 1,
+                  "$sortKey": {
+                    "$meta": "sortKey"
+                  }
+                },
+                "inputStage": {
+                  "stage": "SORT",
+                  "sortPattern": {
+                    "inspected_at": -1
+                  },
+                  "memLimit": 104857600,
+                  "type": "simple",
+                  "inputStage": {
+                    "stage": "SHARDING_FILTER",
+                    "inputStage": {
+                      "stage": "COLLSCAN",
+                      "filter": {
+                        "$and": [
+                          {
+                            "inspection_type": {
+                              "$eq": "FINAL_INSPECTION"
+                            }
+                          },
+                          {
+                            "inspected_at": {
+                              "$lt": {
+                                "$date": "2025-07-31T22:00:00Z"
+                              }
+                            }
+                          },
+                          {
+                            "inspected_at": {
+                              "$gte": {
+                                "$date": "2025-06-30T22:00:00Z"
+                              }
+                            }
+                          }
+                        ]
+                      },
+                      "nss": "precast_quality.inspections",
+                      "direction": "forward"
+                    }
+                  }
+                }
+              },
+              "rejectedPlans": []
+            },
+            {
+              "explainVersion": "1",
+              "shardName": "shard02",
+              "connectionString": "shard02/shard02-1:27018,shard02-2:27018,shard02-3:27018",
+              "serverInfo": {
+                "host": "7beb1154a039",
+                "port": 27018,
+                "version": "9.0.9",
+                "gitVersion": "3c0ef9430ed5f00da8d56f89630cacfa5a37ae0d"
+              },
+              "namespace": "precast_quality.inspections",
+              "parsedQuery": {
+                "$and": [
+                  {
+                    "inspection_type": {
+                      "$eq": "FINAL_INSPECTION"
+                    }
+                  },
+                  {
+                    "inspected_at": {
+                      "$lt": {
+                        "$date": "2025-07-31T22:00:00Z"
+                      }
+                    }
+                  },
+                  {
+                    "inspected_at": {
+                      "$gte": {
+                        "$date": "2025-06-30T22:00:00Z"
+                      }
+                    }
+                  }
+                ]
+              },
+              "indexFilterSet": false,
+              "queryHash": "5F6ED8FB",
+              "planCacheShapeHash": "5F6ED8FB",
+              "planCacheKey": "9E11CA37",
+              "optimizationTimeMillis": 0,
+              "optimizationTimeMicros": 133,
+              "maxIndexedOrSolutionsReached": false,
+              "maxIndexedAndSolutionsReached": false,
+              "maxScansToExplodeReached": false,
+              "prunedSimilarIndexes": false,
+              "winningPlan": {
+                "isCached": false,
+                "stage": "PROJECTION_DEFAULT",
+                "transformBy": {
+                  "_id": 1,
+                  "product_id": 1,
+                  "inspection_type": 1,
+                  "inspected_at": 1,
+                  "result": 1,
+                  "$sortKey": {
+                    "$meta": "sortKey"
+                  }
+                },
+                "inputStage": {
+                  "stage": "SORT",
+                  "sortPattern": {
+                    "inspected_at": -1
+                  },
+                  "memLimit": 104857600,
+                  "type": "simple",
+                  "inputStage": {
+                    "stage": "SHARDING_FILTER",
+                    "inputStage": {
+                      "stage": "COLLSCAN",
+                      "filter": {
+                        "$and": [
+                          {
+                            "inspection_type": {
+                              "$eq": "FINAL_INSPECTION"
+                            }
+                          },
+                          {
+                            "inspected_at": {
+                              "$lt": {
+                                "$date": "2025-07-31T22:00:00Z"
+                              }
+                            }
+                          },
+                          {
+                            "inspected_at": {
+                              "$gte": {
+                                "$date": "2025-06-30T22:00:00Z"
+                              }
+                            }
+                          }
+                        ]
+                      },
+                      "nss": "precast_quality.inspections",
+                      "direction": "forward"
+                    }
+                  }
+                }
+              },
+              "rejectedPlans": []
+            },
+            {
+              "explainVersion": "1",
+              "shardName": "shard03",
+              "connectionString": "shard03/shard03-1:27018,shard03-2:27018,shard03-3:27018",
+              "serverInfo": {
+                "host": "9930e7435bbd",
+                "port": 27018,
+                "version": "9.0.9",
+                "gitVersion": "3c0ef9430ed5f00da8d56f89630cacfa5a37ae0d"
+              },
+              "namespace": "precast_quality.inspections",
+              "parsedQuery": {
+                "$and": [
+                  {
+                    "inspection_type": {
+                      "$eq": "FINAL_INSPECTION"
+                    }
+                  },
+                  {
+                    "inspected_at": {
+                      "$lt": {
+                        "$date": "2025-07-31T22:00:00Z"
+                      }
+                    }
+                  },
+                  {
+                    "inspected_at": {
+                      "$gte": {
+                        "$date": "2025-06-30T22:00:00Z"
+                      }
+                    }
+                  }
+                ]
+              },
+              "indexFilterSet": false,
+              "queryHash": "5F6ED8FB",
+              "planCacheShapeHash": "5F6ED8FB",
+              "planCacheKey": "9E11CA37",
+              "optimizationTimeMillis": 0,
+              "optimizationTimeMicros": 155,
+              "maxIndexedOrSolutionsReached": false,
+              "maxIndexedAndSolutionsReached": false,
+              "maxScansToExplodeReached": false,
+              "prunedSimilarIndexes": false,
+              "winningPlan": {
+                "isCached": false,
+                "stage": "PROJECTION_DEFAULT",
+                "transformBy": {
+                  "_id": 1,
+                  "product_id": 1,
+                  "inspection_type": 1,
+                  "inspected_at": 1,
+                  "result": 1,
+                  "$sortKey": {
+                    "$meta": "sortKey"
+                  }
+                },
+                "inputStage": {
+                  "stage": "SORT",
+                  "sortPattern": {
+                    "inspected_at": -1
+                  },
+                  "memLimit": 104857600,
+                  "type": "simple",
+                  "inputStage": {
+                    "stage": "SHARDING_FILTER",
+                    "inputStage": {
+                      "stage": "COLLSCAN",
+                      "filter": {
+                        "$and": [
+                          {
+                            "inspection_type": {
+                              "$eq": "FINAL_INSPECTION"
+                            }
+                          },
+                          {
+                            "inspected_at": {
+                              "$lt": {
+                                "$date": "2025-07-31T22:00:00Z"
+                              }
+                            }
+                          },
+                          {
+                            "inspected_at": {
+                              "$gte": {
+                                "$date": "2025-06-30T22:00:00Z"
+                              }
+                            }
+                          }
+                        ]
+                      },
+                      "nss": "precast_quality.inspections",
+                      "direction": "forward"
+                    }
+                  }
+                }
+              },
+              "rejectedPlans": []
+            }
+          ]
+        }
+      }
+    ],
+    "medianExecutionTimeMillis": 5
+  },
+  "indexed": {
+    "measurements": [
+      {
+        "run": 1,
+        "nReturned": 1305,
+        "totalDocsExamined": 1305,
+        "totalKeysExamined": 1305,
+        "executionTimeMillis": 1,
+        "routerStage": "SHARD_MERGE_SORT",
+        "targetedShards": 3,
+        "shards": [
+          {
+            "shard": "shard01",
+            "stages": [
+              "PROJECTION_DEFAULT",
+              "SORT_KEY_GENERATOR",
+              "SHARDING_FILTER",
+              "FETCH",
+              "IXSCAN"
+            ],
+            "indexes": [
+              "idx_inspections_type_date"
+            ],
+            "nReturned": 428,
+            "docsExamined": 428,
+            "keysExamined": 428,
+            "executionTimeMillis": 1,
+            "executionTimeMillisEstimate": 0
+          },
+          {
+            "shard": "shard02",
+            "stages": [
+              "PROJECTION_DEFAULT",
+              "SORT_KEY_GENERATOR",
+              "SHARDING_FILTER",
+              "FETCH",
+              "IXSCAN"
+            ],
+            "indexes": [
+              "idx_inspections_type_date"
+            ],
+            "nReturned": 429,
+            "docsExamined": 429,
+            "keysExamined": 429,
+            "executionTimeMillis": 1,
+            "executionTimeMillisEstimate": 1
+          },
+          {
+            "shard": "shard03",
+            "stages": [
+              "PROJECTION_DEFAULT",
+              "SORT_KEY_GENERATOR",
+              "SHARDING_FILTER",
+              "FETCH",
+              "IXSCAN"
+            ],
+            "indexes": [
+              "idx_inspections_type_date"
+            ],
+            "nReturned": 448,
+            "docsExamined": 448,
+            "keysExamined": 448,
+            "executionTimeMillis": 1,
+            "executionTimeMillisEstimate": 0
+          }
+        ],
+        "winningPlan": {
+          "stage": "SHARD_MERGE_SORT",
+          "shards": [
+            {
+              "explainVersion": "1",
+              "shardName": "shard01",
+              "connectionString": "shard01/shard01-1:27018,shard01-2:27018,shard01-3:27018",
+              "serverInfo": {
+                "host": "4202ca84d5d1",
+                "port": 27018,
+                "version": "9.0.9",
+                "gitVersion": "3c0ef9430ed5f00da8d56f89630cacfa5a37ae0d"
+              },
+              "namespace": "precast_quality.inspections",
+              "parsedQuery": {
+                "$and": [
+                  {
+                    "inspection_type": {
+                      "$eq": "FINAL_INSPECTION"
+                    }
+                  },
+                  {
+                    "inspected_at": {
+                      "$lt": {
+                        "$date": "2025-07-31T22:00:00Z"
+                      }
+                    }
+                  },
+                  {
+                    "inspected_at": {
+                      "$gte": {
+                        "$date": "2025-06-30T22:00:00Z"
+                      }
+                    }
+                  }
+                ]
+              },
+              "indexFilterSet": false,
+              "queryHash": "5F6ED8FB",
+              "planCacheShapeHash": "5F6ED8FB",
+              "planCacheKey": "4D272240",
+              "optimizationTimeMillis": 0,
+              "optimizationTimeMicros": 209,
+              "maxIndexedOrSolutionsReached": false,
+              "maxIndexedAndSolutionsReached": false,
+              "maxScansToExplodeReached": false,
+              "prunedSimilarIndexes": false,
+              "winningPlan": {
+                "isCached": false,
+                "stage": "PROJECTION_DEFAULT",
+                "transformBy": {
+                  "_id": 1,
+                  "product_id": 1,
+                  "inspection_type": 1,
+                  "inspected_at": 1,
+                  "result": 1,
+                  "$sortKey": {
+                    "$meta": "sortKey"
+                  }
+                },
+                "inputStage": {
+                  "stage": "SORT_KEY_GENERATOR",
+                  "inputStage": {
+                    "stage": "SHARDING_FILTER",
+                    "inputStage": {
+                      "stage": "FETCH",
+                      "nss": "precast_quality.inspections",
+                      "inputStage": {
+                        "stage": "IXSCAN",
+                        "nss": "precast_quality.inspections",
+                        "keyPattern": {
+                          "inspection_type": 1,
+                          "inspected_at": -1
+                        },
+                        "indexName": "idx_inspections_type_date",
+                        "isMultiKey": false,
+                        "multiKeyPaths": {
+                          "inspection_type": [],
+                          "inspected_at": []
+                        },
+                        "isUnique": false,
+                        "isSparse": false,
+                        "isPartial": false,
+                        "indexVersion": 2,
+                        "direction": "forward",
+                        "indexBounds": {
+                          "inspection_type": [
+                            "[\"FINAL_INSPECTION\", \"FINAL_INSPECTION\"]"
+                          ],
+                          "inspected_at": [
+                            "(new Date(1753999200000), new Date(1751320800000)]"
+                          ]
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "rejectedPlans": []
+            },
+            {
+              "explainVersion": "1",
+              "shardName": "shard02",
+              "connectionString": "shard02/shard02-1:27018,shard02-2:27018,shard02-3:27018",
+              "serverInfo": {
+                "host": "7beb1154a039",
+                "port": 27018,
+                "version": "9.0.9",
+                "gitVersion": "3c0ef9430ed5f00da8d56f89630cacfa5a37ae0d"
+              },
+              "namespace": "precast_quality.inspections",
+              "parsedQuery": {
+                "$and": [
+                  {
+                    "inspection_type": {
+                      "$eq": "FINAL_INSPECTION"
+                    }
+                  },
+                  {
+                    "inspected_at": {
+                      "$lt": {
+                        "$date": "2025-07-31T22:00:00Z"
+                      }
+                    }
+                  },
+                  {
+                    "inspected_at": {
+                      "$gte": {
+                        "$date": "2025-06-30T22:00:00Z"
+                      }
+                    }
+                  }
+                ]
+              },
+              "indexFilterSet": false,
+              "queryHash": "5F6ED8FB",
+              "planCacheShapeHash": "5F6ED8FB",
+              "planCacheKey": "4D272240",
+              "optimizationTimeMillis": 0,
+              "optimizationTimeMicros": 138,
+              "maxIndexedOrSolutionsReached": false,
+              "maxIndexedAndSolutionsReached": false,
+              "maxScansToExplodeReached": false,
+              "prunedSimilarIndexes": false,
+              "winningPlan": {
+                "isCached": false,
+                "stage": "PROJECTION_DEFAULT",
+                "transformBy": {
+                  "_id": 1,
+                  "product_id": 1,
+                  "inspection_type": 1,
+                  "inspected_at": 1,
+                  "result": 1,
+                  "$sortKey": {
+                    "$meta": "sortKey"
+                  }
+                },
+                "inputStage": {
+                  "stage": "SORT_KEY_GENERATOR",
+                  "inputStage": {
+                    "stage": "SHARDING_FILTER",
+                    "inputStage": {
+                      "stage": "FETCH",
+                      "nss": "precast_quality.inspections",
+                      "inputStage": {
+                        "stage": "IXSCAN",
+                        "nss": "precast_quality.inspections",
+                        "keyPattern": {
+                          "inspection_type": 1,
+                          "inspected_at": -1
+                        },
+                        "indexName": "idx_inspections_type_date",
+                        "isMultiKey": false,
+                        "multiKeyPaths": {
+                          "inspection_type": [],
+                          "inspected_at": []
+                        },
+                        "isUnique": false,
+                        "isSparse": false,
+                        "isPartial": false,
+                        "indexVersion": 2,
+                        "direction": "forward",
+                        "indexBounds": {
+                          "inspection_type": [
+                            "[\"FINAL_INSPECTION\", \"FINAL_INSPECTION\"]"
+                          ],
+                          "inspected_at": [
+                            "(new Date(1753999200000), new Date(1751320800000)]"
+                          ]
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "rejectedPlans": []
+            },
+            {
+              "explainVersion": "1",
+              "shardName": "shard03",
+              "connectionString": "shard03/shard03-1:27018,shard03-2:27018,shard03-3:27018",
+              "serverInfo": {
+                "host": "9930e7435bbd",
+                "port": 27018,
+                "version": "9.0.9",
+                "gitVersion": "3c0ef9430ed5f00da8d56f89630cacfa5a37ae0d"
+              },
+              "namespace": "precast_quality.inspections",
+              "parsedQuery": {
+                "$and": [
+                  {
+                    "inspection_type": {
+                      "$eq": "FINAL_INSPECTION"
+                    }
+                  },
+                  {
+                    "inspected_at": {
+                      "$lt": {
+                        "$date": "2025-07-31T22:00:00Z"
+                      }
+                    }
+                  },
+                  {
+                    "inspected_at": {
+                      "$gte": {
+                        "$date": "2025-06-30T22:00:00Z"
+                      }
+                    }
+                  }
+                ]
+              },
+              "indexFilterSet": false,
+              "queryHash": "5F6ED8FB",
+              "planCacheShapeHash": "5F6ED8FB",
+              "planCacheKey": "4D272240",
+              "optimizationTimeMillis": 0,
+              "optimizationTimeMicros": 142,
+              "maxIndexedOrSolutionsReached": false,
+              "maxIndexedAndSolutionsReached": false,
+              "maxScansToExplodeReached": false,
+              "prunedSimilarIndexes": false,
+              "winningPlan": {
+                "isCached": false,
+                "stage": "PROJECTION_DEFAULT",
+                "transformBy": {
+                  "_id": 1,
+                  "product_id": 1,
+                  "inspection_type": 1,
+                  "inspected_at": 1,
+                  "result": 1,
+                  "$sortKey": {
+                    "$meta": "sortKey"
+                  }
+                },
+                "inputStage": {
+                  "stage": "SORT_KEY_GENERATOR",
+                  "inputStage": {
+                    "stage": "SHARDING_FILTER",
+                    "inputStage": {
+                      "stage": "FETCH",
+                      "nss": "precast_quality.inspections",
+                      "inputStage": {
+                        "stage": "IXSCAN",
+                        "nss": "precast_quality.inspections",
+                        "keyPattern": {
+                          "inspection_type": 1,
+                          "inspected_at": -1
+                        },
+                        "indexName": "idx_inspections_type_date",
+                        "isMultiKey": false,
+                        "multiKeyPaths": {
+                          "inspection_type": [],
+                          "inspected_at": []
+                        },
+                        "isUnique": false,
+                        "isSparse": false,
+                        "isPartial": false,
+                        "indexVersion": 2,
+                        "direction": "forward",
+                        "indexBounds": {
+                          "inspection_type": [
+                            "[\"FINAL_INSPECTION\", \"FINAL_INSPECTION\"]"
+                          ],
+                          "inspected_at": [
+                            "(new Date(1753999200000), new Date(1751320800000)]"
+                          ]
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "rejectedPlans": []
+            }
+          ]
+        }
+      },
+      {
+        "run": 2,
+        "nReturned": 1305,
+        "totalDocsExamined": 1305,
+        "totalKeysExamined": 1305,
+        "executionTimeMillis": 2,
+        "routerStage": "SHARD_MERGE_SORT",
+        "targetedShards": 3,
+        "shards": [
+          {
+            "shard": "shard01",
+            "stages": [
+              "PROJECTION_DEFAULT",
+              "SORT_KEY_GENERATOR",
+              "SHARDING_FILTER",
+              "FETCH",
+              "IXSCAN"
+            ],
+            "indexes": [
+              "idx_inspections_type_date"
+            ],
+            "nReturned": 428,
+            "docsExamined": 428,
+            "keysExamined": 428,
+            "executionTimeMillis": 1,
+            "executionTimeMillisEstimate": 0
+          },
+          {
+            "shard": "shard02",
+            "stages": [
+              "PROJECTION_DEFAULT",
+              "SORT_KEY_GENERATOR",
+              "SHARDING_FILTER",
+              "FETCH",
+              "IXSCAN"
+            ],
+            "indexes": [
+              "idx_inspections_type_date"
+            ],
+            "nReturned": 429,
+            "docsExamined": 429,
+            "keysExamined": 429,
+            "executionTimeMillis": 1,
+            "executionTimeMillisEstimate": 0
+          },
+          {
+            "shard": "shard03",
+            "stages": [
+              "PROJECTION_DEFAULT",
+              "SORT_KEY_GENERATOR",
+              "SHARDING_FILTER",
+              "FETCH",
+              "IXSCAN"
+            ],
+            "indexes": [
+              "idx_inspections_type_date"
+            ],
+            "nReturned": 448,
+            "docsExamined": 448,
+            "keysExamined": 448,
+            "executionTimeMillis": 2,
+            "executionTimeMillisEstimate": 0
+          }
+        ],
+        "winningPlan": {
+          "stage": "SHARD_MERGE_SORT",
+          "shards": [
+            {
+              "explainVersion": "1",
+              "shardName": "shard02",
+              "connectionString": "shard02/shard02-1:27018,shard02-2:27018,shard02-3:27018",
+              "serverInfo": {
+                "host": "7beb1154a039",
+                "port": 27018,
+                "version": "9.0.9",
+                "gitVersion": "3c0ef9430ed5f00da8d56f89630cacfa5a37ae0d"
+              },
+              "namespace": "precast_quality.inspections",
+              "parsedQuery": {
+                "$and": [
+                  {
+                    "inspection_type": {
+                      "$eq": "FINAL_INSPECTION"
+                    }
+                  },
+                  {
+                    "inspected_at": {
+                      "$lt": {
+                        "$date": "2025-07-31T22:00:00Z"
+                      }
+                    }
+                  },
+                  {
+                    "inspected_at": {
+                      "$gte": {
+                        "$date": "2025-06-30T22:00:00Z"
+                      }
+                    }
+                  }
+                ]
+              },
+              "indexFilterSet": false,
+              "queryHash": "5F6ED8FB",
+              "planCacheShapeHash": "5F6ED8FB",
+              "planCacheKey": "4D272240",
+              "optimizationTimeMillis": 0,
+              "optimizationTimeMicros": 146,
+              "maxIndexedOrSolutionsReached": false,
+              "maxIndexedAndSolutionsReached": false,
+              "maxScansToExplodeReached": false,
+              "prunedSimilarIndexes": false,
+              "winningPlan": {
+                "isCached": false,
+                "stage": "PROJECTION_DEFAULT",
+                "transformBy": {
+                  "_id": 1,
+                  "product_id": 1,
+                  "inspection_type": 1,
+                  "inspected_at": 1,
+                  "result": 1,
+                  "$sortKey": {
+                    "$meta": "sortKey"
+                  }
+                },
+                "inputStage": {
+                  "stage": "SORT_KEY_GENERATOR",
+                  "inputStage": {
+                    "stage": "SHARDING_FILTER",
+                    "inputStage": {
+                      "stage": "FETCH",
+                      "nss": "precast_quality.inspections",
+                      "inputStage": {
+                        "stage": "IXSCAN",
+                        "nss": "precast_quality.inspections",
+                        "keyPattern": {
+                          "inspection_type": 1,
+                          "inspected_at": -1
+                        },
+                        "indexName": "idx_inspections_type_date",
+                        "isMultiKey": false,
+                        "multiKeyPaths": {
+                          "inspection_type": [],
+                          "inspected_at": []
+                        },
+                        "isUnique": false,
+                        "isSparse": false,
+                        "isPartial": false,
+                        "indexVersion": 2,
+                        "direction": "forward",
+                        "indexBounds": {
+                          "inspection_type": [
+                            "[\"FINAL_INSPECTION\", \"FINAL_INSPECTION\"]"
+                          ],
+                          "inspected_at": [
+                            "(new Date(1753999200000), new Date(1751320800000)]"
+                          ]
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "rejectedPlans": []
+            },
+            {
+              "explainVersion": "1",
+              "shardName": "shard01",
+              "connectionString": "shard01/shard01-1:27018,shard01-2:27018,shard01-3:27018",
+              "serverInfo": {
+                "host": "4202ca84d5d1",
+                "port": 27018,
+                "version": "9.0.9",
+                "gitVersion": "3c0ef9430ed5f00da8d56f89630cacfa5a37ae0d"
+              },
+              "namespace": "precast_quality.inspections",
+              "parsedQuery": {
+                "$and": [
+                  {
+                    "inspection_type": {
+                      "$eq": "FINAL_INSPECTION"
+                    }
+                  },
+                  {
+                    "inspected_at": {
+                      "$lt": {
+                        "$date": "2025-07-31T22:00:00Z"
+                      }
+                    }
+                  },
+                  {
+                    "inspected_at": {
+                      "$gte": {
+                        "$date": "2025-06-30T22:00:00Z"
+                      }
+                    }
+                  }
+                ]
+              },
+              "indexFilterSet": false,
+              "queryHash": "5F6ED8FB",
+              "planCacheShapeHash": "5F6ED8FB",
+              "planCacheKey": "4D272240",
+              "optimizationTimeMillis": 0,
+              "optimizationTimeMicros": 177,
+              "maxIndexedOrSolutionsReached": false,
+              "maxIndexedAndSolutionsReached": false,
+              "maxScansToExplodeReached": false,
+              "prunedSimilarIndexes": false,
+              "winningPlan": {
+                "isCached": false,
+                "stage": "PROJECTION_DEFAULT",
+                "transformBy": {
+                  "_id": 1,
+                  "product_id": 1,
+                  "inspection_type": 1,
+                  "inspected_at": 1,
+                  "result": 1,
+                  "$sortKey": {
+                    "$meta": "sortKey"
+                  }
+                },
+                "inputStage": {
+                  "stage": "SORT_KEY_GENERATOR",
+                  "inputStage": {
+                    "stage": "SHARDING_FILTER",
+                    "inputStage": {
+                      "stage": "FETCH",
+                      "nss": "precast_quality.inspections",
+                      "inputStage": {
+                        "stage": "IXSCAN",
+                        "nss": "precast_quality.inspections",
+                        "keyPattern": {
+                          "inspection_type": 1,
+                          "inspected_at": -1
+                        },
+                        "indexName": "idx_inspections_type_date",
+                        "isMultiKey": false,
+                        "multiKeyPaths": {
+                          "inspection_type": [],
+                          "inspected_at": []
+                        },
+                        "isUnique": false,
+                        "isSparse": false,
+                        "isPartial": false,
+                        "indexVersion": 2,
+                        "direction": "forward",
+                        "indexBounds": {
+                          "inspection_type": [
+                            "[\"FINAL_INSPECTION\", \"FINAL_INSPECTION\"]"
+                          ],
+                          "inspected_at": [
+                            "(new Date(1753999200000), new Date(1751320800000)]"
+                          ]
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "rejectedPlans": []
+            },
+            {
+              "explainVersion": "1",
+              "shardName": "shard03",
+              "connectionString": "shard03/shard03-1:27018,shard03-2:27018,shard03-3:27018",
+              "serverInfo": {
+                "host": "9930e7435bbd",
+                "port": 27018,
+                "version": "9.0.9",
+                "gitVersion": "3c0ef9430ed5f00da8d56f89630cacfa5a37ae0d"
+              },
+              "namespace": "precast_quality.inspections",
+              "parsedQuery": {
+                "$and": [
+                  {
+                    "inspection_type": {
+                      "$eq": "FINAL_INSPECTION"
+                    }
+                  },
+                  {
+                    "inspected_at": {
+                      "$lt": {
+                        "$date": "2025-07-31T22:00:00Z"
+                      }
+                    }
+                  },
+                  {
+                    "inspected_at": {
+                      "$gte": {
+                        "$date": "2025-06-30T22:00:00Z"
+                      }
+                    }
+                  }
+                ]
+              },
+              "indexFilterSet": false,
+              "queryHash": "5F6ED8FB",
+              "planCacheShapeHash": "5F6ED8FB",
+              "planCacheKey": "4D272240",
+              "optimizationTimeMillis": 0,
+              "optimizationTimeMicros": 194,
+              "maxIndexedOrSolutionsReached": false,
+              "maxIndexedAndSolutionsReached": false,
+              "maxScansToExplodeReached": false,
+              "prunedSimilarIndexes": false,
+              "winningPlan": {
+                "isCached": false,
+                "stage": "PROJECTION_DEFAULT",
+                "transformBy": {
+                  "_id": 1,
+                  "product_id": 1,
+                  "inspection_type": 1,
+                  "inspected_at": 1,
+                  "result": 1,
+                  "$sortKey": {
+                    "$meta": "sortKey"
+                  }
+                },
+                "inputStage": {
+                  "stage": "SORT_KEY_GENERATOR",
+                  "inputStage": {
+                    "stage": "SHARDING_FILTER",
+                    "inputStage": {
+                      "stage": "FETCH",
+                      "nss": "precast_quality.inspections",
+                      "inputStage": {
+                        "stage": "IXSCAN",
+                        "nss": "precast_quality.inspections",
+                        "keyPattern": {
+                          "inspection_type": 1,
+                          "inspected_at": -1
+                        },
+                        "indexName": "idx_inspections_type_date",
+                        "isMultiKey": false,
+                        "multiKeyPaths": {
+                          "inspection_type": [],
+                          "inspected_at": []
+                        },
+                        "isUnique": false,
+                        "isSparse": false,
+                        "isPartial": false,
+                        "indexVersion": 2,
+                        "direction": "forward",
+                        "indexBounds": {
+                          "inspection_type": [
+                            "[\"FINAL_INSPECTION\", \"FINAL_INSPECTION\"]"
+                          ],
+                          "inspected_at": [
+                            "(new Date(1753999200000), new Date(1751320800000)]"
+                          ]
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "rejectedPlans": []
+            }
+          ]
+        }
+      },
+      {
+        "run": 3,
+        "nReturned": 1305,
+        "totalDocsExamined": 1305,
+        "totalKeysExamined": 1305,
+        "executionTimeMillis": 2,
+        "routerStage": "SHARD_MERGE_SORT",
+        "targetedShards": 3,
+        "shards": [
+          {
+            "shard": "shard01",
+            "stages": [
+              "PROJECTION_DEFAULT",
+              "SORT_KEY_GENERATOR",
+              "SHARDING_FILTER",
+              "FETCH",
+              "IXSCAN"
+            ],
+            "indexes": [
+              "idx_inspections_type_date"
+            ],
+            "nReturned": 428,
+            "docsExamined": 428,
+            "keysExamined": 428,
+            "executionTimeMillis": 1,
+            "executionTimeMillisEstimate": 0
+          },
+          {
+            "shard": "shard02",
+            "stages": [
+              "PROJECTION_DEFAULT",
+              "SORT_KEY_GENERATOR",
+              "SHARDING_FILTER",
+              "FETCH",
+              "IXSCAN"
+            ],
+            "indexes": [
+              "idx_inspections_type_date"
+            ],
+            "nReturned": 429,
+            "docsExamined": 429,
+            "keysExamined": 429,
+            "executionTimeMillis": 1,
+            "executionTimeMillisEstimate": 1
+          },
+          {
+            "shard": "shard03",
+            "stages": [
+              "PROJECTION_DEFAULT",
+              "SORT_KEY_GENERATOR",
+              "SHARDING_FILTER",
+              "FETCH",
+              "IXSCAN"
+            ],
+            "indexes": [
+              "idx_inspections_type_date"
+            ],
+            "nReturned": 448,
+            "docsExamined": 448,
+            "keysExamined": 448,
+            "executionTimeMillis": 2,
+            "executionTimeMillisEstimate": 0
+          }
+        ],
+        "winningPlan": {
+          "stage": "SHARD_MERGE_SORT",
+          "shards": [
+            {
+              "explainVersion": "1",
+              "shardName": "shard01",
+              "connectionString": "shard01/shard01-1:27018,shard01-2:27018,shard01-3:27018",
+              "serverInfo": {
+                "host": "4202ca84d5d1",
+                "port": 27018,
+                "version": "9.0.9",
+                "gitVersion": "3c0ef9430ed5f00da8d56f89630cacfa5a37ae0d"
+              },
+              "namespace": "precast_quality.inspections",
+              "parsedQuery": {
+                "$and": [
+                  {
+                    "inspection_type": {
+                      "$eq": "FINAL_INSPECTION"
+                    }
+                  },
+                  {
+                    "inspected_at": {
+                      "$lt": {
+                        "$date": "2025-07-31T22:00:00Z"
+                      }
+                    }
+                  },
+                  {
+                    "inspected_at": {
+                      "$gte": {
+                        "$date": "2025-06-30T22:00:00Z"
+                      }
+                    }
+                  }
+                ]
+              },
+              "indexFilterSet": false,
+              "queryHash": "5F6ED8FB",
+              "planCacheShapeHash": "5F6ED8FB",
+              "planCacheKey": "4D272240",
+              "optimizationTimeMillis": 0,
+              "optimizationTimeMicros": 166,
+              "maxIndexedOrSolutionsReached": false,
+              "maxIndexedAndSolutionsReached": false,
+              "maxScansToExplodeReached": false,
+              "prunedSimilarIndexes": false,
+              "winningPlan": {
+                "isCached": false,
+                "stage": "PROJECTION_DEFAULT",
+                "transformBy": {
+                  "_id": 1,
+                  "product_id": 1,
+                  "inspection_type": 1,
+                  "inspected_at": 1,
+                  "result": 1,
+                  "$sortKey": {
+                    "$meta": "sortKey"
+                  }
+                },
+                "inputStage": {
+                  "stage": "SORT_KEY_GENERATOR",
+                  "inputStage": {
+                    "stage": "SHARDING_FILTER",
+                    "inputStage": {
+                      "stage": "FETCH",
+                      "nss": "precast_quality.inspections",
+                      "inputStage": {
+                        "stage": "IXSCAN",
+                        "nss": "precast_quality.inspections",
+                        "keyPattern": {
+                          "inspection_type": 1,
+                          "inspected_at": -1
+                        },
+                        "indexName": "idx_inspections_type_date",
+                        "isMultiKey": false,
+                        "multiKeyPaths": {
+                          "inspection_type": [],
+                          "inspected_at": []
+                        },
+                        "isUnique": false,
+                        "isSparse": false,
+                        "isPartial": false,
+                        "indexVersion": 2,
+                        "direction": "forward",
+                        "indexBounds": {
+                          "inspection_type": [
+                            "[\"FINAL_INSPECTION\", \"FINAL_INSPECTION\"]"
+                          ],
+                          "inspected_at": [
+                            "(new Date(1753999200000), new Date(1751320800000)]"
+                          ]
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "rejectedPlans": []
+            },
+            {
+              "explainVersion": "1",
+              "shardName": "shard02",
+              "connectionString": "shard02/shard02-1:27018,shard02-2:27018,shard02-3:27018",
+              "serverInfo": {
+                "host": "7beb1154a039",
+                "port": 27018,
+                "version": "9.0.9",
+                "gitVersion": "3c0ef9430ed5f00da8d56f89630cacfa5a37ae0d"
+              },
+              "namespace": "precast_quality.inspections",
+              "parsedQuery": {
+                "$and": [
+                  {
+                    "inspection_type": {
+                      "$eq": "FINAL_INSPECTION"
+                    }
+                  },
+                  {
+                    "inspected_at": {
+                      "$lt": {
+                        "$date": "2025-07-31T22:00:00Z"
+                      }
+                    }
+                  },
+                  {
+                    "inspected_at": {
+                      "$gte": {
+                        "$date": "2025-06-30T22:00:00Z"
+                      }
+                    }
+                  }
+                ]
+              },
+              "indexFilterSet": false,
+              "queryHash": "5F6ED8FB",
+              "planCacheShapeHash": "5F6ED8FB",
+              "planCacheKey": "4D272240",
+              "optimizationTimeMillis": 0,
+              "optimizationTimeMicros": 153,
+              "maxIndexedOrSolutionsReached": false,
+              "maxIndexedAndSolutionsReached": false,
+              "maxScansToExplodeReached": false,
+              "prunedSimilarIndexes": false,
+              "winningPlan": {
+                "isCached": false,
+                "stage": "PROJECTION_DEFAULT",
+                "transformBy": {
+                  "_id": 1,
+                  "product_id": 1,
+                  "inspection_type": 1,
+                  "inspected_at": 1,
+                  "result": 1,
+                  "$sortKey": {
+                    "$meta": "sortKey"
+                  }
+                },
+                "inputStage": {
+                  "stage": "SORT_KEY_GENERATOR",
+                  "inputStage": {
+                    "stage": "SHARDING_FILTER",
+                    "inputStage": {
+                      "stage": "FETCH",
+                      "nss": "precast_quality.inspections",
+                      "inputStage": {
+                        "stage": "IXSCAN",
+                        "nss": "precast_quality.inspections",
+                        "keyPattern": {
+                          "inspection_type": 1,
+                          "inspected_at": -1
+                        },
+                        "indexName": "idx_inspections_type_date",
+                        "isMultiKey": false,
+                        "multiKeyPaths": {
+                          "inspection_type": [],
+                          "inspected_at": []
+                        },
+                        "isUnique": false,
+                        "isSparse": false,
+                        "isPartial": false,
+                        "indexVersion": 2,
+                        "direction": "forward",
+                        "indexBounds": {
+                          "inspection_type": [
+                            "[\"FINAL_INSPECTION\", \"FINAL_INSPECTION\"]"
+                          ],
+                          "inspected_at": [
+                            "(new Date(1753999200000), new Date(1751320800000)]"
+                          ]
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "rejectedPlans": []
+            },
+            {
+              "explainVersion": "1",
+              "shardName": "shard03",
+              "connectionString": "shard03/shard03-1:27018,shard03-2:27018,shard03-3:27018",
+              "serverInfo": {
+                "host": "9930e7435bbd",
+                "port": 27018,
+                "version": "9.0.9",
+                "gitVersion": "3c0ef9430ed5f00da8d56f89630cacfa5a37ae0d"
+              },
+              "namespace": "precast_quality.inspections",
+              "parsedQuery": {
+                "$and": [
+                  {
+                    "inspection_type": {
+                      "$eq": "FINAL_INSPECTION"
+                    }
+                  },
+                  {
+                    "inspected_at": {
+                      "$lt": {
+                        "$date": "2025-07-31T22:00:00Z"
+                      }
+                    }
+                  },
+                  {
+                    "inspected_at": {
+                      "$gte": {
+                        "$date": "2025-06-30T22:00:00Z"
+                      }
+                    }
+                  }
+                ]
+              },
+              "indexFilterSet": false,
+              "queryHash": "5F6ED8FB",
+              "planCacheShapeHash": "5F6ED8FB",
+              "planCacheKey": "4D272240",
+              "optimizationTimeMillis": 0,
+              "optimizationTimeMicros": 192,
+              "maxIndexedOrSolutionsReached": false,
+              "maxIndexedAndSolutionsReached": false,
+              "maxScansToExplodeReached": false,
+              "prunedSimilarIndexes": false,
+              "winningPlan": {
+                "isCached": false,
+                "stage": "PROJECTION_DEFAULT",
+                "transformBy": {
+                  "_id": 1,
+                  "product_id": 1,
+                  "inspection_type": 1,
+                  "inspected_at": 1,
+                  "result": 1,
+                  "$sortKey": {
+                    "$meta": "sortKey"
+                  }
+                },
+                "inputStage": {
+                  "stage": "SORT_KEY_GENERATOR",
+                  "inputStage": {
+                    "stage": "SHARDING_FILTER",
+                    "inputStage": {
+                      "stage": "FETCH",
+                      "nss": "precast_quality.inspections",
+                      "inputStage": {
+                        "stage": "IXSCAN",
+                        "nss": "precast_quality.inspections",
+                        "keyPattern": {
+                          "inspection_type": 1,
+                          "inspected_at": -1
+                        },
+                        "indexName": "idx_inspections_type_date",
+                        "isMultiKey": false,
+                        "multiKeyPaths": {
+                          "inspection_type": [],
+                          "inspected_at": []
+                        },
+                        "isUnique": false,
+                        "isSparse": false,
+                        "isPartial": false,
+                        "indexVersion": 2,
+                        "direction": "forward",
+                        "indexBounds": {
+                          "inspection_type": [
+                            "[\"FINAL_INSPECTION\", \"FINAL_INSPECTION\"]"
+                          ],
+                          "inspected_at": [
+                            "(new Date(1753999200000), new Date(1751320800000)]"
+                          ]
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "rejectedPlans": []
+            }
+          ]
+        }
+      },
+      {
+        "run": 4,
+        "nReturned": 1305,
+        "totalDocsExamined": 1305,
+        "totalKeysExamined": 1305,
+        "executionTimeMillis": 2,
+        "routerStage": "SHARD_MERGE_SORT",
+        "targetedShards": 3,
+        "shards": [
+          {
+            "shard": "shard01",
+            "stages": [
+              "PROJECTION_DEFAULT",
+              "SORT_KEY_GENERATOR",
+              "SHARDING_FILTER",
+              "FETCH",
+              "IXSCAN"
+            ],
+            "indexes": [
+              "idx_inspections_type_date"
+            ],
+            "nReturned": 428,
+            "docsExamined": 428,
+            "keysExamined": 428,
+            "executionTimeMillis": 1,
+            "executionTimeMillisEstimate": 1
+          },
+          {
+            "shard": "shard02",
+            "stages": [
+              "PROJECTION_DEFAULT",
+              "SORT_KEY_GENERATOR",
+              "SHARDING_FILTER",
+              "FETCH",
+              "IXSCAN"
+            ],
+            "indexes": [
+              "idx_inspections_type_date"
+            ],
+            "nReturned": 429,
+            "docsExamined": 429,
+            "keysExamined": 429,
+            "executionTimeMillis": 1,
+            "executionTimeMillisEstimate": 0
+          },
+          {
+            "shard": "shard03",
+            "stages": [
+              "PROJECTION_DEFAULT",
+              "SORT_KEY_GENERATOR",
+              "SHARDING_FILTER",
+              "FETCH",
+              "IXSCAN"
+            ],
+            "indexes": [
+              "idx_inspections_type_date"
+            ],
+            "nReturned": 448,
+            "docsExamined": 448,
+            "keysExamined": 448,
+            "executionTimeMillis": 1,
+            "executionTimeMillisEstimate": 1
+          }
+        ],
+        "winningPlan": {
+          "stage": "SHARD_MERGE_SORT",
+          "shards": [
+            {
+              "explainVersion": "1",
+              "shardName": "shard01",
+              "connectionString": "shard01/shard01-1:27018,shard01-2:27018,shard01-3:27018",
+              "serverInfo": {
+                "host": "4202ca84d5d1",
+                "port": 27018,
+                "version": "9.0.9",
+                "gitVersion": "3c0ef9430ed5f00da8d56f89630cacfa5a37ae0d"
+              },
+              "namespace": "precast_quality.inspections",
+              "parsedQuery": {
+                "$and": [
+                  {
+                    "inspection_type": {
+                      "$eq": "FINAL_INSPECTION"
+                    }
+                  },
+                  {
+                    "inspected_at": {
+                      "$lt": {
+                        "$date": "2025-07-31T22:00:00Z"
+                      }
+                    }
+                  },
+                  {
+                    "inspected_at": {
+                      "$gte": {
+                        "$date": "2025-06-30T22:00:00Z"
+                      }
+                    }
+                  }
+                ]
+              },
+              "indexFilterSet": false,
+              "queryHash": "5F6ED8FB",
+              "planCacheShapeHash": "5F6ED8FB",
+              "planCacheKey": "4D272240",
+              "optimizationTimeMillis": 0,
+              "optimizationTimeMicros": 182,
+              "maxIndexedOrSolutionsReached": false,
+              "maxIndexedAndSolutionsReached": false,
+              "maxScansToExplodeReached": false,
+              "prunedSimilarIndexes": false,
+              "winningPlan": {
+                "isCached": false,
+                "stage": "PROJECTION_DEFAULT",
+                "transformBy": {
+                  "_id": 1,
+                  "product_id": 1,
+                  "inspection_type": 1,
+                  "inspected_at": 1,
+                  "result": 1,
+                  "$sortKey": {
+                    "$meta": "sortKey"
+                  }
+                },
+                "inputStage": {
+                  "stage": "SORT_KEY_GENERATOR",
+                  "inputStage": {
+                    "stage": "SHARDING_FILTER",
+                    "inputStage": {
+                      "stage": "FETCH",
+                      "nss": "precast_quality.inspections",
+                      "inputStage": {
+                        "stage": "IXSCAN",
+                        "nss": "precast_quality.inspections",
+                        "keyPattern": {
+                          "inspection_type": 1,
+                          "inspected_at": -1
+                        },
+                        "indexName": "idx_inspections_type_date",
+                        "isMultiKey": false,
+                        "multiKeyPaths": {
+                          "inspection_type": [],
+                          "inspected_at": []
+                        },
+                        "isUnique": false,
+                        "isSparse": false,
+                        "isPartial": false,
+                        "indexVersion": 2,
+                        "direction": "forward",
+                        "indexBounds": {
+                          "inspection_type": [
+                            "[\"FINAL_INSPECTION\", \"FINAL_INSPECTION\"]"
+                          ],
+                          "inspected_at": [
+                            "(new Date(1753999200000), new Date(1751320800000)]"
+                          ]
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "rejectedPlans": []
+            },
+            {
+              "explainVersion": "1",
+              "shardName": "shard02",
+              "connectionString": "shard02/shard02-1:27018,shard02-2:27018,shard02-3:27018",
+              "serverInfo": {
+                "host": "7beb1154a039",
+                "port": 27018,
+                "version": "9.0.9",
+                "gitVersion": "3c0ef9430ed5f00da8d56f89630cacfa5a37ae0d"
+              },
+              "namespace": "precast_quality.inspections",
+              "parsedQuery": {
+                "$and": [
+                  {
+                    "inspection_type": {
+                      "$eq": "FINAL_INSPECTION"
+                    }
+                  },
+                  {
+                    "inspected_at": {
+                      "$lt": {
+                        "$date": "2025-07-31T22:00:00Z"
+                      }
+                    }
+                  },
+                  {
+                    "inspected_at": {
+                      "$gte": {
+                        "$date": "2025-06-30T22:00:00Z"
+                      }
+                    }
+                  }
+                ]
+              },
+              "indexFilterSet": false,
+              "queryHash": "5F6ED8FB",
+              "planCacheShapeHash": "5F6ED8FB",
+              "planCacheKey": "4D272240",
+              "optimizationTimeMillis": 0,
+              "optimizationTimeMicros": 133,
+              "maxIndexedOrSolutionsReached": false,
+              "maxIndexedAndSolutionsReached": false,
+              "maxScansToExplodeReached": false,
+              "prunedSimilarIndexes": false,
+              "winningPlan": {
+                "isCached": false,
+                "stage": "PROJECTION_DEFAULT",
+                "transformBy": {
+                  "_id": 1,
+                  "product_id": 1,
+                  "inspection_type": 1,
+                  "inspected_at": 1,
+                  "result": 1,
+                  "$sortKey": {
+                    "$meta": "sortKey"
+                  }
+                },
+                "inputStage": {
+                  "stage": "SORT_KEY_GENERATOR",
+                  "inputStage": {
+                    "stage": "SHARDING_FILTER",
+                    "inputStage": {
+                      "stage": "FETCH",
+                      "nss": "precast_quality.inspections",
+                      "inputStage": {
+                        "stage": "IXSCAN",
+                        "nss": "precast_quality.inspections",
+                        "keyPattern": {
+                          "inspection_type": 1,
+                          "inspected_at": -1
+                        },
+                        "indexName": "idx_inspections_type_date",
+                        "isMultiKey": false,
+                        "multiKeyPaths": {
+                          "inspection_type": [],
+                          "inspected_at": []
+                        },
+                        "isUnique": false,
+                        "isSparse": false,
+                        "isPartial": false,
+                        "indexVersion": 2,
+                        "direction": "forward",
+                        "indexBounds": {
+                          "inspection_type": [
+                            "[\"FINAL_INSPECTION\", \"FINAL_INSPECTION\"]"
+                          ],
+                          "inspected_at": [
+                            "(new Date(1753999200000), new Date(1751320800000)]"
+                          ]
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "rejectedPlans": []
+            },
+            {
+              "explainVersion": "1",
+              "shardName": "shard03",
+              "connectionString": "shard03/shard03-1:27018,shard03-2:27018,shard03-3:27018",
+              "serverInfo": {
+                "host": "9930e7435bbd",
+                "port": 27018,
+                "version": "9.0.9",
+                "gitVersion": "3c0ef9430ed5f00da8d56f89630cacfa5a37ae0d"
+              },
+              "namespace": "precast_quality.inspections",
+              "parsedQuery": {
+                "$and": [
+                  {
+                    "inspection_type": {
+                      "$eq": "FINAL_INSPECTION"
+                    }
+                  },
+                  {
+                    "inspected_at": {
+                      "$lt": {
+                        "$date": "2025-07-31T22:00:00Z"
+                      }
+                    }
+                  },
+                  {
+                    "inspected_at": {
+                      "$gte": {
+                        "$date": "2025-06-30T22:00:00Z"
+                      }
+                    }
+                  }
+                ]
+              },
+              "indexFilterSet": false,
+              "queryHash": "5F6ED8FB",
+              "planCacheShapeHash": "5F6ED8FB",
+              "planCacheKey": "4D272240",
+              "optimizationTimeMillis": 0,
+              "optimizationTimeMicros": 199,
+              "maxIndexedOrSolutionsReached": false,
+              "maxIndexedAndSolutionsReached": false,
+              "maxScansToExplodeReached": false,
+              "prunedSimilarIndexes": false,
+              "winningPlan": {
+                "isCached": false,
+                "stage": "PROJECTION_DEFAULT",
+                "transformBy": {
+                  "_id": 1,
+                  "product_id": 1,
+                  "inspection_type": 1,
+                  "inspected_at": 1,
+                  "result": 1,
+                  "$sortKey": {
+                    "$meta": "sortKey"
+                  }
+                },
+                "inputStage": {
+                  "stage": "SORT_KEY_GENERATOR",
+                  "inputStage": {
+                    "stage": "SHARDING_FILTER",
+                    "inputStage": {
+                      "stage": "FETCH",
+                      "nss": "precast_quality.inspections",
+                      "inputStage": {
+                        "stage": "IXSCAN",
+                        "nss": "precast_quality.inspections",
+                        "keyPattern": {
+                          "inspection_type": 1,
+                          "inspected_at": -1
+                        },
+                        "indexName": "idx_inspections_type_date",
+                        "isMultiKey": false,
+                        "multiKeyPaths": {
+                          "inspection_type": [],
+                          "inspected_at": []
+                        },
+                        "isUnique": false,
+                        "isSparse": false,
+                        "isPartial": false,
+                        "indexVersion": 2,
+                        "direction": "forward",
+                        "indexBounds": {
+                          "inspection_type": [
+                            "[\"FINAL_INSPECTION\", \"FINAL_INSPECTION\"]"
+                          ],
+                          "inspected_at": [
+                            "(new Date(1753999200000), new Date(1751320800000)]"
+                          ]
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "rejectedPlans": []
+            }
+          ]
+        }
+      },
+      {
+        "run": 5,
+        "nReturned": 1305,
+        "totalDocsExamined": 1305,
+        "totalKeysExamined": 1305,
+        "executionTimeMillis": 1,
+        "routerStage": "SHARD_MERGE_SORT",
+        "targetedShards": 3,
+        "shards": [
+          {
+            "shard": "shard01",
+            "stages": [
+              "PROJECTION_DEFAULT",
+              "SORT_KEY_GENERATOR",
+              "SHARDING_FILTER",
+              "FETCH",
+              "IXSCAN"
+            ],
+            "indexes": [
+              "idx_inspections_type_date"
+            ],
+            "nReturned": 428,
+            "docsExamined": 428,
+            "keysExamined": 428,
+            "executionTimeMillis": 1,
+            "executionTimeMillisEstimate": 0
+          },
+          {
+            "shard": "shard02",
+            "stages": [
+              "PROJECTION_DEFAULT",
+              "SORT_KEY_GENERATOR",
+              "SHARDING_FILTER",
+              "FETCH",
+              "IXSCAN"
+            ],
+            "indexes": [
+              "idx_inspections_type_date"
+            ],
+            "nReturned": 429,
+            "docsExamined": 429,
+            "keysExamined": 429,
+            "executionTimeMillis": 1,
+            "executionTimeMillisEstimate": 1
+          },
+          {
+            "shard": "shard03",
+            "stages": [
+              "PROJECTION_DEFAULT",
+              "SORT_KEY_GENERATOR",
+              "SHARDING_FILTER",
+              "FETCH",
+              "IXSCAN"
+            ],
+            "indexes": [
+              "idx_inspections_type_date"
+            ],
+            "nReturned": 448,
+            "docsExamined": 448,
+            "keysExamined": 448,
+            "executionTimeMillis": 1,
+            "executionTimeMillisEstimate": 0
+          }
+        ],
+        "winningPlan": {
+          "stage": "SHARD_MERGE_SORT",
+          "shards": [
+            {
+              "explainVersion": "1",
+              "shardName": "shard02",
+              "connectionString": "shard02/shard02-1:27018,shard02-2:27018,shard02-3:27018",
+              "serverInfo": {
+                "host": "7beb1154a039",
+                "port": 27018,
+                "version": "9.0.9",
+                "gitVersion": "3c0ef9430ed5f00da8d56f89630cacfa5a37ae0d"
+              },
+              "namespace": "precast_quality.inspections",
+              "parsedQuery": {
+                "$and": [
+                  {
+                    "inspection_type": {
+                      "$eq": "FINAL_INSPECTION"
+                    }
+                  },
+                  {
+                    "inspected_at": {
+                      "$lt": {
+                        "$date": "2025-07-31T22:00:00Z"
+                      }
+                    }
+                  },
+                  {
+                    "inspected_at": {
+                      "$gte": {
+                        "$date": "2025-06-30T22:00:00Z"
+                      }
+                    }
+                  }
+                ]
+              },
+              "indexFilterSet": false,
+              "queryHash": "5F6ED8FB",
+              "planCacheShapeHash": "5F6ED8FB",
+              "planCacheKey": "4D272240",
+              "optimizationTimeMillis": 0,
+              "optimizationTimeMicros": 122,
+              "maxIndexedOrSolutionsReached": false,
+              "maxIndexedAndSolutionsReached": false,
+              "maxScansToExplodeReached": false,
+              "prunedSimilarIndexes": false,
+              "winningPlan": {
+                "isCached": false,
+                "stage": "PROJECTION_DEFAULT",
+                "transformBy": {
+                  "_id": 1,
+                  "product_id": 1,
+                  "inspection_type": 1,
+                  "inspected_at": 1,
+                  "result": 1,
+                  "$sortKey": {
+                    "$meta": "sortKey"
+                  }
+                },
+                "inputStage": {
+                  "stage": "SORT_KEY_GENERATOR",
+                  "inputStage": {
+                    "stage": "SHARDING_FILTER",
+                    "inputStage": {
+                      "stage": "FETCH",
+                      "nss": "precast_quality.inspections",
+                      "inputStage": {
+                        "stage": "IXSCAN",
+                        "nss": "precast_quality.inspections",
+                        "keyPattern": {
+                          "inspection_type": 1,
+                          "inspected_at": -1
+                        },
+                        "indexName": "idx_inspections_type_date",
+                        "isMultiKey": false,
+                        "multiKeyPaths": {
+                          "inspection_type": [],
+                          "inspected_at": []
+                        },
+                        "isUnique": false,
+                        "isSparse": false,
+                        "isPartial": false,
+                        "indexVersion": 2,
+                        "direction": "forward",
+                        "indexBounds": {
+                          "inspection_type": [
+                            "[\"FINAL_INSPECTION\", \"FINAL_INSPECTION\"]"
+                          ],
+                          "inspected_at": [
+                            "(new Date(1753999200000), new Date(1751320800000)]"
+                          ]
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "rejectedPlans": []
+            },
+            {
+              "explainVersion": "1",
+              "shardName": "shard03",
+              "connectionString": "shard03/shard03-1:27018,shard03-2:27018,shard03-3:27018",
+              "serverInfo": {
+                "host": "9930e7435bbd",
+                "port": 27018,
+                "version": "9.0.9",
+                "gitVersion": "3c0ef9430ed5f00da8d56f89630cacfa5a37ae0d"
+              },
+              "namespace": "precast_quality.inspections",
+              "parsedQuery": {
+                "$and": [
+                  {
+                    "inspection_type": {
+                      "$eq": "FINAL_INSPECTION"
+                    }
+                  },
+                  {
+                    "inspected_at": {
+                      "$lt": {
+                        "$date": "2025-07-31T22:00:00Z"
+                      }
+                    }
+                  },
+                  {
+                    "inspected_at": {
+                      "$gte": {
+                        "$date": "2025-06-30T22:00:00Z"
+                      }
+                    }
+                  }
+                ]
+              },
+              "indexFilterSet": false,
+              "queryHash": "5F6ED8FB",
+              "planCacheShapeHash": "5F6ED8FB",
+              "planCacheKey": "4D272240",
+              "optimizationTimeMillis": 0,
+              "optimizationTimeMicros": 99,
+              "maxIndexedOrSolutionsReached": false,
+              "maxIndexedAndSolutionsReached": false,
+              "maxScansToExplodeReached": false,
+              "prunedSimilarIndexes": false,
+              "winningPlan": {
+                "isCached": false,
+                "stage": "PROJECTION_DEFAULT",
+                "transformBy": {
+                  "_id": 1,
+                  "product_id": 1,
+                  "inspection_type": 1,
+                  "inspected_at": 1,
+                  "result": 1,
+                  "$sortKey": {
+                    "$meta": "sortKey"
+                  }
+                },
+                "inputStage": {
+                  "stage": "SORT_KEY_GENERATOR",
+                  "inputStage": {
+                    "stage": "SHARDING_FILTER",
+                    "inputStage": {
+                      "stage": "FETCH",
+                      "nss": "precast_quality.inspections",
+                      "inputStage": {
+                        "stage": "IXSCAN",
+                        "nss": "precast_quality.inspections",
+                        "keyPattern": {
+                          "inspection_type": 1,
+                          "inspected_at": -1
+                        },
+                        "indexName": "idx_inspections_type_date",
+                        "isMultiKey": false,
+                        "multiKeyPaths": {
+                          "inspection_type": [],
+                          "inspected_at": []
+                        },
+                        "isUnique": false,
+                        "isSparse": false,
+                        "isPartial": false,
+                        "indexVersion": 2,
+                        "direction": "forward",
+                        "indexBounds": {
+                          "inspection_type": [
+                            "[\"FINAL_INSPECTION\", \"FINAL_INSPECTION\"]"
+                          ],
+                          "inspected_at": [
+                            "(new Date(1753999200000), new Date(1751320800000)]"
+                          ]
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "rejectedPlans": []
+            },
+            {
+              "explainVersion": "1",
+              "shardName": "shard01",
+              "connectionString": "shard01/shard01-1:27018,shard01-2:27018,shard01-3:27018",
+              "serverInfo": {
+                "host": "4202ca84d5d1",
+                "port": 27018,
+                "version": "9.0.9",
+                "gitVersion": "3c0ef9430ed5f00da8d56f89630cacfa5a37ae0d"
+              },
+              "namespace": "precast_quality.inspections",
+              "parsedQuery": {
+                "$and": [
+                  {
+                    "inspection_type": {
+                      "$eq": "FINAL_INSPECTION"
+                    }
+                  },
+                  {
+                    "inspected_at": {
+                      "$lt": {
+                        "$date": "2025-07-31T22:00:00Z"
+                      }
+                    }
+                  },
+                  {
+                    "inspected_at": {
+                      "$gte": {
+                        "$date": "2025-06-30T22:00:00Z"
+                      }
+                    }
+                  }
+                ]
+              },
+              "indexFilterSet": false,
+              "queryHash": "5F6ED8FB",
+              "planCacheShapeHash": "5F6ED8FB",
+              "planCacheKey": "4D272240",
+              "optimizationTimeMillis": 0,
+              "optimizationTimeMicros": 162,
+              "maxIndexedOrSolutionsReached": false,
+              "maxIndexedAndSolutionsReached": false,
+              "maxScansToExplodeReached": false,
+              "prunedSimilarIndexes": false,
+              "winningPlan": {
+                "isCached": false,
+                "stage": "PROJECTION_DEFAULT",
+                "transformBy": {
+                  "_id": 1,
+                  "product_id": 1,
+                  "inspection_type": 1,
+                  "inspected_at": 1,
+                  "result": 1,
+                  "$sortKey": {
+                    "$meta": "sortKey"
+                  }
+                },
+                "inputStage": {
+                  "stage": "SORT_KEY_GENERATOR",
+                  "inputStage": {
+                    "stage": "SHARDING_FILTER",
+                    "inputStage": {
+                      "stage": "FETCH",
+                      "nss": "precast_quality.inspections",
+                      "inputStage": {
+                        "stage": "IXSCAN",
+                        "nss": "precast_quality.inspections",
+                        "keyPattern": {
+                          "inspection_type": 1,
+                          "inspected_at": -1
+                        },
+                        "indexName": "idx_inspections_type_date",
+                        "isMultiKey": false,
+                        "multiKeyPaths": {
+                          "inspection_type": [],
+                          "inspected_at": []
+                        },
+                        "isUnique": false,
+                        "isSparse": false,
+                        "isPartial": false,
+                        "indexVersion": 2,
+                        "direction": "forward",
+                        "indexBounds": {
+                          "inspection_type": [
+                            "[\"FINAL_INSPECTION\", \"FINAL_INSPECTION\"]"
+                          ],
+                          "inspected_at": [
+                            "(new Date(1753999200000), new Date(1751320800000)]"
+                          ]
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "rejectedPlans": []
+            }
+          ]
+        }
+      }
+    ],
+    "medianExecutionTimeMillis": 2
+  }
+}

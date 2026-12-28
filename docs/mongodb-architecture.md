@@ -1,8 +1,8 @@
 # Architektura a nasazení MongoDB
 
-První část semestrální práce sleduje výrobu a kvalitu prefabrikovaných betonových prvků. Tato etapa dodává zabezpečený cluster a kontejnerovou kontrolu infrastruktury. Aplikační databáze bude `precast_quality`. V této etapě vznikají účty s právy k databázi, aplikační kolekce vzniknou v datové etapě.
+První část semestrální práce sleduje výrobu a kvalitu prefabrikovaných betonových prvků. Zabezpečený cluster obsluhuje tři aplikační kolekce v databázi `precast_quality`. Po registraci shardů připraví služba `data-init` jejich schémata, indexy, rozdělení a import.
 
-**Stav ověření.** Compose a skripty prošly statickou kontrolou i spuštěním MongoDB 9.0.9 v izolovaném projektu na Windows s Rancher Desktop a WSL 2. Kontrola prošla při čistém a opakovaném startu i po restartu. Fyzický host měl 31,7 GiB a Docker Engine přibližně 15,5 GiB. Autorka na svém počítači potvrdila také úspěšný start a návratový kód `0` z `docker compose run --rm --no-deps check`. Samostatný test na fyzickém 16GB počítači zůstává otevřený. [Výsledky zkoušek](../1%20-%20NoSQL%20technologie/HOWTO.md#výsledky-běhových-zkoušek), [Zadání v kurzu](https://kurzy.uhk.cz/mod/page/view.php?id=391355), [AGENTS.md](../1%20-%20NoSQL%20technologie/AGENTS.md), [Požadavky](requirements.md).
+**Stav ověření.** Běhové zkoušky používají MongoDB 9.0.9 v oddělených projektech Docker Compose na Windows s Rancher Desktop a WSL 2. Fyzický host měl 31,7 GiB a Docker Engine přibližně 15,5 GiB. Samostatný test na fyzickém 16GB počítači zůstává otevřený. [Výsledky zkoušek](../1%20-%20NoSQL%20technologie/HOWTO.md#výsledky-běhových-zkoušek), [Zadání v kurzu](https://kurzy.uhk.cz/mod/page/view.php?id=391355), [AGENTS.md](../1%20-%20NoSQL%20technologie/AGENTS.md), [Požadavky](requirements.md).
 
 ## 1. Obraz a topologie
 
@@ -18,10 +18,14 @@ flowchart LR
         S1["shard01 · členové 1–3"]
         S2["shard02 · členové 1–3"]
         S3["shard03 · členové 1–3"]
-        X["check · profil tools"]
+        A["data-init"]
+        X["check · check-analysis · check-validation"]
     end
     K[("mongo-keyfile")]
     V[("12 samostatných datových volumes")]
+    D[("NDJSON pouze ke čtení")]
+    D --> A
+    A --> R
     X --> R
     X -.-> C
     X -.-> S1
@@ -53,7 +57,8 @@ flowchart LR
 | `init-csrs` | 1 | Parametrizovaná inicializace `csrs` v prostoru `cfg-1` |
 | `init-shard01`, `init-shard02`, `init-shard03` | 3 | Stejný inicializátor pro shardy, jejich lokální účty a konečné priority |
 | `init-cluster` | 1 | Přes loopback routeru zakládá globálního správce, registruje shardy a zakládá další účty |
-| `check` | 1 | Na vyžádání ověřuje celý cluster a oprávnění |
+| `data-init` | 1 | Přes router ověřuje soubory, vytváří a kontroluje strukturu a importuje data |
+| `check`, `check-analysis`, `check-validation` | 3 | Samostatná diagnostika clusteru a dat, analytika shard key a zkouška schémat |
 
 Služby komunikují na jedné projektové bridge síti `mongo` s `internal: true`. DNS jména služeb jsou adresami uzlů v konfiguraci čtyř sad. Členové mají ID 0, 1, 2, po jednom hlasu a v konečném stavu prioritu 1. Všichni nesou data. `mongos` používá `csrs/cfg-1:27019,cfg-2:27019,cfg-3:27019` při výchozích portech. Compose nepoužívá `container_name` ani mapování portů na hostitele. Ovládání probíhá přes kontejnerový `mongosh`. Jeden hostitel a jeden router umožňují demonstrovat failover člena, výpadek hostitele nebo routeru dočasně přeruší klientský přístup. [MongoDB – topologie](https://www.mongodb.com/docs/manual/tutorial/deploy-shard-cluster/), [Docker – sítě v Compose](https://docs.docker.com/compose/how-tos/networking/).
 
@@ -69,6 +74,7 @@ sequenceDiagram
     participant I as 4 inicializátory sad
     participant R as mongos
     participant C as init-cluster
+    participant A as data-init
     participant X as check
     D->>K: Připrav nebo ověř klíč
     K-->>D: Exit 0
@@ -83,9 +89,13 @@ sequenceDiagram
     D->>C: Start po healthy routeru
     C->>R: První správce, registrace shardů, další účty
     C-->>D: Ověření registru a účtů, exit 0
+    D->>A: Start po úspěšném init-cluster
+    A->>R: Ověření souborů a katalogu, příprava kolekcí a shardů
+    A->>R: Dávkový upsert a kontrola výsledného obsahu
+    A-->>D: Exit 0 po ověření tří kolekcí
     opt Ruční diagnostika v kontejneru
         D->>X: docker compose run --rm check
-        X->>R: Topologie a autorizace
+        X->>R: Topologie, autorizace a distribuce aplikace
         X->>M: Stav všech členů a replikace
     end
 ```
@@ -93,7 +103,8 @@ sequenceDiagram
 1. `key-init` ověří či vytvoří klíč. Všech 12 `mongod` čeká přes `service_completed_successfully`.
 2. Healthcheck každého `mongod` používá neautentizovaný `ping` na loopback s `directConnection=true`, tedy kontrolu procesu před vytvořením sady. Interval je 20 sekund, timeout 8 sekund, `start_period` 30 sekund a až 12 pokusů. Inicializátory čekají na `service_healthy` tří členů a přes `hello` zvlášť ověřují členství, volbu primáru a oba sekundáry.
 3. Po dokončení čtyř inicializátorů a klíče se spustí `mongos`. Jeho healthcheck používá lokální `ping` bez účtu. Po `service_healthy` spustí Compose `init-cluster`, který ověří odpověď `hello` typu `isdbgrid` a po autentizaci ověří registr shardů.
-4. Služba `check` je v profilu `tools` a při běžném volání čeká na zdravý router a úspěšný `init-cluster`. Příkaz `docker compose run --rm --no-deps check` je diagnostika stávajícího stavu bez startu závislých služeb.
+4. `data-init` čeká na úspěšný `init-cluster`. NDJSON připojuje z `MONGO_DATA_DIR` do `/application-data` pouze ke čtení. Přes router ověří katalog a provede import. Limit jednorázové služby určuje `MONGO_DATA_INIT_TIMEOUT_SECONDS` (výchozí hodnota 900 s).
+5. Tři diagnostické služby patří do profilu `tools` a čekají na úspěšný `data-init`. Pro samostatnou kontrolu infrastruktury stávajícího projektu slouží `docker compose run --rm --no-deps -e MONGO_CHECK_INFRA_ONLY=1 check`.
 
 Lokální ping sondy nezávisí na uživateli, kterého má teprve vytvořit inicializace. Inicializační skripty čekají podle zjištěného stavu, s výchozími 150 sekundami na fázi a 600 sekundami na celý proces. Přechodné chyby a neznámý výsledek zápisu vedou k dalšímu čtení stavu. [MongoDB – ping](https://www.mongodb.com/docs/manual/reference/command/ping/), [Docker – pořadí startu](https://docs.docker.com/compose/how-tos/startup-order/).
 
@@ -107,14 +118,15 @@ Shardy startují s dočasnými prioritami `1, 0, 0`. Člen 0 je při prvním vyt
 
 | Účet | Rozsah a role v této etapě |
 | --- | --- |
-| `cluster_setup` | Globální `userAdminAnyDatabase` pro přidělení rolí na `admin` i `precast_quality`, `clusterManager` pro registraci shardů. Jde o privilegovaný inicializační účet. |
-| `cluster_monitor` | Globální `clusterMonitor` pro registr a stav CSRS. |
-| `quality_writer` | Globální `readWrite` pouze v `precast_quality`. |
-| `quality_reader` | Globální `read` pouze v `precast_quality`. |
+| `cluster_setup` | `userAdminAnyDatabase` pro založení uživatelů a role analytika. `clusterManager` pro registraci shardů, čtení katalogu a shardování. |
+| `cluster_monitor` | Vestavěný `clusterMonitor` pro registr, stav CSRS a diagnostiku rozložení přes router. |
+| `quality_writer` | `readWrite` v `precast_quality` pro vytvoření kolekcí, indexů a upsert. |
+| `quality_reader` | `read` v `precast_quality` pro logické počty, schémata a indexy při kontrole. |
+| `quality_analyst` | Vlastní role `quality_shard_analysis` uděluje `analyzeShardKey` a `find` pro každou ze tří kolekcí jednotlivě. Používá ji samostatný `check-analysis`. |
 | `shard_setup` | Na každém shardu samostatně `userAdmin` na `admin` a `clusterManager` pro lokální účty a změnu priorit. |
 | `shard_monitor` | Na každém shardu samostatně `clusterMonitor` pro stav a konfiguraci sady. |
 
-Účty jsou založeny v autentizační databázi `admin` s mechanismem `SCRAM-SHA-256`. Uživatelská jména jsou jednoznačné identifikátory. Zkušební hesla jsou ve vzoru, pro práci se načítají z lokálního `.env`. Skripty nesdělují hesla v argumentech ani ve výstupech a při chybě uvádějí fázi a kód. Rozsah potřebných oprávnění ověří běhový test jednotlivých použití. [MongoDB – vestavěné role](https://www.mongodb.com/docs/manual/reference/built-in-roles/?deployment-type=self), [MongoDB – přímé příkazy na shardovaných uzlech](https://www.mongodb.com/docs/manual/reference/supported-shard-direct-commands/).
+Účty jsou založeny v autentizační databázi `admin` s mechanismem `SCRAM-SHA-256`. Uživatelská jména jsou jednoznačné identifikátory. Zkušební hesla jsou ve vzoru, pro práci se načítají z lokálního `.env`. Skripty nesdělují hesla v argumentech ani ve výstupech a při chybě uvádějí fázi a kód. Běhová kontrola ověřuje oprávnění samostatně pro infrastrukturu, správu aplikačních dat a analýzu shard key. [MongoDB – vestavěné role](https://www.mongodb.com/docs/manual/reference/built-in-roles/?deployment-type=self), [MongoDB – přímé příkazy na shardovaných uzlech](https://www.mongodb.com/docs/manual/reference/supported-shard-direct-commands/).
 
 Databázové procesy mají `restart: unless-stopped`. Návrat člena za zachovaných volumes použije existující metadata, účty a klíč. Při ztrátě primáru mohou dva členové stejné sady zvolit nový primár. Runbook vyžaduje ověřit čistý start v samostatném Compose projektu, opakovaný start, restart se zachovanými volumes a obnovení po přerušení mezi založením lokálního uživatele a změnou priorit. [MongoDB – volby replikační sady](https://www.mongodb.com/docs/manual/core/replica-set-elections/).
 
@@ -130,23 +142,28 @@ Databázové procesy mají `restart: unless-stopped`. Návrat člena za zachovan
 | `key-init` | 1 | 96 MiB | — |
 | Inicializátory sad | 4 | 192 MiB | — |
 | `init-cluster` | 1 | 320 MiB | — |
-| `check` | 1 | 256 MiB | — |
+| `data-init` | 1 | 384 MiB | — |
+| `check`, `check-analysis`, `check-validation` | 3 | 256 MiB na službu | — |
 
-Limity jsou **výchozí experimentální konfigurace**. V klidu je součet limitů kontejnerů 6 336 MiB, se službou `check` 6 592 MiB. Součet limitů při souběhu členů a čtyř inicializátorů sad činí 6 720 MiB. Limity nezahrnují režii Docker Engine, linuxové VM a hostitele. Na x86_64 s 16 GB změřit spotřebu při inicializaci a v klidu a zkontrolovat případné `OOMKilled` a počty restartů. V datové etapě přibude měření během importu a agregací. WiredTiger cache je zahrnuta v limitu příslušného kontejneru. Kompatibilitu CPU (AVX) a jádra ověřit podle poznámek zvolené verze. [MongoDB – paměť, WiredTiger a platformy](https://www.mongodb.com/docs/manual/administration/production-notes/), [Docker – limity prostředků](https://docs.docker.com/engine/containers/resource_constraints/).
+Limity jsou **výchozí experimentální konfigurace**. V klidu je součet limitů kontejnerů 6 336 MiB, se službou `check` 6 592 MiB, při importu 6 720 MiB. Stejný limit činí součet při souběhu členů a čtyř inicializátorů sad. Limity nezahrnují režii Docker Engine, linuxové VM a hostitele. WiredTiger cache je zahrnuta v limitu příslušného kontejneru a data uchovávají datové volumes. [MongoDB – paměť, WiredTiger a platformy](https://www.mongodb.com/docs/manual/administration/production-notes/), [Docker – limity prostředků](https://docs.docker.com/engine/containers/resource_constraints/).
 
-Při čistém startu a ověřování činil nejvyšší odečtený součet `docker compose stats` **2 221 MiB**. Jednorázový odečet v klidu po restartu ukázal **1 745 MiB** pro 13 služeb. Vzorkovaná špička RSS jednoho procesu sondy `mongosh` byla **272 748 KiB**. RSS procesu a metrika Dockeru se vykazují odděleně. Inicializátor s limitem 192 MiB se v některých vzorcích dostal k limitu. Všechny inicializační služby skončily s kódem 0 a všech 19 kontrolovaných kontejnerů mělo `OOMKilled=false` a `RestartCount=0`. Limity zůstávají stejné. Docker na této platformě hlásil nedostupný samostatný limit swapu. Import a agregace se změří v datové etapě.
+Při dřívějším ověření infrastruktury činil nejvyšší odečtený součet `docker compose stats` **2 221 MiB**. Jednorázový odečet v klidu po restartu ukázal **1 745 MiB** pro 13 služeb. Při čistém běhu aplikační vrstvy byl nejvyšší záznam služby `data-init` **233,5 MiB** ze 103 vzorků. Docker na této platformě hlásil nedostupný samostatný limit swapu. Test fyzického 16GB hostitele a měření paměti finálních agregací zůstávají otevřené. [Běhové ověření](../1%20-%20NoSQL%20technologie/HOWTO.md#běhové-ověření-aplikační-vrstvy).
 
-## 5. Datový model a distribuce v další etapě
+## 5. Datový model a distribuce
 
-Lokálně ověřené soubory `products`, `production_records` a `inspections` zachycují výrobky, výrobní operace a kontroly kvality. Import a volba shard key jsou plánované. [Datový model a diagram vazeb](mongodb-data-model.md#kolekce-a-vazby), [plán dotazů](mongodb-query-plan.md).
+Ověřené soubory `products`, `production_records` a `inspections` zachycují výrobky, výrobní operace a kontroly kvality. [Datový model a diagram vazeb](mongodb-data-model.md#kolekce-a-vazby), [plán dotazů](mongodb-query-plan.md).
 
-| Kolekce | Kandidát k porovnání |
+| Kolekce | Shard key |
 | --- | --- |
 | `products` | `{ _id: "hashed" }` |
 | `production_records` | `{ product_id: "hashed" }` |
 | `inspections` | `{ product_id: "hashed" }` |
 
-Nejvíce dokumentů má ve vstupních datech `production_records`. Porovnání rozložení se zaměří především na tuto kolekci. Rozsahová strategie s výslovným rozdělením před importem zůstává druhou variantou (NEJ-10). Rostoucí rozsahový klíč koncentruje nové zápisy na poslední rozsah. Hash stejného `product_id` řadí shodný klíč do stejného rozsahu dané kolekce, mezi různými kolekcemi však sám o sobě nezaručuje stejný fyzický shard. Definitivní klíče a shardované kolekce se vyberou s využitím skutečných dotazů, metrik `analyzeShardKey` a naměřeného rozložení `$shardedDataDistribution`. Kontrola musí prokázat data na všech třech shardech. [MongoDB – hashed sharding](https://www.mongodb.com/docs/manual/core/hashed-sharding/), [příprava rozsahů](https://www.mongodb.com/docs/manual/tutorial/create-chunks-in-sharded-cluster/), [analyzeShardKey](https://www.mongodb.com/docs/manual/reference/method/db.collection.analyzeshardkey/).
+Notebook zjistil 14 094 různých ID pro každý z klíčů a nanejvýš šest záznamů na výrobek v navazujících kolekcích. Hash rozkládá přírůstky sekvenčních identifikátorů do více rozsahů. U rovnosti celého klíče router cílí příslušný shard. Operace nebo kontroly s totožným `product_id` jsou spolu v rámci jedné kolekce. Umístění odpovídajících rozsahů různých kolekcí na konkrétní shardy se řídí jejich samostatnými metadaty. Rozsahové shardování je alternativou pro výběry spojitých intervalů ID, ale u rostoucího klíče soustředí nové zápisy do posledního rozsahu. [MongoDB – hashované shardování](https://www.mongodb.com/docs/manual/core/hashed-sharding/), [MongoDB – volba shard key](https://www.mongodb.com/docs/manual/core/sharding-choose-a-shard-key/).
+
+Kolekce se shardují prázdné s výslovně pojmenovanými hashovanými indexy. Inicializace před importem vyžaduje pokrytí všech tří shardů. MongoDB odstranila parametr `numInitialChunks` příkazu `shardCollection` od verze 7.2. Server vytvoří počáteční rozsahy prázdné hashované kolekce automaticky. Vstupy mají přibližně 9–11 MB, takže pro tento postup není rozhodující dosažení prahu 128 MB. Balancer zůstává v běžném režimu. Při dalším spuštění se ověřuje klíč a pokrytí stávajících rozsahů. [MongoDB – odstranění parametru](https://www.mongodb.com/docs/manual/release-notes/8.0/#numinitialchunks-option-removed).
+
+Zapisovatel posílá přes `mongos` jednoznačně směrované upserty s potvrzením `majority`. Primární uzel cílové sady zapíše změny a repliky je přebírají z oplogu. Čtení podle rovnosti klíče může router směrovat cíleně, přehled bez klíče se skládá z odpovědí příslušných shardů. Diagnostika rozlišuje logický počet, vlastněné a osiřelé dokumenty na shardech a replikační zdraví členů. Součet počtů vlastněných dokumentů se porovná s logickým počtem bez násobení replikami. [MongoDB – dotazy a směrování](https://www.mongodb.com/docs/manual/core/distributed-queries/), [MongoDB – distribuce dat](https://www.mongodb.com/docs/manual/reference/operator/aggregation/shardeddatadistribution/).
 
 ## 6. Organizace kódu
 
@@ -156,15 +173,21 @@ Nejvíce dokumentů má ve vstupních datech `production_records`. Porovnání r
 ├── docker-compose.yml
 └── scripts/
     ├── mongo.js
+    ├── application.js
     ├── check.sh
     ├── init/
     │   ├── generate-keyfile.sh
     │   ├── init-replica-set.js
     │   ├── create-users.js
-    │   └── init-cluster.js
+    │   ├── init-cluster.js
+    │   ├── data-init.js
+    │   └── data-source.js
     └── checks/
         ├── check-cluster.js
-        └── check-security.js
+        ├── check-security.js
+        ├── check-data.js
+        ├── check-analysis.js
+        └── check-validation.js
 ```
 
-Shell je určen pro soubory a spuštění kontroly. Databázové operace obsluhuje JavaScript v `mongosh`. Jeden parametrizovaný inicializátor pokrývá všechny čtyři sady. `create-collections.js`, `configure-sharding.js`, `import-data.js` a `check-distribution.js` patří do pozdější datové etapy. [MongoDB – skripty v mongosh](https://www.mongodb.com/docs/mongodb-shell/write-scripts/).
+Shell je určen pro klíč a spuštění kontroly. Databázové operace obsluhuje JavaScript v `mongosh`. Jeden parametrizovaný inicializátor pokrývá čtyři replikační sady a společné definice v `application.js` používají jak import, tak diagnostika. [MongoDB – skripty v mongosh](https://www.mongodb.com/docs/mongodb-shell/write-scripts/).
