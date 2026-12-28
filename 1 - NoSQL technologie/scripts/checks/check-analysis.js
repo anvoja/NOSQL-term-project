@@ -9,6 +9,7 @@ async function checkShardKeyAnalysis() {
     await authenticate(connection, account);
     // Run in admin with privileges scoped to the collection in the request.
     // The full snapshot supports key characteristics without query sampling.
+    const report = {};
     for (const [name, definition] of Object.entries(application)) {
         const result = await admin(connection, {
             analyzeShardKey: `${database}.${name}`, key: definition.shardKey,
@@ -18,8 +19,14 @@ async function checkShardKeyAnalysis() {
         requireState(metrics?.monotonicity?.type && metrics.numDocsSampled
             && metrics.numDistinctValues && Array.isArray(metrics.mostCommonValues),
         `Shard key characteristics are unavailable for ${name}`);
-        print(`${name} ${JSON.stringify(definition.shardKey)}:`);
-        printjson(metrics);
+        report[name] = metrics;
+        if (process.env.MONGO_CLUSTER_METRICS !== "1") {
+            print(`${name} ${JSON.stringify(definition.shardKey)}:`);
+            printjson(metrics);
+        }
+    }
+    if (process.env.MONGO_CLUSTER_METRICS === "1") {
+        print(EJSON.stringify(report, {relaxed: true}));
     }
 }
 

@@ -1,8 +1,15 @@
 # 1. část – NoSQL databáze
 
+- [Architektura](#architektura)
+- [CAP teorém a PACELC](#cap-teorém-a-pacelc)
+- [Dataset](#dataset)
+- [Dotazy](#dotazy) a [clusterové experimenty](#dotaz-13)
+- [Prohlášení o použití AI](#prohlášení-o-použití-ai)
+- [Zdroje a nástroje](#zdroje-a-nástroje)
+
 ## Úvod
 
-Práce sleduje výrobní proces a kvalitu prefabrikovaných betonových prvků. Zabezpečený cluster běží lokálně v jednom projektu Docker Compose. Služba `data-init` automaticky připravuje a plní tři shardované aplikační kolekce. Jedenáct analytických dotazů sleduje výrobu a kvalitu. Dvanáctý příklad porovnává dotaz s dočasným složeným indexem. Clusterové experimenty 13–15, vyhodnocení CAP/PACELC a Compass Web patří do další etapy.
+Práce sleduje výrobní proces a kvalitu prefabrikovaných betonových prvků. Zabezpečený cluster běží lokálně v Docker Compose. Služba `data-init` automaticky připravuje a plní tři shardované aplikační kolekce. Jedenáct analytických dotazů sleduje výrobu a kvalitu, dvanáctý příklad porovnává dotaz s dočasným složeným indexem. Experimenty 13–15 měří distribuci a směrování, reakci klienta na změnu primáru a cenu většinového potvrzení. [Postup opakování experimentů](HOWTO.md#clusterové-experimenty-1315).
 
 Použitý obraz je `mongo:9.0.9-resolute`. Konkrétní tag pro Linux amd64 je v seznamu Docker Official Images. Tentýž obraz dodává `mongod`, `mongos` a `mongosh` pro kontroly i inicializaci. [Docker Official Images](https://github.com/docker-library/official-images/blob/master/library/mongo), [MongoDB 9.0](https://www.mongodb.com/docs/manual/release-notes/9.0/).
 
@@ -99,7 +106,36 @@ Jednohostitelská topologie umožní provést experiment s volbou primáru při 
 
 ## CAP teorém a PACELC
 
-Konkrétní pozorování a měření jsou plánována v další etapě.
+### Nastavení přístupů
+
+| Operace | Read preference a read concern | Write concern |
+| --- | --- | --- |
+| Import a kontrola obsahu | `primary`, efektivní `local` při kontrolním čtení | Upsert `w: "majority"`, limit potvrzení 15 s. `j` se řídí konfigurací replikační sady. |
+| Analytické dotazy 1–11 | `primary`, efektivní `local` | Čtecí operace |
+| Diagnostika topologie a dat | Stav člena se zjišťuje přímým příkazem na konkrétní uzel. Čtení a agregace přes router využívají `primary` a efektivní `local`. `analyzeShardKey` při nezadané preferenci volí na routeru `secondaryPreferred` podle dokumentace. | Stavové a čtecí operace |
+| Sondy při výpadku | Explicitní `primary` a `majority` pro čtení sondy. Po obnově ověření ID přes primár s `local` i `majority`. | Explicitní `w: "majority"`, `j: true`, `wtimeout: 350` ms |
+| Indexový pokus 12 | Výsledky i `explain` přes `primary` s efektivním `local` | Vytvoření a odstranění indexu dědí výchozí write concern clusteru. |
+| Pokus se zápisy 15 | Připojení má explicitní `primary`. Při ověření výsledků se porovná čtení `local` a `majority`. | `w: 1` nebo `w: "majority"`, v obou případech `j: true` a `wtimeout: 350` ms. |
+
+Oprávnění a nastavení read/write concern řeší různé věci. Read preference určuje, odkud klient čte. Read concern určuje, které verze dat smí čtení použít. Write concern určuje rozsah potvrzení zápisu. Žurnál řeší trvanlivost zápisu na uzlech, které potvrzení poskytly. [MongoDB – read preference](https://www.mongodb.com/docs/manual/core/read-preference/), [MongoDB – write concern](https://www.mongodb.com/docs/manual/reference/write-concern/).
+
+V měřeném clusteru vrátil `getDefaultRWConcern` implicitní `{level: "local"}` a implicitní `{w: "majority", wtimeout: 0}`. Klient Q13 hlásil `primary`. Sonda zaznamenala i efektivní hodnotu `writeConcernMajorityJournalDefault: true` pro testovaný shard. Experimenty nastavují čas potvrzení a žurnál výslovně. [Q13 JSON](results/mongodb-query-13.json), [Q15 JSON](results/mongodb-query-15.json), [MongoDB – getDefaultRWConcern](https://www.mongodb.com/docs/manual/reference/command/getdefaultrwconcern/).
+
+### CAP při ztrátě uzlu a při rozdělení sítě
+
+V tříčlenném shardu mohou dva dostupní hlasující členové zvolit primár a pokračovat ve většinově potvrzovaných zápisech. Během volby může klient mezitím obdržet chybu nebo vyčerpat čas operace. Člen oddělený od většiny nemůže dlouhodobě zůstat zapisovatelným primárem. Při ztrátě většiny shard nepotvrdí nové většinové zápisy. I `w: 1` potřebuje zapisovatelný primár a po jeho ztrátě se tím zápisová dostupnost neobnoví. Dostupná většina datového shardu sama nestačí, pokud klient nemůže komunikovat s routerem nebo se ztrácí potřebná dostupnost konfigurační sady. V tomto nasazení všechny procesy sdílejí jeden fyzický host a běží s jedním routerem. [MongoDB – volba primáru](https://www.mongodb.com/docs/manual/core/replica-set-elections/), [MongoDB – směrování v clusteru](https://www.mongodb.com/docs/manual/core/distributed-queries/).
+
+`majority` při čtení zpřístupňuje většinou potvrzený snímek. Snímek může zaostávat za nejnovějším zápisem, zejména na sekundáru, kde se změny dále aplikují z oplogu. `local` dovoluje číst změny, které ještě nemusí být většinově potvrzené a mohou se vrátit při rollbacku. Potvrzení většinou samo neposkytuje lineárizovatelnost každého následného čtení. MongoDB pro lineárizovatelné čtení používá zvláštní úroveň a omezuje ji na čtení z primáru. Případná čtení ze sekundárů mohou při výpadku primáru rozšířit dostupnost čtení výměnou za možnou neaktuálnost. [MongoDB – většinové čtení](https://www.mongodb.com/docs/manual/reference/read-concern-majority/), [MongoDB – lineárizovatelné čtení](https://www.mongodb.com/docs/manual/reference/read-concern-linearizable/).
+
+Ve výpadkovém pokusu jsme poslali signál k řádnému ukončení jednoho kontejneru. Pozorování vypovídá o přerušení při volbě nového primáru ze dvou zbývajících členů. Náhlý pád hostitele a oddělení sítě mohou mít jiný průběh. Chování bez většiny výše proto vychází z dokumentovaného protokolu, zatímco naměřené průběhy jsou ve [výsledku sond](results/mongodb-query-14.json).
+
+### PACELC a volba pro kontrolu kvality
+
+Pro zápisovou cestu s `w: "majority"` odpovídá projekt volbě **PC/EC** v praktickém smyslu PACELC. Při rozdělení má přednost potvrzení požadovanou většinou před možností zápisu v libovolné části. V běžném provozu čekání na replikační potvrzení zvyšuje náklady zápisu výměnou za menší riziko ztráty potvrzeného záznamu. Toto označení popisuje zápisovou strategii, úplnou lineárizovatelnost analytických čtení z ní nelze odvodit. Průzkum uzavřené datové sady používá primár a `local`, protože běží nad již naimportovanými daty. U živých rozhodnutí o kvalitě je rozumný primár s většinovým čtením a většinové potvrzení uložených rozhodnutí. Změna na `w: 1` s žurnálem může zkrátit čekání na repliku, ale potvrzený lokální zápis se při poruše může vrátit, pokud ještě nedosáhl většiny. Timeout potvrzení vyjadřuje neznámý výsledek pro klienta a sám nedokazuje, že zápis chybí. [Abadi – PACELC](https://www.cs.umd.edu/~abadi/papers/abadi-pacelc.pdf), [MongoDB – potvrzení zápisu a návrat změn](https://www.mongodb.com/docs/manual/reference/write-concern/).
+
+Žurnál a potvrzení odpovídají na odlišné otázky. `j: true` požaduje zápis do žurnálu členů vyžadovaných zvoleným `w`. Potvrzení s `w: 1` tedy pokrývá místní trvanlivost na primáru. Potvrzení s `w: "majority"` pokrývá více hlasujících datových uzlů. Stáří čtených dat závisí také na výběru člena a aktuálnosti jeho aplikovaných operací. [MongoDB – write concern](https://www.mongodb.com/docs/manual/reference/write-concern/), [MongoDB – volba člena ke čtení](https://www.mongodb.com/docs/manual/core/read-preference/).
+
+Ve zdravé fázi Q15 se potvrdilo 200 z 200 jednotlivých zápisů pro obě varianty. Přechod z `w: 1` na `w: "majority"` změnil medián z 7,968 na 9,177 ms a P95 ze 17,296 na 15,522 ms. Během stejného řízeného výpadku měly varianty 104 potvrzení ze 104 a medián 17,318 a 24,539 ms, P95 40,435 a 51,266 ms. Po obnově byly všechny potvrzené zápisy dostupné. V samostatném Q14 jeden většinový zápis klientovi vrátil timeout, jeho dokument však byl po obnově přítomen. Pozorované vyšší mediány odpovídají čekání na replikační potvrzení. Nižší zdravý P95 u většiny ukazuje, že na tomto hostiteli záleží i na rozptylu jednotlivých odezev. [Q14 JSON](results/mongodb-query-14.json), [Q15 JSON](results/mongodb-query-15.json).
 
 ## Další specifika
 
@@ -157,7 +193,7 @@ python -m nbconvert --to notebook --execute --inplace --ExecutePreprocessor.reco
 
 ## Dotazy
 
-[Kanónický soubor `queries.txt`](queries.txt) obsahuje samostatně spustitelné bloky a jejich dokumentaci. Následující oddíl se z něj generuje příkazem `python scripts/render-query-docs.py`. Výstupy pocházejí z MongoDB 9.0.9 přes `mongos` v projektu `precast-data-20261228-e71b`. [Úplný výstup dotazů 1–11](results/mongodb-queries-01-11.jsonl), [měření dotazu 12 a vítězné plány](results/mongodb-query-12.json), [spuštění a nezávislé ověření](HOWTO.md#spuštění-dotazů-a-ověření), [plán 15 příkladů](../docs/mongodb-query-plan.md).
+[Kanónický soubor `queries.txt`](queries.txt) obsahuje samostatně spustitelné bloky a jejich dokumentaci. Následující oddíl se z něj generuje příkazem `python scripts/render-query-docs.py`. Výstupy pocházejí z MongoDB 9.0.9 přes `mongos`. Dotazy 1–12 proběhly v projektu `precast-data-20261228-e71b` a experimenty 13–15 v samostatném projektu `precast-cluster-20261228-f47a`. [Výsledky 1–11](results/mongodb-queries-01-11.jsonl), [výsledky 12](results/mongodb-query-12.json), [ověření 1–12](HOWTO.md#spuštění-dotazů-a-ověření), [spuštění experimentů 13–15](HOWTO.md#clusterové-experimenty-1315), [plán 15 příkladů](../docs/mongodb-query-plan.md).
 
 <!-- BEGIN MONGODB QUERIES -->
 
@@ -1398,11 +1434,126 @@ runIndexExperiment();
 
 **Mezní případy.** Jedno načtení výsledků před každou sérií zahřeje cache a slouží ke kontrole shody. Milisekundy z `explain` popisují jeden lokální test a kolísají s cache a zátěží. `FETCH` zůstává, protože projekce obsahuje i pole mimo index. Pokus vyžaduje izolovaný projekt bez existujícího experimentálního indexu.
 
+### Dotaz 13
+
+**Zadání.** Jak rovnoměrně leží výrobky, výrobní záznamy a kontroly na třech shardech a kolik shardů skutečně oslovují dva odlišné filtry nad kontrolami?
+**Účel.** Ověřit použitelnost hashovaných klíčů pro malý dataset a oddělit rozložení dokumentů, směrování a práci lokálního indexu.
+**Příprava.** Spusťte z této složky v odděleném projektu podle [postupu v HOWTO](HOWTO.md#clusterové-experimenty-1315).
+
+**Příkaz.**
+
+```text
+python scripts/run-cluster-experiments.py 13 --project precast-cluster-review
+```
+
+**Výstup.** Reprezentativní výstup příkazu z MongoDB 9.0.9, přepsaný z JSON do tabulek. V každé buňce je počet vlastněných dokumentů, jejich velikost v bajtech, podíl a odchylka od jedné třetiny v procentních bodech.
+
+| Kolekce, skutečný klíč | Logicky | `shard01` | `shard02` | `shard03` |
+| --- | ---: | --- | --- | --- |
+| `products`, `{_id: "hashed"}` | 14 094 | 4 762 · 2 419 096 B · 33,79 % · +0,45 | 4 567 · 2 320 036 B · 32,40 % · −0,93 | 4 765 · 2 420 620 B · 33,81 % · +0,48 |
+| `production_records`, `{product_id: "hashed"}` | 44 667 | 15 051 · 2 889 792 B · 33,70 % · +0,36 | 14 502 · 2 784 384 B · 32,47 % · −0,87 | 15 114 · 2 901 888 B · 33,84 % · +0,50 |
+| `inspections`, `{product_id: "hashed"}` | 44 613 | 15 033 · 2 826 204 B · 33,70 % · +0,36 | 14 489 · 2 723 932 B · 32,48 % · −0,86 | 15 091 · 2 837 108 B · 33,83 % · +0,49 |
+
+Ve všech třech kolekcích byly tři chunky, po jednom na shard. Polouzavřené intervaly hashů měly stejné hranice i vlastníky.
+
+| Shard | Dolní mez včetně | Horní mez bez této hodnoty |
+| --- | --- | --- |
+| `shard03` | `MinKey` | −3074457345618258602 |
+| `shard01` | −3074457345618258602 | 3074457345618258602 |
+| `shard02` | 3074457345618258602 | `MaxKey` |
+
+| Kolekce | Kardinalita | Maximální četnost | Vzorek | Monotónnost |
+| --- | ---: | ---: | ---: | --- |
+| `products` | 14 094 | 1 | 14 094 | `not monotonic`, korelace 0 |
+| `production_records` | 14 094 | 6 | 44 667 | `not monotonic`, korelace 0 |
+| `inspections` | 14 094 | 6 | 44 613 | `not monotonic`, korelace 0 |
+
+| Filtr | Router, počet shardů | Vítězný plán na shardu | Index | Dokumentů / klíčů zkoumáno | Vráceno |
+| --- | --- | --- | --- | ---: | ---: |
+| `{product_id: 1}` | `SINGLE_SHARD`, 1 (`shard02`) | `FETCH → IXSCAN` | `idx_inspections_product_hashed` | 3 / 3 | 3 |
+| `{inspection_type: "FINAL_INSPECTION"}` | `SHARD_MERGE`, 3 | `SHARDING_FILTER → COLLSCAN` na všech třech | žádný | 44 613 / 0 | 14 687 |
+
+Úplná data včetně výpisů shellu, jednotlivých plánů, mezí v Extended JSON a výchozího read/write concern jsou v [Q13 JSON](results/mongodb-query-13.json).
+
+**Vysvětlení.** `$shardedDataDistribution` v `admin` přes `mongos` rozlišuje vlastněná a osiřelá data. `countDocuments({})` přes router počítá logické dokumenty. Každý vlastněný dokument se započítává jednou, zatímco replikace ukládá další kopie na sekundárech stejného shardu. Osiřelý dokument je místní kopie bez aktuálního vlastnického rozsahu. Statistiky všech devíti dvojic shard a kolekce ukázaly 0 osiřelých dokumentů a 0 osiřelých bajtů. Uvedené bajty vyjadřují objem vlastněných nekomprimovaných dokumentů. `sh.status(true)` a katalog dávají vlastníky i hranice chunků, `getShardDistribution()` výpis distribuce každé kolekce. `analyzeShardKey` při `sampleRate: 1` měří kardinalitu, opakování a monotónnost. Vítězný plán a skutečné náklady obou filtrů získá `explain("executionStats")`. [MongoDB – distribuce](https://www.mongodb.com/docs/manual/reference/operator/aggregation/shardeddatadistribution/), [analýza klíče](https://www.mongodb.com/docs/manual/reference/command/analyzeshardkey/), [směrování](https://www.mongodb.com/docs/manual/core/distributed-queries/).
+
+**Interpretace.** Odchylka od rovnoměrného rozdělení byla nejvýše 0,93 procentního bodu. Šest požadovaných počátečních chunků vedlo v ověřeném běhu inicializace a po importu ke třem skutečným chunkům. Dokumentace MongoDB uvádí odstranění volby `numInitialChunks` pro `shardCollection` od verze 8.0. Pro 9.0.9 bereme za rozhodující pozorování katalogu a přítomnost dat na všech třech shardech. Rovnost podle shard key umožní routeru vybrat jeden shard a lokální hashovaný index vyhledá příslušné záznamy. Filtr typu potřebuje všechny shardy a v tomto stavu nemá použitelný index. Lokální index na typu může zrychlit práci každého shardu, zatímco router dál osloví všechny tři. Tento rozdíl ilustruje také [Q12](README.md#dotaz-12). [Pozorování při importu](HOWTO.md#rozsahy-a-počty), [MongoDB – odstranění volby](https://www.mongodb.com/docs/manual/release-notes/8.0/#numinitialchunks-option-removed).
+
+**Netrivialita.** Pokus porovnává vlastnická metadata, fyzické statistiky, charakteristiky klíče a skutečné plány ze stejné topologie.
+
+**Mezní případy.** Vlastníci intervalů se mohou mezi projekty lišit. Podíly a plány popisují tuto datovou sadu a tyto dva predikáty s různou selektivitou.
+
+### Dotaz 14
+
+**Zadání.** Co uvidí klient při řádném zastavení aktuálního primáru shardu a jak se člen vrátí do replikační sady?
+**Účel.** Změřit skutečný průběh volby a dostupnosti čtení i většinově potvrzovaných zápisů.
+**Příprava.** [Vytvořte samostatný Compose projekt](HOWTO.md#clusterové-experimenty-1315).
+
+**Příkaz.**
+
+```text
+python scripts/run-cluster-experiments.py 14 --project precast-cluster-review
+```
+
+**Výstup.** Běh 28. 12. 2026, časy UTC.
+
+| Čas | Pozorování |
+| --- | --- |
+| 15:53:51.684 | `docker stop` pro ověřený primár `shard01-1:27018` |
+| 15:53:51.779 / 15:53:51.803 | První úspěšné čtení / zápis zahájené po požadavku na zastavení |
+| 15:53:53.006 | Poprvé pozorován nový primár `shard01-2:27018`, tj. 1 322 ms od požadavku |
+| 15:53:53.197 / 15:53:53.220 | První úspěšné čtení / zápis zahájené po pozorování volby |
+| 15:54:07.204–15:54:07.570 | První neúspěšná sonda, zápis vrátil `WriteConcernTimeout` (64), doba 365,529 ms |
+| 15:54:07.703 | Konec prvního dalšího úspěšného zápisu, 499 ms od začátku sondy s timeoutem |
+| 15:54:07.937 | Dokončení zastavení s kódem kontejneru 0 |
+| 15:54:08.278 / 15:54:14.357 | Požadavek na start / potvrzený návrat zdravé sady |
+
+Ve sledovaném okně uspělo 107 ze 107 čtení a 106 ze 107 zápisů obdrželo potvrzení. V celém běhu bylo po obnově nalezeno všech 198 zápisů, včetně jednoho s neznámým výsledkem pro klienta. Původní primár se vrátil jako `SECONDARY`. Sada měla jeden primár a dva sekundáry se vzorkovaným zpožděním 0 ms podle `optimeDate`. Počty aplikačních dokumentů zůstaly 14 094 / 44 667 / 44 613. [Q14 JSON s časovými značkami, stavy a ID](results/mongodb-query-14.json).
+
+**Vysvětlení.** Přímé `replSetGetStatus` a `hello` zjišťují stavy členů a aktuální primár. Sonda před zastavením ověří hashovanou hodnotu `route: 2` plánem `SINGLE_SHARD` pro `shard01`. Souběžné čtení a zápis přes `mongos` běží s rozestupem 125 ms po dokončení páru. Čtení sondy používá `primary` a `majority`, zápis `w: "majority"` a `j: true`. Limity v ms jsou 500 pro navázání spojení, 700 pro výběr serveru, 1 400 pro socket, 650 pro `maxTimeMS` a 350 pro potvrzení zápisu. Automatické opakování čtení i zápisu klientem je vypnuté. Skript v `finally` provede obnovu uvedeného kontejneru a připravenost zjistí z opakovaných stavových sond. [MongoDB – volba primáru](https://www.mongodb.com/docs/manual/core/replica-set-elections/), [řádné ukončení](https://www.mongodb.com/docs/manual/reference/command/shutdown/), [Docker stop](https://docs.docker.com/reference/cli/docker/container/stop/).
+
+**Interpretace.** Sondy při změně primáru průběžně uspívaly. Ojedinělý timeout nastal až po volbě a jeho dokument byl poté přítomen. Pozorovaný interval 499 ms popisuje přechod od začátku této sondy do konce následného úspěchu. Čtení bez pozorované chyby nemá změřenou délku přerušení.
+
+**Netrivialita.** Nezávislé časové řady klienta, Dockeru a replikační sady umožňují rozlišit volbu, ukončování kontejneru a požadavek bez potvrzení.
+
+**Mezní případy.** Krátký výpadek mezi sondami mohl uniknout. Řádné zastavení jednoho uzlu ponechalo většinu. Chování při havárii hostitele nebo skutečném rozdělení sítě z tohoto pokusu nevyvozujeme.
+
+### Dotaz 15
+
+**Zadání.** Jak se liší latence a potvrzování stejných zápisů s `w: 1` a `w: "majority"` ve zdravém clusteru a během stejné volby primáru?
+**Účel.** Změřit náklady většinového potvrzení a ověřit, které jednotlivé zápisy jsou po obnově skutečně dostupné.
+**Příprava.** [Vytvořte samostatný Compose projekt](HOWTO.md#clusterové-experimenty-1315).
+
+**Příkaz.**
+
+```text
+python scripts/run-cluster-experiments.py 15 --project precast-cluster-review
+```
+
+**Výstup.** Běh 28. 12. 2026. Latence v ms se počítá z potvrzených zápisů. P95 je 95. percentil podle pořadí `ceil(0,95 × n)`. Okno výpadku zahrnuje kompletní páry zahájené mezi požadavky na zastavení a opětovné spuštění.
+
+| Fáze | `w` | Pokusy / potvrzeno / přítomno | Chyby / neznámé / timeouty | Min. | Max. | Průměr | Medián | P95 |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Zdravý cluster | `1` | 200 / 200 / 200 | 0 / 0 / 0 | 3,446 | 59,229 | 9,376 | 7,968 | 17,296 |
+| Zdravý cluster | `"majority"` | 200 / 200 / 200 | 0 / 0 / 0 | 4,361 | 55,119 | 10,002 | 9,177 | 15,522 |
+| Řízený výpadek | `1` | 104 / 104 / 104 | 0 / 0 / 0 | 4,807 | 132,360 | 21,430 | 17,318 | 40,435 |
+| Řízený výpadek | `"majority"` | 104 / 104 / 104 | 0 / 0 / 0 | 6,026 | 133,603 | 27,760 | 24,539 | 51,266 |
+
+Zastavení `shard01-2:27018` bylo vyžádáno v 15:55:30.308 UTC, `shard01-1:27018` byl poprvé pozorován jako primár v 15:55:31.461 UTC. Zastavení skončilo v 15:55:46.331 UTC s kódem 0. Start byl vyžádán v 15:55:46.699 UTC a zdravá tříčlenná sada byla potvrzena v 15:55:52.841 UTC. Ve všech fázích bylo nalezeno všech 816 zaznamenaných diagnostických zápisů včetně zahřívacích. [Q15 JSON s nastaveními, časy a ověřením ID](results/mongodb-query-15.json).
+
+**Vysvětlení.** Každý zápis vkládá jeden dokument se stejně dlouhým identifikátorem, 128bajtovou hodnotou a stejným `route: 2`. `explain` ověřuje `SINGLE_SHARD` na `shard01`. Varianty sdílejí připojení přes `mongos` s poolem dvou spojení, režim `j: true`, limity 500 / 700 / 1 400 / 650 / 350 ms a vypnuté automatické opakování stejně jako Q14. Ve zdravé fázi po deseti zahřívacích párech, které se do měření nezahrnují, se pořadí variant střídá a po páru se čeká 5 ms. Během výpadku varianty běží souběžně v témže páru, s rozestupem 125 ms po páru. Trvání každého vkladu měří `process.hrtime.bigint()`. Po obnově se ID ověřují přes primár s `local` i `majority`. [MongoDB – write concern](https://www.mongodb.com/docs/manual/reference/write-concern/).
+
+**Interpretace.** Většinové potvrzení v tomto běhu zvýšilo medián v obou fázích. P95 ve zdravé fázi mělo většinové potvrzení nižší, zatímco v okně výpadku vyšší. Obě varianty v měřeném okně potvrdily všechny pokusy a po obnově nechyběl žádný potvrzený dokument. `w: 1` stále potřebuje zapisovatelný primár. Potvrzený zápis se může vrátit, pokud jeho změna ještě nedosáhla většiny. Timeout potvrzení by představoval neznámý výsledek, jak dokládá jiný běh v Q14.
+
+**Netrivialita.** Pokus měří stovky samostatných potvrzení, porovnává varianty ve stejné volbě primáru a odděleně ověřuje fyzický výsledek podle ID.
+
+**Mezní případy.** Latence, počet vzorků v přechodové fázi a výsledek jednotlivé sondy závisí na zátěži hostitele a časování. Absolutní latence mezi fázemi ovlivňuje též rozdílná intenzita a souběh.
+
 <!-- END MONGODB QUERIES -->
 
 ## Závěr
 
-Syntetická data mají dokumentované schéma, nezávislou analýzu a automatický import do MongoDB 9.0.9. Prvních dvanáct příkladů prošlo provedením a číselným ověřením nad vstupy. Zbývají tři clusterové experimenty, měření konzistence a dostupnosti a cílový test na fyzickém 16GB počítači. [Výsledky běhových zkoušek](HOWTO.md#výsledky-běhových-zkoušek).
+Syntetická data mají dokumentované schéma, nezávislou analýzu a automatický import do MongoDB 9.0.9. Prvních dvanáct příkladů prošlo číselným ověřením nad vstupy. Zbývající tři příklady byly provedeny v odděleném Compose projektu a dávají měřitelný podklad pro diskusi o CAP a PACELC. Otevřený je cílový test na fyzickém 16GB počítači a ověření proveditelnosti Compass Web. [Výsledky běhových zkoušek](HOWTO.md#výsledky-běhových-zkoušek).
 
 ## Prohlášení o použití AI
 
@@ -1418,26 +1569,39 @@ Při zpracování první části jsem využila nástroje OpenAI ChatGPT a Codex.
 - Codex jsem využila k přípravě průzkumného notebooku, kontrole mezikolekčních vazeb a ověření výstupů v čerstvém jádře Jupyter. Při prohlídce vykreslených grafů Codex opravil překryv legendy se sloupci a zmenšil překrývající se značky odlehlých hodnot v krabicových grafech.
 - V aplikační etapě jsem využila Codex při návrhu schémat, vytváření indexů, importu a ověření distribuce na MongoDB 9.0.9. Běhová zkouška vrátila u prvního volání `analyzeShardKey` z aplikační databáze chybu `Unauthorized`. Codex přesunul příkaz do databáze `admin` a zopakoval ho se stejnou omezenou rolí. Zkouška předběžného rozdělení doložila tři chunky na kolekci i při požadavku na šest. Počet vlastníků a hranice se proto ověřují z katalogu.
 - Codex jsem využila při implementaci dotazů 1–12, jejich spuštění přes `mongos`, nezávislé kontrole v Pythonu a dokumentaci. Při kontrole dotazu 8 se projevila odchylka způsobená dělením práce na třetiny v Decimal128. Codex přešel na celočíselné jednotky před závěrečným převodem na hodiny. První běh dotazu 12 v `mongosh` selhal kvůli rozsahu pomocné funkce. Codex uzavřel měření do jedné asynchronní funkce a ověřil celý pokus včetně obnovení původních indexů.
+- Codex jsem využila při implementaci a provedení clusterových experimentů 13–15, kontrole evidence a zpracování CAP a PACELC. Při čtení distribuce v `mongosh` vznikla chyba v řetězení volitelných vlastností. Codex zavedl výslovnou kontrolu přítomnosti statistik před jejich čtením. První výpadkové sondy navíc zachytily timeout jako vyhozenou chybu. Codex doplnil jeho rozpoznávání mezi timeouty potvrzení a oba pokusy zopakoval.
 
 ## Zdroje a nástroje
 
+- [Abadi – PACELC](https://www.cs.umd.edu/~abadi/papers/abadi-pacelc.pdf)
 - [ChatGPT – OpenAI](https://chatgpt.com/)
 - [Codex – OpenAI](https://openai.com/codex/)
-- [Docker Official Images – manifest MongoDB](https://github.com/docker-library/official-images/blob/master/library/mongo)
+- [Docker – oficiální manifest obrazu MongoDB](https://github.com/docker-library/official-images/blob/master/library/mongo)
 - [Docker – omezení prostředků kontejnerů](https://docs.docker.com/engine/containers/resource_constraints/)
 - [Docker – pořadí startu služeb](https://docs.docker.com/compose/how-tos/startup-order/)
+- [Docker – řádné zastavení kontejneru](https://docs.docker.com/reference/cli/docker/container/stop/)
 - [IPython](https://ipython.org/)
 - [Jupyter – nbconvert](https://nbconvert.readthedocs.io/)
 - [Matplotlib](https://matplotlib.org/)
-- [MongoDB – analýza shard key](https://www.mongodb.com/docs/manual/reference/command/analyzeshardkey/)
-- [MongoDB – Extended JSON](https://www.mongodb.com/docs/manual/reference/mongodb-extended-json/)
 - [MongoDB – agregační medián](https://www.mongodb.com/docs/manual/reference/operator/aggregation/median/)
+- [MongoDB – analýza shard key](https://www.mongodb.com/docs/manual/reference/command/analyzeshardkey/)
+- [MongoDB – distribuce dat](https://www.mongodb.com/docs/manual/reference/operator/aggregation/shardeddatadistribution/)
+- [MongoDB – Extended JSON](https://www.mongodb.com/docs/manual/reference/mongodb-extended-json/)
 - [MongoDB – kalendářní agregace](https://www.mongodb.com/docs/manual/reference/operator/aggregation/datetrunc/)
+- [MongoDB – lineárizovatelné čtení](https://www.mongodb.com/docs/manual/reference/read-concern-linearizable/)
 - [MongoDB – nasazení shardovaného clusteru](https://www.mongodb.com/docs/manual/tutorial/deploy-shard-cluster/)
 - [MongoDB – nasazení shardovaného clusteru s keyfile](https://www.mongodb.com/docs/manual/tutorial/deploy-sharded-cluster-with-keyfile-access-control/)
 - [MongoDB – okenní agregace](https://www.mongodb.com/docs/manual/reference/operator/aggregation/setwindowfields/)
+- [MongoDB – odstranění volby numInitialChunks](https://www.mongodb.com/docs/manual/release-notes/8.0/#numinitialchunks-option-removed)
+- [MongoDB – potvrzení zápisu](https://www.mongodb.com/docs/manual/reference/write-concern/)
 - [MongoDB – poznámky k vydání 9.0](https://www.mongodb.com/docs/manual/release-notes/9.0/)
+- [MongoDB – řádné ukončení uzlu](https://www.mongodb.com/docs/manual/reference/command/shutdown/)
+- [MongoDB – směrování v clusteru](https://www.mongodb.com/docs/manual/core/distributed-queries/)
 - [MongoDB – validace JSON Schema](https://www.mongodb.com/docs/manual/core/schema-validation/specify-json-schema/)
+- [MongoDB – většinové čtení](https://www.mongodb.com/docs/manual/reference/read-concern-majority/)
+- [MongoDB – volba člena ke čtení](https://www.mongodb.com/docs/manual/core/read-preference/)
+- [MongoDB – volba primáru](https://www.mongodb.com/docs/manual/core/replica-set-elections/)
+- [MongoDB – výchozí read a write concern](https://www.mongodb.com/docs/manual/reference/command/getdefaultrwconcern/)
 - [MongoDB – výstup explain](https://www.mongodb.com/docs/manual/reference/explain-results/)
 - [NumPy](https://numpy.org/)
 - [pandas](https://pandas.pydata.org/)

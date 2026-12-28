@@ -1,6 +1,6 @@
 # Plán analytických dotazů a clusterových experimentů
 
-Dotazy 1–11 a indexový experiment 12 jsou implementované a ověřené na MongoDB 9.0.9. Tři clusterové experimenty 13–15 zůstávají plánované. Níže jsou návrhové postupy. Kanónické příkazy a skutečné výstupy jsou v [queries.txt](../1%20-%20NoSQL%20technologie/queries.txt) a [README první části](../1%20-%20NoSQL%20technologie/README.md#dotazy). Typy a vztahy jsou v [datovém modelu](mongodb-data-model.md).
+Dotazy 1–11, indexový experiment 12 i clusterové experimenty 13–15 byly provedeny na MongoDB 9.0.9. Kanónické příkazy a skutečné výstupy jsou v [queries.txt](../1%20-%20NoSQL%20technologie/queries.txt) a [README první části](../1%20-%20NoSQL%20technologie/README.md#dotazy). Postup měření je v [HOWTO](../1%20-%20NoSQL%20technologie/HOWTO.md#clusterové-experimenty-1315) a typy a vztahy v [datovém modelu](mongodb-data-model.md).
 
 ## 1. Průměrná a mediánová doba výroby podle typu
 
@@ -113,18 +113,18 @@ Dotazy 1–11 a indexový experiment 12 jsou implementované a ověřené na Mon
 ## 13. Skutečné rozložení dat a vlastnosti shard key
 
 - **Otázka.** Nosí data všechny tři shardy a odpovídá rozložení charakteru zvoleného klíče a dotazů?
-- **Vstupy.** Importované kolekce, skutečné a kandidátní klíče, názvy shardů a reprezentativní vzorky přístupů z předchozích dotazů.
-- **Postup.** `$shardedDataDistribution` z `admin` přes `mongos` změří fyzické rozložení. `analyzeShardKey` se spustí se zajištěným podpůrným indexem a pro směrování se využijí dříve nasbírané dotazy pomocí analyzátoru vzorkování. Kontrolní součty počtů se porovnají se vstupními soubory. [MongoDB – distribuce dat](https://www.mongodb.com/docs/manual/reference/operator/aggregation/shardeddatadistribution/), [analýza shard key](https://www.mongodb.com/docs/manual/reference/command/analyzeshardkey/).
-- **Výstup.** Jmenný prostor, shard, počty a velikost vlastněných a osiřelých dokumentů. Pro každého zkoumaného kandidáta také kardinalita, četnost, monotonicita a dle vzorku podíly směrovaných operací.
+- **Vstupy.** Tři importované kolekce, používané klíče a skutečný identifikátor dílce s kontrolou.
+- **Postup.** `$shardedDataDistribution`, `sh.status(true)` a `getShardDistribution()` přes `mongos` zjišťují fyzické rozložení. `analyzeShardKey` se stávajícím indexem měří vlastnosti použitého klíče při `sampleRate: 1`. Dvě `explain("executionStats")` nad `inspections` srovnávají rovnost `product_id` a filtr samotného `inspection_type`. [MongoDB – distribuce dat](https://www.mongodb.com/docs/manual/reference/operator/aggregation/shardeddatadistribution/), [analýza shard key](https://www.mongodb.com/docs/manual/reference/command/analyzeshardkey/).
+- **Výstup.** Počty, velikosti, hranice, procenta vlastněných dokumentů, osiřelé dokumenty, metriky klíče a skutečný plán i statistiky každé varianty. [Q13 JSON](../1%20-%20NoSQL%20technologie/results/mongodb-query-13.json).
 - **Netrivialita.** Fyzická distribuce klíčů a směrování konkrétních dotazů jsou dvě samostatné metriky. Pro malou sadu se před importem výslovně připraví rozložení rozsahů podle zvolené strategie.
-- **Okraje.** Shard vynechaný ve výstupu nesmí být přehlédnut. Osiřelé dokumenty se odliší od vlastněných a vyčká se na ustálení migrací. Chybějící vzorky nevyjadřují kvalitu směrování.
+- **Okraje.** Součet vlastněných dokumentů se musí rovnat logickému počtu. Výsledky směrování platí pro dva zvolené predikáty a konkrétní indexy.
 
 ## 14. Výpadek a návrat primáru shardu
 
 - **Otázka.** Jak dlouho je cílený přístup omezený a v jakém stavu se uzel vrátí?
 - **Vstupy.** Stav tříčlenného testovaného shardu, známý dílec nebo diagnostický dokument směrovaný právě na tento shard, stav kontejneru a čas klientských požadavků.
 - **Postup.** V samostatném Compose projektu ověřit výchozí replikační stav a zjistit aktuální primár. S průběžnými cílenými sondami přes `mongos` zastavit právě tento kontejner. Zaznamenat volbu nového primáru a obnovení provozu. Původní uzel znovu spustit se zachovaným volume, počkat na návrat do zdravého stavu a ověřit replikaci a údaje.
-- **Výstup.** Časová osa stavů a chyb, původní a zvolený primár, doba do obnovy provozu, konečný stav a replikační zpoždění.
+- **Výstup.** Časová osa stavů a chyb, původní a zvolený primár, doba do obnovy provozu, konečný stav a replikační zpoždění. [Q14 JSON](../1%20-%20NoSQL%20technologie/results/mongodb-query-14.json).
 - **Netrivialita.** Stav kontejneru, volba primáru a viditelný stav klienta mají odlišné časování. Směrování ověřuje, že sonda sleduje postižený shard.
 - **Okraje.** Dva zdravé hlasující členy jsou předpokladem volby. Automatické opakování požadavků se zaznamená. Navrácený člen nemusí být primárem. Konfigurační sada a router zůstávají během tohoto experimentu dostupné.
 
@@ -132,7 +132,7 @@ Dotazy 1–11 a indexový experiment 12 jsou implementované a ověřené na Mon
 
 - **Otázka.** Jak se liší klientská latence a podíl potvrzených zápisů v běžném provozu a při výpadku primáru?
 - **Vstupy.** Izolovaná testovací kolekce směrovaná na stejný shard, stejné velikosti dokumentů, jedinečná ID pokusů, časy, výsledky požadavků a dostupnost členů.
-- **Postup.** V opakovaných srovnatelných bězích přes `mongos` změnit pouze explicitní write concern, udržet společný režim žurnálu, limity, tempo a nastavení opakování. Zaznamenat stabilní fázi, volbu primáru a stav po obnovení. Podle testovacích ID ověřit, které zápisy jsou po obnově viditelné. [MongoDB – write concern](https://www.mongodb.com/docs/manual/reference/write-concern/).
-- **Výstup.** Write concern, fáze, počet pokusů a potvrzení, podíl potvrzení, medián a 95. percentil klientské latence, chyby a přetrvání testovacích ID.
+- **Postup.** Přes `mongos` se po zahřátí střídá pořadí 200 jednotlivých zápisů na variantu. Druhý pokus vysílá páry souběžně při jedné společné volbě primáru. Varianty mají stejný žurnál, limity, klienta a režim opakování. Přítomnost každého ID se ověřuje po obnovení. [MongoDB – write concern](https://www.mongodb.com/docs/manual/reference/write-concern/).
+- **Výstup.** Počty pokusů, potvrzení, výsledky neznámé klientovi, ověření všech ID a minimum, maximum, průměr, medián a 95. percentil potvrzených zápisů. [Q15 JSON](../1%20-%20NoSQL%20technologie/results/mongodb-query-15.json).
 - **Netrivialita.** Potvrzení zápisu, odezva klientovi a jeho pozdější přítomnost jsou oddělená pozorování. Tři datoví hlasující členové umožní potvrzení většinou i po ztrátě jednoho člena, jakmile je primár dostupný.
 - **Okraje.** Vypršení limitu potvrzení neprokazuje, že se zápis neprovedl. Při ztrátě kvóra se nemůže spoléhat na existenci dostupného primáru ani pro `w: 1`. Zápis potvrzený pouze primárem může při změně primáru zmizet, ale tento jev není při každém opakování zaručen.

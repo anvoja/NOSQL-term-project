@@ -68,25 +68,23 @@ function adminRole(role) {
     return {role, db: "admin"};
 }
 
-async function openMongo(hosts, {account, direct = false, replicaSet, socketTimeoutMS = 12000} = {}) {
-    const options = [
-        "authSource=admin",
-        "connectTimeoutMS=2500",
-        "serverSelectionTimeoutMS=3500",
-        `socketTimeoutMS=${socketTimeoutMS}`,
-        "maxPoolSize=2",
-    ];
+async function openMongo(hosts, {account, direct = false, replicaSet, socketTimeoutMS = 12000, clientOptions = {}} = {}) {
+    const options = {
+        authSource: "admin", connectTimeoutMS: 2500, serverSelectionTimeoutMS: 3500,
+        socketTimeoutMS, maxPoolSize: 2, ...clientOptions,
+    };
     if (direct) {
-        options.push("directConnection=true");
+        options.directConnection = true;
     }
     if (replicaSet) {
-        options.push(`replicaSet=${encodeURIComponent(replicaSet)}`);
+        options.replicaSet = replicaSet;
     }
     const identity = account
         ? `${encodeURIComponent(account.user)}:${encodeURIComponent(account.password)}@`
         : "";
     try {
-        return await new Mongo(`mongodb://${identity}${hosts}/admin?${options.join("&")}`);
+        const query = Object.entries(options).map(([key, value]) => `${key}=${encodeURIComponent(value)}`).join("&");
+        return await new Mongo(`mongodb://${identity}${hosts}/admin?${query}`);
     } catch (error) {
         throw failure(`Connect to ${hosts}${account ? ` as ${account.user}` : ""}`, error);
     }

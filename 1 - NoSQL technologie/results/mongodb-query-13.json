@@ -1,0 +1,1408 @@
+{
+  "query": 13,
+  "version": "9.0.9",
+  "collections": {
+    "products": {
+      "shardKey": {
+        "_id": "hashed"
+      },
+      "logicalDocuments": 14094,
+      "shards": [
+        {
+          "shard": "shard01",
+          "ownedDocuments": 4762,
+          "percent": 33.78742727401731,
+          "deviationPercentagePoints": 0.45409394068397546,
+          "ownedBytes": 2419096,
+          "orphanDocuments": 0,
+          "orphanBytes": 0,
+          "chunks": 1
+        },
+        {
+          "shard": "shard02",
+          "ownedDocuments": 4567,
+          "percent": 32.403859798495816,
+          "deviationPercentagePoints": -0.9294735348375198,
+          "ownedBytes": 2320036,
+          "orphanDocuments": 0,
+          "orphanBytes": 0,
+          "chunks": 1
+        },
+        {
+          "shard": "shard03",
+          "ownedDocuments": 4765,
+          "percent": 33.80871292748687,
+          "deviationPercentagePoints": 0.47537959415353725,
+          "ownedBytes": 2420620,
+          "orphanDocuments": 0,
+          "orphanBytes": 0,
+          "chunks": 1
+        }
+      ],
+      "chunks": [
+        {
+          "shard": "shard03",
+          "min": {
+            "_id": {
+              "$minKey": 1
+            }
+          },
+          "max": {
+            "_id": {
+              "$numberLong": "-3074457345618258602"
+            }
+          }
+        },
+        {
+          "shard": "shard01",
+          "min": {
+            "_id": {
+              "$numberLong": "-3074457345618258602"
+            }
+          },
+          "max": {
+            "_id": {
+              "$numberLong": "3074457345618258602"
+            }
+          }
+        },
+        {
+          "shard": "shard02",
+          "min": {
+            "_id": {
+              "$numberLong": "3074457345618258602"
+            }
+          },
+          "max": {
+            "_id": {
+              "$maxKey": 1
+            }
+          }
+        }
+      ],
+      "shellDistribution": {
+        "type": "StatsResult",
+        "value": {
+          "Shard shard03 at shard03/shard03-1:27018,shard03-2:27018,shard03-3:27018": {
+            "data": "2.3MiB",
+            "docs": 4765,
+            "chunks": 1,
+            "estimated data per chunk": "2.3MiB",
+            "estimated docs per chunk": 4765
+          },
+          "Shard shard02 at shard02/shard02-1:27018,shard02-2:27018,shard02-3:27018": {
+            "data": "2.21MiB",
+            "docs": 4567,
+            "chunks": 1,
+            "estimated data per chunk": "2.21MiB",
+            "estimated docs per chunk": 4567
+          },
+          "Shard shard01 at shard01/shard01-1:27018,shard01-2:27018,shard01-3:27018": {
+            "data": "2.3MiB",
+            "docs": 4762,
+            "chunks": 1,
+            "estimated data per chunk": "2.3MiB",
+            "estimated docs per chunk": 4762
+          },
+          "Totals": {
+            "data": "6.83MiB",
+            "docs": 14094,
+            "chunks": 3,
+            "Shard shard03": [
+              "33.81 % data",
+              "33.8 % docs in cluster",
+              "508B avg obj size on shard"
+            ],
+            "Shard shard02": [
+              "32.4 % data",
+              "32.4 % docs in cluster",
+              "508B avg obj size on shard"
+            ],
+            "Shard shard01": [
+              "33.78 % data",
+              "33.78 % docs in cluster",
+              "508B avg obj size on shard"
+            ]
+          }
+        }
+      },
+      "keyCharacteristics": {
+        "numDocsTotal": 14094,
+        "numOrphanDocs": 0,
+        "avgDocSizeBytes": 508,
+        "numDocsSampled": 14094,
+        "isUnique": true,
+        "numDistinctValues": 14094,
+        "mostCommonValues": [
+          {
+            "value": {
+              "_id": 1
+            },
+            "frequency": 1
+          },
+          {
+            "value": {
+              "_id": 5
+            },
+            "frequency": 1
+          },
+          {
+            "value": {
+              "_id": 7
+            },
+            "frequency": 1
+          },
+          {
+            "value": {
+              "_id": 9
+            },
+            "frequency": 1
+          },
+          {
+            "value": {
+              "_id": 10
+            },
+            "frequency": 1
+          }
+        ],
+        "monotonicity": {
+          "recordIdCorrelationCoefficient": 0,
+          "type": "not monotonic"
+        },
+        "note": "Due to performance reasons, the analyzeShardKey command does not filter out orphan documents when calculating metrics about the characteristics of the shard key. Therefore, if \"numOrphanDocs\" is large relative to \"numDocsTotal\", you may want to rerun the command at some other time to get more accurate \"numDistinctValues\" and \"mostCommonValues\" metrics."
+      },
+      "maximumFrequency": 1
+    },
+    "production_records": {
+      "shardKey": {
+        "product_id": "hashed"
+      },
+      "logicalDocuments": 44667,
+      "shards": [
+        {
+          "shard": "shard01",
+          "ownedDocuments": 15051,
+          "percent": 33.69601719390154,
+          "deviationPercentagePoints": 0.3626838605682039,
+          "ownedBytes": 2889792,
+          "orphanDocuments": 0,
+          "orphanBytes": 0,
+          "chunks": 1
+        },
+        {
+          "shard": "shard02",
+          "ownedDocuments": 14502,
+          "percent": 32.466921888642624,
+          "deviationPercentagePoints": -0.8664114446907121,
+          "ownedBytes": 2784384,
+          "orphanDocuments": 0,
+          "orphanBytes": 0,
+          "chunks": 1
+        },
+        {
+          "shard": "shard03",
+          "ownedDocuments": 15114,
+          "percent": 33.83706091745584,
+          "deviationPercentagePoints": 0.5037275841225011,
+          "ownedBytes": 2901888,
+          "orphanDocuments": 0,
+          "orphanBytes": 0,
+          "chunks": 1
+        }
+      ],
+      "chunks": [
+        {
+          "shard": "shard03",
+          "min": {
+            "product_id": {
+              "$minKey": 1
+            }
+          },
+          "max": {
+            "product_id": {
+              "$numberLong": "-3074457345618258602"
+            }
+          }
+        },
+        {
+          "shard": "shard01",
+          "min": {
+            "product_id": {
+              "$numberLong": "-3074457345618258602"
+            }
+          },
+          "max": {
+            "product_id": {
+              "$numberLong": "3074457345618258602"
+            }
+          }
+        },
+        {
+          "shard": "shard02",
+          "min": {
+            "product_id": {
+              "$numberLong": "3074457345618258602"
+            }
+          },
+          "max": {
+            "product_id": {
+              "$maxKey": 1
+            }
+          }
+        }
+      ],
+      "shellDistribution": {
+        "type": "StatsResult",
+        "value": {
+          "Shard shard03 at shard03/shard03-1:27018,shard03-2:27018,shard03-3:27018": {
+            "data": "2.78MiB",
+            "docs": 15114,
+            "chunks": 1,
+            "estimated data per chunk": "2.78MiB",
+            "estimated docs per chunk": 15114
+          },
+          "Shard shard01 at shard01/shard01-1:27018,shard01-2:27018,shard01-3:27018": {
+            "data": "2.76MiB",
+            "docs": 15051,
+            "chunks": 1,
+            "estimated data per chunk": "2.76MiB",
+            "estimated docs per chunk": 15051
+          },
+          "Shard shard02 at shard02/shard02-1:27018,shard02-2:27018,shard02-3:27018": {
+            "data": "2.66MiB",
+            "docs": 14502,
+            "chunks": 1,
+            "estimated data per chunk": "2.66MiB",
+            "estimated docs per chunk": 14502
+          },
+          "Totals": {
+            "data": "8.21MiB",
+            "docs": 44667,
+            "chunks": 3,
+            "Shard shard03": [
+              "33.84 % data",
+              "33.83 % docs in cluster",
+              "192B avg obj size on shard"
+            ],
+            "Shard shard01": [
+              "33.68 % data",
+              "33.69 % docs in cluster",
+              "192B avg obj size on shard"
+            ],
+            "Shard shard02": [
+              "32.47 % data",
+              "32.46 % docs in cluster",
+              "192B avg obj size on shard"
+            ]
+          }
+        }
+      },
+      "keyCharacteristics": {
+        "numDocsTotal": 44667,
+        "numOrphanDocs": 0,
+        "avgDocSizeBytes": 192,
+        "numDocsSampled": 44667,
+        "isUnique": false,
+        "numDistinctValues": 14094,
+        "mostCommonValues": [
+          {
+            "value": {
+              "product_id": 12419
+            },
+            "frequency": 6
+          },
+          {
+            "value": {
+              "product_id": 12882
+            },
+            "frequency": 6
+          },
+          {
+            "value": {
+              "product_id": 10360
+            },
+            "frequency": 6
+          },
+          {
+            "value": {
+              "product_id": 13130
+            },
+            "frequency": 6
+          },
+          {
+            "value": {
+              "product_id": 10404
+            },
+            "frequency": 6
+          }
+        ],
+        "monotonicity": {
+          "recordIdCorrelationCoefficient": 0,
+          "type": "not monotonic"
+        },
+        "note": "Due to performance reasons, the analyzeShardKey command does not filter out orphan documents when calculating metrics about the characteristics of the shard key. Therefore, if \"numOrphanDocs\" is large relative to \"numDocsTotal\", you may want to rerun the command at some other time to get more accurate \"numDistinctValues\" and \"mostCommonValues\" metrics."
+      },
+      "maximumFrequency": 6
+    },
+    "inspections": {
+      "shardKey": {
+        "product_id": "hashed"
+      },
+      "logicalDocuments": 44613,
+      "shards": [
+        {
+          "shard": "shard01",
+          "ownedDocuments": 15033,
+          "percent": 33.696456189899806,
+          "deviationPercentagePoints": 0.3631228565664699,
+          "ownedBytes": 2826204,
+          "orphanDocuments": 0,
+          "orphanBytes": 0,
+          "chunks": 1
+        },
+        {
+          "shard": "shard02",
+          "ownedDocuments": 14489,
+          "percent": 32.47708067155313,
+          "deviationPercentagePoints": -0.8562526617802035,
+          "ownedBytes": 2723932,
+          "orphanDocuments": 0,
+          "orphanBytes": 0,
+          "chunks": 1
+        },
+        {
+          "shard": "shard03",
+          "ownedDocuments": 15091,
+          "percent": 33.82646313854706,
+          "deviationPercentagePoints": 0.4931298052137265,
+          "ownedBytes": 2837108,
+          "orphanDocuments": 0,
+          "orphanBytes": 0,
+          "chunks": 1
+        }
+      ],
+      "chunks": [
+        {
+          "shard": "shard03",
+          "min": {
+            "product_id": {
+              "$minKey": 1
+            }
+          },
+          "max": {
+            "product_id": {
+              "$numberLong": "-3074457345618258602"
+            }
+          }
+        },
+        {
+          "shard": "shard01",
+          "min": {
+            "product_id": {
+              "$numberLong": "-3074457345618258602"
+            }
+          },
+          "max": {
+            "product_id": {
+              "$numberLong": "3074457345618258602"
+            }
+          }
+        },
+        {
+          "shard": "shard02",
+          "min": {
+            "product_id": {
+              "$numberLong": "3074457345618258602"
+            }
+          },
+          "max": {
+            "product_id": {
+              "$maxKey": 1
+            }
+          }
+        }
+      ],
+      "shellDistribution": {
+        "type": "StatsResult",
+        "value": {
+          "Shard shard01 at shard01/shard01-1:27018,shard01-2:27018,shard01-3:27018": {
+            "data": "2.69MiB",
+            "docs": 15033,
+            "chunks": 1,
+            "estimated data per chunk": "2.69MiB",
+            "estimated docs per chunk": 15033
+          },
+          "Shard shard03 at shard03/shard03-1:27018,shard03-2:27018,shard03-3:27018": {
+            "data": "2.71MiB",
+            "docs": 15091,
+            "chunks": 1,
+            "estimated data per chunk": "2.71MiB",
+            "estimated docs per chunk": 15091
+          },
+          "Shard shard02 at shard02/shard02-1:27018,shard02-2:27018,shard02-3:27018": {
+            "data": "2.6MiB",
+            "docs": 14489,
+            "chunks": 1,
+            "estimated data per chunk": "2.6MiB",
+            "estimated docs per chunk": 14489
+          },
+          "Totals": {
+            "data": "8.01MiB",
+            "docs": 44613,
+            "chunks": 3,
+            "Shard shard01": [
+              "33.66 % data",
+              "33.69 % docs in cluster",
+              "188B avg obj size on shard"
+            ],
+            "Shard shard03": [
+              "33.84 % data",
+              "33.82 % docs in cluster",
+              "188B avg obj size on shard"
+            ],
+            "Shard shard02": [
+              "32.49 % data",
+              "32.47 % docs in cluster",
+              "188B avg obj size on shard"
+            ]
+          }
+        }
+      },
+      "keyCharacteristics": {
+        "numDocsTotal": 44613,
+        "numOrphanDocs": 0,
+        "avgDocSizeBytes": 188,
+        "numDocsSampled": 44613,
+        "isUnique": false,
+        "numDistinctValues": 14094,
+        "mostCommonValues": [
+          {
+            "value": {
+              "product_id": 11257
+            },
+            "frequency": 6
+          },
+          {
+            "value": {
+              "product_id": 13130
+            },
+            "frequency": 6
+          },
+          {
+            "value": {
+              "product_id": 10360
+            },
+            "frequency": 6
+          },
+          {
+            "value": {
+              "product_id": 12882
+            },
+            "frequency": 6
+          },
+          {
+            "value": {
+              "product_id": 10404
+            },
+            "frequency": 6
+          }
+        ],
+        "monotonicity": {
+          "recordIdCorrelationCoefficient": 0,
+          "type": "not monotonic"
+        },
+        "note": "Due to performance reasons, the analyzeShardKey command does not filter out orphan documents when calculating metrics about the characteristics of the shard key. Therefore, if \"numOrphanDocs\" is large relative to \"numDocsTotal\", you may want to rerun the command at some other time to get more accurate \"numDistinctValues\" and \"mostCommonValues\" metrics."
+      },
+      "maximumFrequency": 6
+    }
+  },
+  "shellStatus": {
+    "type": "StatsResult",
+    "value": {
+      "shardingVersion": {
+        "_id": {
+          "$oid": "6b327ff4337c4b54f6b3bfa8"
+        },
+        "clusterId": {
+          "$oid": "6b327ff4337c4b54f6b3bfa7"
+        }
+      },
+      "shards": [
+        {
+          "_id": "shard01",
+          "uuid": {
+            "$binary": {
+              "base64": "2xNieQPEQ3qedeKYfrAmhQ==",
+              "subType": "04"
+            }
+          },
+          "host": "shard01/shard01-1:27018,shard01-2:27018,shard01-3:27018",
+          "topologyTime": {
+            "$timestamp": {
+              "t": 1798471676,
+              "i": 45
+            }
+          },
+          "replSetConfigVersion": 2
+        },
+        {
+          "_id": "shard02",
+          "uuid": {
+            "$binary": {
+              "base64": "HexAj+cnRvSBYDegIenGfw==",
+              "subType": "04"
+            }
+          },
+          "host": "shard02/shard02-1:27018,shard02-2:27018,shard02-3:27018",
+          "topologyTime": {
+            "$timestamp": {
+              "t": 1798471677,
+              "i": 46
+            }
+          },
+          "replSetConfigVersion": -1
+        },
+        {
+          "_id": "shard03",
+          "uuid": {
+            "$binary": {
+              "base64": "QhFGEt45SQ2Ntzb3SQcp/A==",
+              "subType": "04"
+            }
+          },
+          "host": "shard03/shard03-1:27018,shard03-2:27018,shard03-3:27018",
+          "topologyTime": {
+            "$timestamp": {
+              "t": 1798471679,
+              "i": 37
+            }
+          },
+          "replSetConfigVersion": -1
+        }
+      ],
+      "active mongoses": [
+        {
+          "_id": "433a794a8499:27017",
+          "advisoryHostFQDNs": [],
+          "created": {
+            "$date": "2026-12-28T15:27:51.036Z"
+          },
+          "mongoVersion": "9.0.9",
+          "ping": {
+            "$date": "2026-12-28T15:59:53.522Z"
+          },
+          "up": 1922,
+          "waiting": true
+        }
+      ],
+      "autosplit": {
+        "Currently enabled": "yes"
+      },
+      "balancer": {
+        "Currently enabled": "yes",
+        "Failed balancer rounds in last 5 attempts": 0,
+        "Currently running": "no",
+        "Migration Results for the last 24 hours": "No recent migrations"
+      },
+      "shardedDataDistribution": [
+        {
+          "ns": "precast_quality.cluster_diagnostics",
+          "shards": [
+            {
+              "shardName": "shard03",
+              "numOrphanedDocs": 0,
+              "numOwnedDocuments": 0,
+              "ownedSizeBytes": 0,
+              "orphanedSizeBytes": 0
+            },
+            {
+              "shardName": "shard01",
+              "numOrphanedDocs": 0,
+              "numOwnedDocuments": 2013,
+              "ownedSizeBytes": 422730,
+              "orphanedSizeBytes": 0
+            },
+            {
+              "shardName": "shard02",
+              "numOrphanedDocs": 0,
+              "numOwnedDocuments": 0,
+              "ownedSizeBytes": 0,
+              "orphanedSizeBytes": 0
+            }
+          ]
+        },
+        {
+          "ns": "precast_quality.production_records",
+          "shards": [
+            {
+              "shardName": "shard03",
+              "numOrphanedDocs": 0,
+              "numOwnedDocuments": 15114,
+              "ownedSizeBytes": 2901888,
+              "orphanedSizeBytes": 0
+            },
+            {
+              "shardName": "shard01",
+              "numOrphanedDocs": 0,
+              "numOwnedDocuments": 15051,
+              "ownedSizeBytes": 2889792,
+              "orphanedSizeBytes": 0
+            },
+            {
+              "shardName": "shard02",
+              "numOrphanedDocs": 0,
+              "numOwnedDocuments": 14502,
+              "ownedSizeBytes": 2784384,
+              "orphanedSizeBytes": 0
+            }
+          ]
+        },
+        {
+          "ns": "config.system.sessions",
+          "shards": [
+            {
+              "shardName": "shard01",
+              "numOrphanedDocs": 0,
+              "numOwnedDocuments": 122,
+              "ownedSizeBytes": 17080,
+              "orphanedSizeBytes": 0
+            }
+          ]
+        },
+        {
+          "ns": "precast_quality.inspections",
+          "shards": [
+            {
+              "shardName": "shard03",
+              "numOrphanedDocs": 0,
+              "numOwnedDocuments": 15091,
+              "ownedSizeBytes": 2837108,
+              "orphanedSizeBytes": 0
+            },
+            {
+              "shardName": "shard01",
+              "numOrphanedDocs": 0,
+              "numOwnedDocuments": 15033,
+              "ownedSizeBytes": 2826204,
+              "orphanedSizeBytes": 0
+            },
+            {
+              "shardName": "shard02",
+              "numOrphanedDocs": 0,
+              "numOwnedDocuments": 14489,
+              "ownedSizeBytes": 2723932,
+              "orphanedSizeBytes": 0
+            }
+          ]
+        },
+        {
+          "ns": "precast_quality.products",
+          "shards": [
+            {
+              "shardName": "shard03",
+              "numOrphanedDocs": 0,
+              "numOwnedDocuments": 4765,
+              "ownedSizeBytes": 2420620,
+              "orphanedSizeBytes": 0
+            },
+            {
+              "shardName": "shard01",
+              "numOrphanedDocs": 0,
+              "numOwnedDocuments": 4762,
+              "ownedSizeBytes": 2419096,
+              "orphanedSizeBytes": 0
+            },
+            {
+              "shardName": "shard02",
+              "numOrphanedDocs": 0,
+              "numOwnedDocuments": 4567,
+              "ownedSizeBytes": 2320036,
+              "orphanedSizeBytes": 0
+            }
+          ]
+        }
+      ],
+      "databases": [
+        {
+          "database": {
+            "_id": "config",
+            "primary": "config",
+            "partitioned": true
+          },
+          "collections": {
+            "config.system.sessions": {
+              "shardKey": {
+                "_id": 1
+              },
+              "unique": false,
+              "balancing": true,
+              "allowMigrations": true,
+              "chunkMetadata": [
+                {
+                  "shard": "shard01",
+                  "nChunks": 1
+                }
+              ],
+              "chunks": [
+                {
+                  "min": {
+                    "_id": {
+                      "$minKey": 1
+                    }
+                  },
+                  "max": {
+                    "_id": {
+                      "$maxKey": 1
+                    }
+                  },
+                  "on shard": "shard01",
+                  "last modified": {
+                    "$timestamp": {
+                      "t": 1,
+                      "i": 0
+                    }
+                  }
+                }
+              ],
+              "tags": []
+            }
+          }
+        },
+        {
+          "database": {
+            "_id": "precast_quality",
+            "primary": "shard02",
+            "version": {
+              "uuid": {
+                "$binary": {
+                  "base64": "KiCF2eFUT7GFZV9Siw1tbw==",
+                  "subType": "04"
+                }
+              },
+              "timestamp": {
+                "$timestamp": {
+                  "t": 1798471682,
+                  "i": 9
+                }
+              },
+              "lastMod": 1
+            }
+          },
+          "collections": {
+            "precast_quality.cluster_diagnostics": {
+              "shardKey": {
+                "route": "hashed"
+              },
+              "unique": false,
+              "balancing": true,
+              "allowMigrations": true,
+              "chunkMetadata": [
+                {
+                  "shard": "shard01",
+                  "nChunks": 1
+                },
+                {
+                  "shard": "shard02",
+                  "nChunks": 1
+                },
+                {
+                  "shard": "shard03",
+                  "nChunks": 1
+                }
+              ],
+              "chunks": [
+                {
+                  "min": {
+                    "route": {
+                      "$minKey": 1
+                    }
+                  },
+                  "max": {
+                    "route": -3074457345618258400
+                  },
+                  "on shard": "shard03",
+                  "last modified": {
+                    "$timestamp": {
+                      "t": 1,
+                      "i": 0
+                    }
+                  }
+                },
+                {
+                  "min": {
+                    "route": -3074457345618258400
+                  },
+                  "max": {
+                    "route": 3074457345618258400
+                  },
+                  "on shard": "shard01",
+                  "last modified": {
+                    "$timestamp": {
+                      "t": 1,
+                      "i": 1
+                    }
+                  }
+                },
+                {
+                  "min": {
+                    "route": 3074457345618258400
+                  },
+                  "max": {
+                    "route": {
+                      "$maxKey": 1
+                    }
+                  },
+                  "on shard": "shard02",
+                  "last modified": {
+                    "$timestamp": {
+                      "t": 1,
+                      "i": 2
+                    }
+                  }
+                }
+              ],
+              "tags": []
+            },
+            "precast_quality.inspections": {
+              "shardKey": {
+                "product_id": "hashed"
+              },
+              "unique": false,
+              "balancing": true,
+              "allowMigrations": true,
+              "chunkMetadata": [
+                {
+                  "shard": "shard01",
+                  "nChunks": 1
+                },
+                {
+                  "shard": "shard02",
+                  "nChunks": 1
+                },
+                {
+                  "shard": "shard03",
+                  "nChunks": 1
+                }
+              ],
+              "chunks": [
+                {
+                  "min": {
+                    "product_id": {
+                      "$minKey": 1
+                    }
+                  },
+                  "max": {
+                    "product_id": -3074457345618258400
+                  },
+                  "on shard": "shard03",
+                  "last modified": {
+                    "$timestamp": {
+                      "t": 1,
+                      "i": 0
+                    }
+                  }
+                },
+                {
+                  "min": {
+                    "product_id": -3074457345618258400
+                  },
+                  "max": {
+                    "product_id": 3074457345618258400
+                  },
+                  "on shard": "shard01",
+                  "last modified": {
+                    "$timestamp": {
+                      "t": 1,
+                      "i": 1
+                    }
+                  }
+                },
+                {
+                  "min": {
+                    "product_id": 3074457345618258400
+                  },
+                  "max": {
+                    "product_id": {
+                      "$maxKey": 1
+                    }
+                  },
+                  "on shard": "shard02",
+                  "last modified": {
+                    "$timestamp": {
+                      "t": 1,
+                      "i": 2
+                    }
+                  }
+                }
+              ],
+              "tags": []
+            },
+            "precast_quality.production_records": {
+              "shardKey": {
+                "product_id": "hashed"
+              },
+              "unique": false,
+              "balancing": true,
+              "allowMigrations": true,
+              "chunkMetadata": [
+                {
+                  "shard": "shard01",
+                  "nChunks": 1
+                },
+                {
+                  "shard": "shard02",
+                  "nChunks": 1
+                },
+                {
+                  "shard": "shard03",
+                  "nChunks": 1
+                }
+              ],
+              "chunks": [
+                {
+                  "min": {
+                    "product_id": {
+                      "$minKey": 1
+                    }
+                  },
+                  "max": {
+                    "product_id": -3074457345618258400
+                  },
+                  "on shard": "shard03",
+                  "last modified": {
+                    "$timestamp": {
+                      "t": 1,
+                      "i": 0
+                    }
+                  }
+                },
+                {
+                  "min": {
+                    "product_id": -3074457345618258400
+                  },
+                  "max": {
+                    "product_id": 3074457345618258400
+                  },
+                  "on shard": "shard01",
+                  "last modified": {
+                    "$timestamp": {
+                      "t": 1,
+                      "i": 1
+                    }
+                  }
+                },
+                {
+                  "min": {
+                    "product_id": 3074457345618258400
+                  },
+                  "max": {
+                    "product_id": {
+                      "$maxKey": 1
+                    }
+                  },
+                  "on shard": "shard02",
+                  "last modified": {
+                    "$timestamp": {
+                      "t": 1,
+                      "i": 2
+                    }
+                  }
+                }
+              ],
+              "tags": []
+            },
+            "precast_quality.products": {
+              "shardKey": {
+                "_id": "hashed"
+              },
+              "unique": false,
+              "balancing": true,
+              "allowMigrations": true,
+              "chunkMetadata": [
+                {
+                  "shard": "shard01",
+                  "nChunks": 1
+                },
+                {
+                  "shard": "shard02",
+                  "nChunks": 1
+                },
+                {
+                  "shard": "shard03",
+                  "nChunks": 1
+                }
+              ],
+              "chunks": [
+                {
+                  "min": {
+                    "_id": {
+                      "$minKey": 1
+                    }
+                  },
+                  "max": {
+                    "_id": -3074457345618258400
+                  },
+                  "on shard": "shard03",
+                  "last modified": {
+                    "$timestamp": {
+                      "t": 1,
+                      "i": 0
+                    }
+                  }
+                },
+                {
+                  "min": {
+                    "_id": -3074457345618258400
+                  },
+                  "max": {
+                    "_id": 3074457345618258400
+                  },
+                  "on shard": "shard01",
+                  "last modified": {
+                    "$timestamp": {
+                      "t": 1,
+                      "i": 1
+                    }
+                  }
+                },
+                {
+                  "min": {
+                    "_id": 3074457345618258400
+                  },
+                  "max": {
+                    "_id": {
+                      "$maxKey": 1
+                    }
+                  },
+                  "on shard": "shard02",
+                  "last modified": {
+                    "$timestamp": {
+                      "t": 1,
+                      "i": 2
+                    }
+                  }
+                }
+              ],
+              "tags": []
+            }
+          }
+        }
+      ]
+    }
+  },
+  "routing": {
+    "equalityFilter": {
+      "product_id": 1
+    },
+    "typeFilter": {
+      "inspection_type": "FINAL_INSPECTION"
+    },
+    "equal": {
+      "routerStage": "SINGLE_SHARD",
+      "targetedShards": 1,
+      "shards": [
+        {
+          "shard": "shard02",
+          "stages": [
+            "FETCH",
+            "IXSCAN"
+          ],
+          "indexes": [
+            "idx_inspections_product_hashed"
+          ],
+          "nReturned": 3,
+          "documentsExamined": 3,
+          "keysExamined": 3
+        }
+      ],
+      "nReturned": 3,
+      "documentsExamined": 3,
+      "keysExamined": 3,
+      "winningPlan": {
+        "stage": "SINGLE_SHARD",
+        "shards": [
+          {
+            "explainVersion": "1",
+            "shardName": "shard02",
+            "connectionString": "shard02/shard02-1:27018,shard02-2:27018,shard02-3:27018",
+            "serverInfo": {
+              "host": "1f57e4d5ec04",
+              "port": 27018,
+              "version": "9.0.9",
+              "gitVersion": "3c0ef9430ed5f00da8d56f89630cacfa5a37ae0d"
+            },
+            "namespace": "precast_quality.inspections",
+            "parsedQuery": {
+              "product_id": {
+                "$eq": 1
+              }
+            },
+            "indexFilterSet": false,
+            "queryHash": "4E826EDD",
+            "planCacheShapeHash": "4E826EDD",
+            "planCacheKey": "30353717",
+            "optimizationTimeMillis": 0,
+            "optimizationTimeMicros": 445,
+            "maxIndexedOrSolutionsReached": false,
+            "maxIndexedAndSolutionsReached": false,
+            "maxScansToExplodeReached": false,
+            "prunedSimilarIndexes": false,
+            "winningPlan": {
+              "isCached": false,
+              "stage": "FETCH",
+              "filter": {
+                "product_id": {
+                  "$eq": 1
+                }
+              },
+              "nss": "precast_quality.inspections",
+              "inputStage": {
+                "stage": "IXSCAN",
+                "nss": "precast_quality.inspections",
+                "keyPattern": {
+                  "product_id": "hashed"
+                },
+                "indexName": "idx_inspections_product_hashed",
+                "isMultiKey": false,
+                "isUnique": false,
+                "isSparse": false,
+                "isPartial": false,
+                "indexVersion": 2,
+                "direction": "forward",
+                "indexBounds": {
+                  "product_id": [
+                    "[5902408780260971510, 5902408780260971510]"
+                  ]
+                }
+              }
+            },
+            "rejectedPlans": [
+              {
+                "isCached": false,
+                "stage": "FETCH",
+                "nss": "precast_quality.inspections",
+                "inputStage": {
+                  "stage": "IXSCAN",
+                  "nss": "precast_quality.inspections",
+                  "keyPattern": {
+                    "product_id": 1,
+                    "inspection_type": 1,
+                    "attempt": 1
+                  },
+                  "indexName": "idx_inspections_product_type_attempt",
+                  "isMultiKey": false,
+                  "multiKeyPaths": {
+                    "product_id": [],
+                    "inspection_type": [],
+                    "attempt": []
+                  },
+                  "isUnique": false,
+                  "isSparse": false,
+                  "isPartial": false,
+                  "indexVersion": 2,
+                  "direction": "forward",
+                  "indexBounds": {
+                    "product_id": [
+                      "[1, 1]"
+                    ],
+                    "inspection_type": [
+                      "[MinKey, MaxKey]"
+                    ],
+                    "attempt": [
+                      "[MinKey, MaxKey]"
+                    ]
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "typeOnly": {
+      "routerStage": "SHARD_MERGE",
+      "targetedShards": 3,
+      "shards": [
+        {
+          "shard": "shard01",
+          "stages": [
+            "SHARDING_FILTER",
+            "COLLSCAN"
+          ],
+          "indexes": [],
+          "nReturned": 4947,
+          "documentsExamined": 15033,
+          "keysExamined": 0
+        },
+        {
+          "shard": "shard02",
+          "stages": [
+            "SHARDING_FILTER",
+            "COLLSCAN"
+          ],
+          "indexes": [],
+          "nReturned": 4774,
+          "documentsExamined": 14489,
+          "keysExamined": 0
+        },
+        {
+          "shard": "shard03",
+          "stages": [
+            "SHARDING_FILTER",
+            "COLLSCAN"
+          ],
+          "indexes": [],
+          "nReturned": 4966,
+          "documentsExamined": 15091,
+          "keysExamined": 0
+        }
+      ],
+      "nReturned": 14687,
+      "documentsExamined": 44613,
+      "keysExamined": 0,
+      "winningPlan": {
+        "stage": "SHARD_MERGE",
+        "shards": [
+          {
+            "explainVersion": "1",
+            "shardName": "shard02",
+            "connectionString": "shard02/shard02-1:27018,shard02-2:27018,shard02-3:27018",
+            "serverInfo": {
+              "host": "1f57e4d5ec04",
+              "port": 27018,
+              "version": "9.0.9",
+              "gitVersion": "3c0ef9430ed5f00da8d56f89630cacfa5a37ae0d"
+            },
+            "namespace": "precast_quality.inspections",
+            "parsedQuery": {
+              "inspection_type": {
+                "$eq": "FINAL_INSPECTION"
+              }
+            },
+            "indexFilterSet": false,
+            "queryHash": "CBB34C38",
+            "planCacheShapeHash": "CBB34C38",
+            "planCacheKey": "626B8313",
+            "optimizationTimeMillis": 0,
+            "optimizationTimeMicros": 213,
+            "maxIndexedOrSolutionsReached": false,
+            "maxIndexedAndSolutionsReached": false,
+            "maxScansToExplodeReached": false,
+            "prunedSimilarIndexes": false,
+            "winningPlan": {
+              "isCached": false,
+              "stage": "SHARDING_FILTER",
+              "inputStage": {
+                "stage": "COLLSCAN",
+                "filter": {
+                  "inspection_type": {
+                    "$eq": "FINAL_INSPECTION"
+                  }
+                },
+                "nss": "precast_quality.inspections",
+                "direction": "forward"
+              }
+            },
+            "rejectedPlans": []
+          },
+          {
+            "explainVersion": "1",
+            "shardName": "shard03",
+            "connectionString": "shard03/shard03-1:27018,shard03-2:27018,shard03-3:27018",
+            "serverInfo": {
+              "host": "a9b7ebb8ffd0",
+              "port": 27018,
+              "version": "9.0.9",
+              "gitVersion": "3c0ef9430ed5f00da8d56f89630cacfa5a37ae0d"
+            },
+            "namespace": "precast_quality.inspections",
+            "parsedQuery": {
+              "inspection_type": {
+                "$eq": "FINAL_INSPECTION"
+              }
+            },
+            "indexFilterSet": false,
+            "queryHash": "CBB34C38",
+            "planCacheShapeHash": "CBB34C38",
+            "planCacheKey": "626B8313",
+            "optimizationTimeMillis": 0,
+            "optimizationTimeMicros": 166,
+            "maxIndexedOrSolutionsReached": false,
+            "maxIndexedAndSolutionsReached": false,
+            "maxScansToExplodeReached": false,
+            "prunedSimilarIndexes": false,
+            "winningPlan": {
+              "isCached": false,
+              "stage": "SHARDING_FILTER",
+              "inputStage": {
+                "stage": "COLLSCAN",
+                "filter": {
+                  "inspection_type": {
+                    "$eq": "FINAL_INSPECTION"
+                  }
+                },
+                "nss": "precast_quality.inspections",
+                "direction": "forward"
+              }
+            },
+            "rejectedPlans": []
+          },
+          {
+            "explainVersion": "1",
+            "shardName": "shard01",
+            "connectionString": "shard01/shard01-1:27018,shard01-2:27018,shard01-3:27018",
+            "serverInfo": {
+              "host": "4637f173eb4a",
+              "port": 27018,
+              "version": "9.0.9",
+              "gitVersion": "3c0ef9430ed5f00da8d56f89630cacfa5a37ae0d"
+            },
+            "namespace": "precast_quality.inspections",
+            "parsedQuery": {
+              "inspection_type": {
+                "$eq": "FINAL_INSPECTION"
+              }
+            },
+            "indexFilterSet": false,
+            "queryHash": "CBB34C38",
+            "planCacheShapeHash": "CBB34C38",
+            "planCacheKey": "626B8313",
+            "optimizationTimeMillis": 0,
+            "optimizationTimeMicros": 236,
+            "maxIndexedOrSolutionsReached": false,
+            "maxIndexedAndSolutionsReached": false,
+            "maxScansToExplodeReached": false,
+            "prunedSimilarIndexes": false,
+            "winningPlan": {
+              "isCached": false,
+              "stage": "SHARDING_FILTER",
+              "inputStage": {
+                "stage": "COLLSCAN",
+                "filter": {
+                  "inspection_type": {
+                    "$eq": "FINAL_INSPECTION"
+                  }
+                },
+                "nss": "precast_quality.inspections",
+                "direction": "forward"
+              }
+            },
+            "rejectedPlans": []
+          }
+        ]
+      }
+    }
+  },
+  "defaults": {
+    "defaultReadConcern": {
+      "level": "local"
+    },
+    "defaultReadConcernSource": "implicit",
+    "defaultWriteConcern": {
+      "w": "majority",
+      "wtimeout": 0
+    },
+    "defaultWriteConcernSource": "implicit",
+    "readPreference": "primary"
+  }
+}

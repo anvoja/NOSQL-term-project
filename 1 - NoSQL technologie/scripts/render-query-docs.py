@@ -28,9 +28,13 @@ def render(source):
     for number, body in zip(parts[1::2], parts[2::2], strict=True):
         prefix, query = body.split(f"// BEGIN QUERY {number}\n", 1)
         code, suffix = query.split(f"// END QUERY {number}", 1)
+        language = "javascript"
+        if code.startswith("// python "):
+            language = "text"
+            code = "\n".join(line.removeprefix("// ") for line in code.splitlines())
         sections.append(
             f"### Dotaz {number}\n\n{prose(prefix)}\n\n**Příkaz.**\n\n"
-            f"```javascript\n{code.rstrip()}\n```\n\n{prose(suffix)}"
+            f"```{language}\n{code.rstrip()}\n```\n\n{prose(suffix)}"
         )
     if not sections:
         raise ValueError("No query sections found")

@@ -69,6 +69,17 @@ Režim `index` použije účet `quality_writer`. Na začátku vyžaduje absenci 
 
 Uložené výsledky porovná samostatný skript s původními NDJSON soubory. Bere v úvahu místní týdny včetně změn letního času a práci oprav dělí nezávisle přes přesné zlomky. Vyžaduje Python s daty časových zón z `data/requirements.txt`.
 
+Oba vstupní soubory ověřovače jsou součástí repozitáře. Při obnově z běžícího clusteru a z již naplněného izolovaného projektu je vytvořte těmito příkazy z PowerShellu 7. Předem musí být volný experimentální index v izolovaném projektu.
+
+```powershell
+New-Item -ItemType Directory -Force results | Out-Null
+$mount = (Resolve-Path -LiteralPath 'queries.txt').ProviderPath + ':/queries.txt:ro'
+docker compose run --rm --no-deps -T --volume $mount --entrypoint mongosh check --quiet --norc --nodb --file /scripts/run-queries.js > results/mongodb-queries-01-11.jsonl
+docker compose --env-file .env.example -p nosql-mongo-query-test run --rm --no-deps -T --volume $mount -e MONGO_QUERY_MODE=index -e MONGO_QUERY_ISOLATED=1 --entrypoint mongosh check --quiet --norc --nodb --file /scripts/run-queries.js > results/mongodb-query-12.json
+```
+
+V Bash použijte `mkdir -p results`, `mount="$(pwd)/queries.txt:/queries.txt:ro"` a citované `--volume "$mount"`. Přesměrování zachytává standardní výstup s daty. Až po úspěchu obou příkazů spusťte ověřovač.
+
 ```powershell
 python scripts/checks/verify-query-results.py
 python scripts/render-query-docs.py --check
@@ -90,6 +101,47 @@ python scripts/render-query-docs.py --check
 | 12 | 1 305 shodných červencových kontrol v obou variantách |
 
 Při běhu na MongoDB 9.0.9 přes `mongos` v již naplněném izolovaném projektu `precast-data-20261228-e71b` prošly oba režimy. Pět uložených časů `executionStats` bez indexu bylo 5, 5, 4, 4, 5 ms, s indexem 1, 2, 2, 2, 1 ms. Opakování celého pokusu vrátilo 4, 4, 4, 4, 4 ms bez indexu a 2, 1, 2, 1, 2 ms s indexem. V obou pokusech byly výsledky shodné a v kolekci `inspections` nakonec zůstaly tři původní indexy. Následný `check` potvrdil 103 374 dokumentů, ověřená oprávnění a očekávanou distribuci.
+
+## Clusterové experimenty 13–15
+
+Z této složky spusťte následující příkazy v PowerShellu nebo Bash. V Bash můžete podle instalace použít `python3`. Zvolte dosud nepoužité jméno s předponou `precast-cluster-`. Hostitelský skript potřebuje příkaz `docker` a Python 3.11 nebo novější. Databázové operace spouští kontejnerový `mongosh`, bez připojení Docker socketu do kontejneru.
+
+```text
+python scripts/run-cluster-experiments.py prepare --project precast-cluster-review
+python scripts/run-cluster-experiments.py 13 --project precast-cluster-review
+python scripts/run-cluster-experiments.py 14 --project precast-cluster-review
+python scripts/run-cluster-experiments.py 15 --project precast-cluster-review
+python scripts/run-cluster-experiments.py verify --project precast-cluster-review
+python scripts/run-cluster-experiments.py stop --project precast-cluster-review
+```
+
+`prepare` odmítne existující kontejnery i volumes zadaného jména, použije `.env.example` a uloží seznam plných ID vytvořených služeb. Před výpadkem skript kontroluje skutečný primár, shodu ID, jmenovku Compose projektu, jmenovku služby a název datového volume. Po kontrolovaném zastavení znovu nastartuje právě tento kontejner a vyčká na pozorovaný stav primáru a dvou zdravých sekundárů. Obnova je také v bloku `finally`. `verify` kontroluje stav testovacího projektu i původně zdravých kontejnerů. `stop` zastaví ověřené služby pouze v testovacím projektu a zachová jejich volumes.
+
+Samostatné běhy 14 a 15 mají výlučný zámek téhož projektu. Pokus používá vlastní identifikátory v `precast_quality.cluster_diagnostics`. Ověření konečné přítomnosti testovacích ID porovná čtení `local` a `majority` po obnově. Záznamy zůstávají pro audit v izolovaném projektu. Pokud hostitelský Python skončí násilně v době zastaveného uzlu, použijte v tomto vyhrazeném projektu `docker compose --env-file .env.example -p precast-cluster-review start` a zopakujte `verify`. Až po obnově lze odstranit prázdný lokální zámek `.tmp/precast-cluster-review/active-experiment`.
+
+Souhrny a jednotlivé sondy s UTC časem jsou ve [výsledku 13](results/mongodb-query-13.json), [výsledku 14](results/mongodb-query-14.json) a [výsledku 15](results/mongodb-query-15.json). Pro nový záznam vedle odevzdávané evidence lze přidat `--output-dir .tmp/novy-beh`. Dobu sondy měří monotónní hodiny klienta uvnitř `mongosh`. Časová osa mezi hostitelem a kontejnerem má rozlišení vzorkování a závisí na synchronizaci jejich UTC hodin.
+
+Výňatky z konzole při běhu 28. 12. 2026 a následném ověření.
+
+```text
+Q14: requesting graceful stop of precast-cluster-20261228-f47a/shard01-1
+Q15: requesting graceful stop of precast-cluster-20261228-f47a/shard01-2
+```
+
+```json
+{
+  "confirmation": "Cluster infrastructure verified.",
+  "projectHealthy": 13,
+  "originalHealthy": 26,
+  "applicationSummary": [
+    "products: expected=14094, logical=14094",
+    "production_records: expected=44667, logical=44667",
+    "inspections: expected=44613, logical=44613"
+  ]
+}
+```
+
+Závěrečné `check-analysis` a `check-validation` vrátily kód 0. Všechny tři kladné případy validace prošly a neplatné dokumenty byly odmítnuty kódem 121. Nezávislé ověření dotazů 1–12 také vrátilo kód 0 včetně kontroly 1 305 červencových kontrol v obou plánech Q12.
 
 ## Ověření v odděleném projektu
 
@@ -173,7 +225,7 @@ Ve všech devíti dvojicích kolekce a shard bylo 0 osiřelých dokumentů a 0 o
 
 ### Výsledky analyzeShardKey
 
-Měřeno přes `mongos` v databázi `admin` voláním `keyCharacteristics: true`, `sampleRate: 1` a `readWriteDistribution: false`. Metriky popisují hodnoty klíče a jejich vztah k pořadí uložených záznamů. Směrování aplikační zátěže zůstává k ověření měřením budoucích dotazů.
+Měřeno přes `mongos` v databázi `admin` voláním `keyCharacteristics: true`, `sampleRate: 1` a `readWriteDistribution: false`. Metriky popisují hodnoty klíče a jejich vztah k pořadí uložených záznamů. Směrování dvou konkrétních dotazů samostatně měří [Q13](README.md#dotaz-13).
 
 | Kolekce | Klíč | Vzorek | Kardinalita | Maximální četnost | Monotónnost |
 | --- | --- | ---: | ---: | ---: | --- |
