@@ -1,0 +1,866 @@
+{
+  "project": "energy-infra-20261229-c40e",
+  "engine": {
+    "version": "29.9.2",
+    "architecture": "x86_64",
+    "kernel": "6.6.87.2-microsoft-standard-WSL2",
+    "memoryBytes": 16605442048
+  },
+  "hostRamBytes": 34029125632,
+  "composeVersion": "5.7.0",
+  "pull": {
+    "images": [
+      {
+        "image": "docker.elastic.co/elasticsearch/elasticsearch:9.6.0",
+        "alreadyPresent": false,
+        "pullSeconds": 27.93,
+        "architecture": "amd64"
+      },
+      {
+        "image": "docker.elastic.co/kibana/kibana:9.6.0",
+        "alreadyPresent": false,
+        "pullSeconds": 56.51,
+        "architecture": "amd64"
+      },
+      {
+        "image": "docker.elastic.co/logstash/logstash:9.6.0",
+        "alreadyPresent": false,
+        "pullSeconds": 43.15,
+        "architecture": "amd64"
+      }
+    ],
+    "seconds": 129.4
+  },
+  "hostPorts": {
+    "elasticsearch": 19200,
+    "kibana": 15601
+  },
+  "volumes": {
+    "energy-infra-20261229-c40e_elasticsearch-data": {
+      "createdAt": "2026-12-29T10:39:18+01:00",
+      "driver": "local"
+    },
+    "energy-infra-20261229-c40e_kibana-data": {
+      "createdAt": "2026-12-29T10:39:18+01:00",
+      "driver": "local"
+    },
+    "energy-infra-20261229-c40e_logstash-data": {
+      "createdAt": "2026-12-29T10:39:18+01:00",
+      "driver": "local"
+    }
+  },
+  "first": {
+    "versions": {
+      "elasticsearch": "9.6.0",
+      "kibana": "9.6.0",
+      "logstash": "9.6.0"
+    },
+    "elasticsearchHealth": "yellow",
+    "nodes": 1,
+    "unassignedSystemReplicas": [
+      ".kibana-threat-intel-sources",
+      ".threat-intel-indicators",
+      ".kibana-threat-reports"
+    ],
+    "unassignedPrimaryShards": 0,
+    "kibanaStatus": "available",
+    "kibanaElasticsearch": "available",
+    "logstashStatus": "green",
+    "logstashOutputConnected": true,
+    "logstashEvents": {
+      "in": 0,
+      "queue_push_duration_in_millis": 0,
+      "filtered": 0,
+      "duration_in_millis": 109,
+      "out": 0
+    },
+    "outputPluginVersion": "12.1.6",
+    "unauthenticatedStatus": 401,
+    "wrongPasswordStatus": 401,
+    "authenticatedUsers": [
+      "elastic",
+      "kibana_system",
+      "energy_logstash"
+    ],
+    "clusterPrivileges": {
+      "manage_ilm": false,
+      "manage_index_templates": false,
+      "monitor": true,
+      "manage_security": false,
+      "manage": false
+    },
+    "indexPrivileges": {
+      "energy-consumption": {
+        "create_doc": true,
+        "create_index": false,
+        "delete": false,
+        "index": false,
+        "manage": false,
+        "read": false,
+        "write": false
+      },
+      "energy-generation": {
+        "create_doc": true,
+        "create_index": false,
+        "delete": false,
+        "index": false,
+        "manage": false,
+        "read": false,
+        "write": false
+      },
+      "energy-hourly": {
+        "create_doc": true,
+        "create_index": false,
+        "delete": false,
+        "index": false,
+        "manage": false,
+        "read": false,
+        "write": false
+      },
+      "energy-other": {
+        "create_doc": false,
+        "create_index": false,
+        "delete": false,
+        "index": false,
+        "manage": false,
+        "read": false,
+        "write": false
+      },
+      "energy-weather": {
+        "create_doc": true,
+        "create_index": false,
+        "delete": false,
+        "index": false,
+        "manage": false,
+        "read": false,
+        "write": false
+      },
+      "energy-weather-daily": {
+        "create_doc": true,
+        "create_index": false,
+        "delete": false,
+        "index": false,
+        "manage": false,
+        "read": false,
+        "write": false
+      },
+      "unrelated-index": {
+        "create_doc": false,
+        "create_index": false,
+        "delete": false,
+        "index": false,
+        "manage": false,
+        "read": false,
+        "write": false
+      }
+    },
+    "forbiddenOperationsStatus": 403,
+    "templateMetadataReadStatus": 200,
+    "applicationIndexes": 0,
+    "applicationTemplates": 0,
+    "heapBytes": {
+      "elasticsearch": 2147483648,
+      "logstash": 1073741824
+    },
+    "identities": {
+      "elasticsearchCluster": "KOCGH5EiSlexRTd0C_PzBA",
+      "elasticsearchNode": "RhLpz3JbSHm5UIqR0ZO9bQ",
+      "kibana": "fdacf09f-c7b3-40b8-8605-ef6c67508376",
+      "logstash": "19cb2075-f33b-4e9e-899a-7c5b48b9b53c"
+    },
+    "states": {
+      "logstash": {
+        "state": "healthy",
+        "oomKilled": false,
+        "restartCount": 0,
+        "memoryLimitBytes": 2147483648,
+        "exitCode": null
+      },
+      "kibana": {
+        "state": "healthy",
+        "oomKilled": false,
+        "restartCount": 0,
+        "memoryLimitBytes": 1610612736,
+        "exitCode": null
+      },
+      "setup": {
+        "state": "exited",
+        "oomKilled": false,
+        "restartCount": 0,
+        "memoryLimitBytes": 201326592,
+        "exitCode": 0
+      },
+      "elasticsearch": {
+        "state": "healthy",
+        "oomKilled": false,
+        "restartCount": 0,
+        "memoryLimitBytes": 4294967296,
+        "exitCode": null
+      }
+    },
+    "setupMessages": [
+      "Persisted the elastic password.",
+      "Configured the Kibana system account.",
+      "Configured the scoped Logstash writer role.",
+      "Configured the Logstash writer account.",
+      "Elastic Stack security is ready."
+    ],
+    "containerIds": {
+      "logstash": "876283d23b3fdc2fa9697ee020e7a3bdc1f8c5ddb5eeea307024257ba6917e2e",
+      "kibana": "80ac303fc7af68e6f1a390049cab1e41a3c08478a9977866b5c5f5b029425202",
+      "setup": "65e80d585c53fa38759bd1e8331d2ee120af44fc303f39c22e5e2101433a5d0c",
+      "elasticsearch": "711b320f4828a0fa37248ef0266d58b88d7833cbc1db3b331ba5661c3f71870a"
+    }
+  },
+  "recreated": {
+    "versions": {
+      "elasticsearch": "9.6.0",
+      "kibana": "9.6.0",
+      "logstash": "9.6.0"
+    },
+    "elasticsearchHealth": "yellow",
+    "nodes": 1,
+    "unassignedSystemReplicas": [
+      ".kibana-threat-reports",
+      ".threat-intel-indicators",
+      ".kibana-threat-intel-sources"
+    ],
+    "unassignedPrimaryShards": 0,
+    "kibanaStatus": "available",
+    "kibanaElasticsearch": "available",
+    "logstashStatus": "green",
+    "logstashOutputConnected": true,
+    "logstashEvents": {
+      "out": 0,
+      "in": 0,
+      "filtered": 0,
+      "duration_in_millis": 8,
+      "queue_push_duration_in_millis": 0
+    },
+    "outputPluginVersion": "12.1.6",
+    "unauthenticatedStatus": 401,
+    "wrongPasswordStatus": 401,
+    "authenticatedUsers": [
+      "elastic",
+      "kibana_system",
+      "energy_logstash"
+    ],
+    "clusterPrivileges": {
+      "manage_ilm": false,
+      "manage_index_templates": false,
+      "monitor": true,
+      "manage_security": false,
+      "manage": false
+    },
+    "indexPrivileges": {
+      "energy-consumption": {
+        "create_doc": true,
+        "create_index": false,
+        "delete": false,
+        "index": false,
+        "manage": false,
+        "read": false,
+        "write": false
+      },
+      "energy-generation": {
+        "create_doc": true,
+        "create_index": false,
+        "delete": false,
+        "index": false,
+        "manage": false,
+        "read": false,
+        "write": false
+      },
+      "energy-hourly": {
+        "create_doc": true,
+        "create_index": false,
+        "delete": false,
+        "index": false,
+        "manage": false,
+        "read": false,
+        "write": false
+      },
+      "energy-other": {
+        "create_doc": false,
+        "create_index": false,
+        "delete": false,
+        "index": false,
+        "manage": false,
+        "read": false,
+        "write": false
+      },
+      "energy-weather": {
+        "create_doc": true,
+        "create_index": false,
+        "delete": false,
+        "index": false,
+        "manage": false,
+        "read": false,
+        "write": false
+      },
+      "energy-weather-daily": {
+        "create_doc": true,
+        "create_index": false,
+        "delete": false,
+        "index": false,
+        "manage": false,
+        "read": false,
+        "write": false
+      },
+      "unrelated-index": {
+        "create_doc": false,
+        "create_index": false,
+        "delete": false,
+        "index": false,
+        "manage": false,
+        "read": false,
+        "write": false
+      }
+    },
+    "forbiddenOperationsStatus": 403,
+    "templateMetadataReadStatus": 200,
+    "applicationIndexes": 0,
+    "applicationTemplates": 0,
+    "heapBytes": {
+      "elasticsearch": 2147483648,
+      "logstash": 1073741824
+    },
+    "identities": {
+      "elasticsearchCluster": "KOCGH5EiSlexRTd0C_PzBA",
+      "elasticsearchNode": "RhLpz3JbSHm5UIqR0ZO9bQ",
+      "kibana": "fdacf09f-c7b3-40b8-8605-ef6c67508376",
+      "logstash": "19cb2075-f33b-4e9e-899a-7c5b48b9b53c"
+    },
+    "states": {
+      "logstash": {
+        "state": "healthy",
+        "oomKilled": false,
+        "restartCount": 0,
+        "memoryLimitBytes": 2147483648,
+        "exitCode": null
+      },
+      "kibana": {
+        "state": "healthy",
+        "oomKilled": false,
+        "restartCount": 0,
+        "memoryLimitBytes": 1610612736,
+        "exitCode": null
+      },
+      "setup": {
+        "state": "exited",
+        "oomKilled": false,
+        "restartCount": 0,
+        "memoryLimitBytes": 201326592,
+        "exitCode": 0
+      },
+      "elasticsearch": {
+        "state": "healthy",
+        "oomKilled": false,
+        "restartCount": 0,
+        "memoryLimitBytes": 4294967296,
+        "exitCode": null
+      }
+    },
+    "setupMessages": [
+      "Elastic Stack security is ready."
+    ],
+    "containerIds": {
+      "logstash": "38fffb32102a24647102d8dba433e036768e0b88dde2667f5f5b596d71295451",
+      "kibana": "c7820ce3ed343de37a8d088b1618be6e3a06af9d259e19fc06a9418fd288d53d",
+      "setup": "59438c76d7fc519b308b08d77f738e7d6f04dd19f75846da5965e1cdb16f838c",
+      "elasticsearch": "35b0fe40607153a10a40eed10a0586a77e866b450a6521e754e824090064969a"
+    }
+  },
+  "startupSeconds": {
+    "fresh": 65.4,
+    "repeat": 2.58,
+    "recreated": 62.52
+  },
+  "repeatSetupMessages": [
+    "Elastic Stack security is ready."
+  ],
+  "unrelatedHealthy": 26,
+  "memorySamples": [
+    {
+      "phase": "fresh",
+      "service": "elasticsearch",
+      "usedMiB": 50.7,
+      "dockerLimit": "4GiB"
+    },
+    {
+      "phase": "fresh",
+      "service": "elasticsearch",
+      "usedMiB": 85.37,
+      "dockerLimit": "4GiB"
+    },
+    {
+      "phase": "fresh",
+      "service": "elasticsearch",
+      "usedMiB": 2259.97,
+      "dockerLimit": "4GiB"
+    },
+    {
+      "phase": "fresh",
+      "service": "elasticsearch",
+      "usedMiB": 2328.58,
+      "dockerLimit": "4GiB"
+    },
+    {
+      "phase": "fresh",
+      "service": "elasticsearch",
+      "usedMiB": 2417.66,
+      "dockerLimit": "4GiB"
+    },
+    {
+      "phase": "fresh",
+      "service": "elasticsearch",
+      "usedMiB": 2504.7,
+      "dockerLimit": "4GiB"
+    },
+    {
+      "phase": "fresh",
+      "service": "elasticsearch",
+      "usedMiB": 2578.43,
+      "dockerLimit": "4GiB"
+    },
+    {
+      "phase": "fresh",
+      "service": "elasticsearch",
+      "usedMiB": 2671.62,
+      "dockerLimit": "4GiB"
+    },
+    {
+      "phase": "fresh",
+      "service": "logstash",
+      "usedMiB": 240.9,
+      "dockerLimit": "2GiB"
+    },
+    {
+      "phase": "fresh",
+      "service": "kibana",
+      "usedMiB": 103.9,
+      "dockerLimit": "1.5GiB"
+    },
+    {
+      "phase": "fresh",
+      "service": "elasticsearch",
+      "usedMiB": 2679.81,
+      "dockerLimit": "4GiB"
+    },
+    {
+      "phase": "fresh",
+      "service": "logstash",
+      "usedMiB": 497.9,
+      "dockerLimit": "2GiB"
+    },
+    {
+      "phase": "fresh",
+      "service": "kibana",
+      "usedMiB": 259.5,
+      "dockerLimit": "1.5GiB"
+    },
+    {
+      "phase": "fresh",
+      "service": "elasticsearch",
+      "usedMiB": 2681.86,
+      "dockerLimit": "4GiB"
+    },
+    {
+      "phase": "fresh",
+      "service": "logstash",
+      "usedMiB": 745.4,
+      "dockerLimit": "2GiB"
+    },
+    {
+      "phase": "fresh",
+      "service": "kibana",
+      "usedMiB": 503.1,
+      "dockerLimit": "1.5GiB"
+    },
+    {
+      "phase": "fresh",
+      "service": "elasticsearch",
+      "usedMiB": 2681.86,
+      "dockerLimit": "4GiB"
+    },
+    {
+      "phase": "fresh",
+      "service": "logstash",
+      "usedMiB": 800.1,
+      "dockerLimit": "2GiB"
+    },
+    {
+      "phase": "fresh",
+      "service": "kibana",
+      "usedMiB": 631.2,
+      "dockerLimit": "1.5GiB"
+    },
+    {
+      "phase": "fresh",
+      "service": "elasticsearch",
+      "usedMiB": 2694.14,
+      "dockerLimit": "4GiB"
+    },
+    {
+      "phase": "fresh",
+      "service": "logstash",
+      "usedMiB": 800.1,
+      "dockerLimit": "2GiB"
+    },
+    {
+      "phase": "fresh",
+      "service": "kibana",
+      "usedMiB": 819.1,
+      "dockerLimit": "1.5GiB"
+    },
+    {
+      "phase": "fresh",
+      "service": "elasticsearch",
+      "usedMiB": 2710.53,
+      "dockerLimit": "4GiB"
+    },
+    {
+      "phase": "fresh",
+      "service": "logstash",
+      "usedMiB": 794.9,
+      "dockerLimit": "2GiB"
+    },
+    {
+      "phase": "fresh",
+      "service": "kibana",
+      "usedMiB": 997.4,
+      "dockerLimit": "1.5GiB"
+    },
+    {
+      "phase": "fresh",
+      "service": "elasticsearch",
+      "usedMiB": 2711.55,
+      "dockerLimit": "4GiB"
+    },
+    {
+      "phase": "fresh",
+      "service": "logstash",
+      "usedMiB": 797.3,
+      "dockerLimit": "2GiB"
+    },
+    {
+      "phase": "fresh",
+      "service": "kibana",
+      "usedMiB": 1264.64,
+      "dockerLimit": "1.5GiB"
+    },
+    {
+      "phase": "fresh",
+      "service": "elasticsearch",
+      "usedMiB": 2762.75,
+      "dockerLimit": "4GiB"
+    },
+    {
+      "phase": "fresh",
+      "service": "logstash",
+      "usedMiB": 793.5,
+      "dockerLimit": "2GiB"
+    },
+    {
+      "phase": "fresh",
+      "service": "kibana",
+      "usedMiB": 1349.63,
+      "dockerLimit": "1.5GiB"
+    },
+    {
+      "phase": "fresh",
+      "service": "elasticsearch",
+      "usedMiB": 2852.86,
+      "dockerLimit": "4GiB"
+    },
+    {
+      "phase": "fresh",
+      "service": "logstash",
+      "usedMiB": 804.8,
+      "dockerLimit": "2GiB"
+    },
+    {
+      "phase": "fresh",
+      "service": "kibana",
+      "usedMiB": 1377.28,
+      "dockerLimit": "1.5GiB"
+    },
+    {
+      "phase": "fresh",
+      "service": "elasticsearch",
+      "usedMiB": 2932.74,
+      "dockerLimit": "4GiB"
+    },
+    {
+      "phase": "repeat",
+      "service": "logstash",
+      "usedMiB": 998.0,
+      "dockerLimit": "2GiB"
+    },
+    {
+      "phase": "repeat",
+      "service": "kibana",
+      "usedMiB": 1176.58,
+      "dockerLimit": "1.5GiB"
+    },
+    {
+      "phase": "repeat",
+      "service": "elasticsearch",
+      "usedMiB": 3193.86,
+      "dockerLimit": "4GiB"
+    },
+    {
+      "phase": "repeat",
+      "service": "logstash",
+      "usedMiB": 998.4,
+      "dockerLimit": "2GiB"
+    },
+    {
+      "phase": "repeat",
+      "service": "kibana",
+      "usedMiB": 1176.58,
+      "dockerLimit": "1.5GiB"
+    },
+    {
+      "phase": "repeat",
+      "service": "elasticsearch",
+      "usedMiB": 3193.86,
+      "dockerLimit": "4GiB"
+    },
+    {
+      "phase": "idle",
+      "service": "logstash",
+      "usedMiB": 999.1,
+      "dockerLimit": "2GiB"
+    },
+    {
+      "phase": "idle",
+      "service": "kibana",
+      "usedMiB": 1176.58,
+      "dockerLimit": "1.5GiB"
+    },
+    {
+      "phase": "idle",
+      "service": "elasticsearch",
+      "usedMiB": 3193.86,
+      "dockerLimit": "4GiB"
+    },
+    {
+      "phase": "idle",
+      "service": "logstash",
+      "usedMiB": 999.8,
+      "dockerLimit": "2GiB"
+    },
+    {
+      "phase": "idle",
+      "service": "kibana",
+      "usedMiB": 1176.58,
+      "dockerLimit": "1.5GiB"
+    },
+    {
+      "phase": "idle",
+      "service": "elasticsearch",
+      "usedMiB": 3193.86,
+      "dockerLimit": "4GiB"
+    },
+    {
+      "phase": "recreated",
+      "service": "elasticsearch",
+      "usedMiB": 33.75,
+      "dockerLimit": "4GiB"
+    },
+    {
+      "phase": "recreated",
+      "service": "elasticsearch",
+      "usedMiB": 54.39,
+      "dockerLimit": "4GiB"
+    },
+    {
+      "phase": "recreated",
+      "service": "elasticsearch",
+      "usedMiB": 2228.22,
+      "dockerLimit": "4GiB"
+    },
+    {
+      "phase": "recreated",
+      "service": "elasticsearch",
+      "usedMiB": 2282.5,
+      "dockerLimit": "4GiB"
+    },
+    {
+      "phase": "recreated",
+      "service": "elasticsearch",
+      "usedMiB": 2392.06,
+      "dockerLimit": "4GiB"
+    },
+    {
+      "phase": "recreated",
+      "service": "elasticsearch",
+      "usedMiB": 2468.86,
+      "dockerLimit": "4GiB"
+    },
+    {
+      "phase": "recreated",
+      "service": "elasticsearch",
+      "usedMiB": 2546.69,
+      "dockerLimit": "4GiB"
+    },
+    {
+      "phase": "recreated",
+      "service": "elasticsearch",
+      "usedMiB": 2653.18,
+      "dockerLimit": "4GiB"
+    },
+    {
+      "phase": "recreated",
+      "service": "elasticsearch",
+      "usedMiB": 2706.43,
+      "dockerLimit": "4GiB"
+    },
+    {
+      "phase": "recreated",
+      "service": "logstash",
+      "usedMiB": 353.6,
+      "dockerLimit": "2GiB"
+    },
+    {
+      "phase": "recreated",
+      "service": "kibana",
+      "usedMiB": 287.1,
+      "dockerLimit": "1.5GiB"
+    },
+    {
+      "phase": "recreated",
+      "service": "elasticsearch",
+      "usedMiB": 2706.43,
+      "dockerLimit": "4GiB"
+    },
+    {
+      "phase": "recreated",
+      "service": "logstash",
+      "usedMiB": 575.4,
+      "dockerLimit": "2GiB"
+    },
+    {
+      "phase": "recreated",
+      "service": "kibana",
+      "usedMiB": 481.9,
+      "dockerLimit": "1.5GiB"
+    },
+    {
+      "phase": "recreated",
+      "service": "elasticsearch",
+      "usedMiB": 2707.46,
+      "dockerLimit": "4GiB"
+    },
+    {
+      "phase": "recreated",
+      "service": "logstash",
+      "usedMiB": 758.2,
+      "dockerLimit": "2GiB"
+    },
+    {
+      "phase": "recreated",
+      "service": "kibana",
+      "usedMiB": 644.9,
+      "dockerLimit": "1.5GiB"
+    },
+    {
+      "phase": "recreated",
+      "service": "elasticsearch",
+      "usedMiB": 2710.53,
+      "dockerLimit": "4GiB"
+    },
+    {
+      "phase": "recreated",
+      "service": "logstash",
+      "usedMiB": 837.3,
+      "dockerLimit": "2GiB"
+    },
+    {
+      "phase": "recreated",
+      "service": "kibana",
+      "usedMiB": 864.8,
+      "dockerLimit": "1.5GiB"
+    },
+    {
+      "phase": "recreated",
+      "service": "elasticsearch",
+      "usedMiB": 2711.55,
+      "dockerLimit": "4GiB"
+    },
+    {
+      "phase": "recreated",
+      "service": "logstash",
+      "usedMiB": 837.8,
+      "dockerLimit": "2GiB"
+    },
+    {
+      "phase": "recreated",
+      "service": "kibana",
+      "usedMiB": 988.5,
+      "dockerLimit": "1.5GiB"
+    },
+    {
+      "phase": "recreated",
+      "service": "elasticsearch",
+      "usedMiB": 2770.94,
+      "dockerLimit": "4GiB"
+    },
+    {
+      "phase": "recreated",
+      "service": "logstash",
+      "usedMiB": 837.9,
+      "dockerLimit": "2GiB"
+    },
+    {
+      "phase": "recreated",
+      "service": "kibana",
+      "usedMiB": 1155.07,
+      "dockerLimit": "1.5GiB"
+    },
+    {
+      "phase": "recreated",
+      "service": "elasticsearch",
+      "usedMiB": 2856.96,
+      "dockerLimit": "4GiB"
+    },
+    {
+      "phase": "recreated",
+      "service": "logstash",
+      "usedMiB": 838.7,
+      "dockerLimit": "2GiB"
+    },
+    {
+      "phase": "recreated",
+      "service": "kibana",
+      "usedMiB": 1115.14,
+      "dockerLimit": "1.5GiB"
+    },
+    {
+      "phase": "recreated",
+      "service": "elasticsearch",
+      "usedMiB": 2935.81,
+      "dockerLimit": "4GiB"
+    },
+    {
+      "phase": "recreated",
+      "service": "logstash",
+      "usedMiB": 840.2,
+      "dockerLimit": "2GiB"
+    },
+    {
+      "phase": "recreated",
+      "service": "kibana",
+      "usedMiB": 1115.14,
+      "dockerLimit": "1.5GiB"
+    },
+    {
+      "phase": "recreated",
+      "service": "elasticsearch",
+      "usedMiB": 2964.48,
+      "dockerLimit": "4GiB"
+    }
+  ],
+  "testServicesStoppedWithVolumesRetained": true
+}

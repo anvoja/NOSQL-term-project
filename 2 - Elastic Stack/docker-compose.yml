@@ -1,6 +1,107 @@
-# Celé řešení 2. části se spouští příkazem: docker compose up -d
-# Konfigurovatelné hodnoty (verze obrazů, hesla, porty, cesty) načítejte ze souboru .env.
-# Bez atributu version, verze obrazů explicitně (tag latest je zakázán),
-# healthcheck u Elasticsearch a Kibany, jednorázové služby pro nastavení zabezpečení a import dashboardu.
+services:
+  elasticsearch:
+    image: "docker.elastic.co/elasticsearch/elasticsearch:${STACK_VERSION:?Copy .env.example to .env}"
+    environment:
+      cluster.name: energy-local
+      node.name: energy-node
+      discovery.type: single-node
+      node.store.allow_mmap: "false"
+      xpack.security.enabled: "true"
+      xpack.security.autoconfiguration.enabled: "false"
+      xpack.security.http.ssl.enabled: "false"
+      xpack.security.transport.ssl.enabled: "false"
+      ELASTIC_PASSWORD: "${ELASTIC_PASSWORD:?Set ELASTIC_PASSWORD in .env}"
+      ES_JAVA_OPTS: "-Xms${ELASTICSEARCH_HEAP:-2g} -Xmx${ELASTICSEARCH_HEAP:-2g}"
+    mem_limit: "${ELASTICSEARCH_MEMORY:-4g}"
+    ports:
+      - "127.0.0.1:${ELASTICSEARCH_PORT:-9200}:9200"
+    volumes:
+      - elasticsearch-data:/usr/share/elasticsearch/data
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - >-
+          curl --fail --silent --max-time 5 --user "elastic:$${ELASTIC_PASSWORD}"
+          'http://127.0.0.1:9200/_cluster/health?wait_for_status=yellow&timeout=3s&filter_path=timed_out'
+          | grep -Eq '"timed_out"[[:space:]]*:[[:space:]]*false'
+      interval: 8s
+      timeout: 6s
+      start_period: 60s
+      retries: 20
 
-services: {}
+  setup:
+    image: "docker.elastic.co/kibana/kibana:${STACK_VERSION:?Copy .env.example to .env}"
+    entrypoint: ["/usr/share/kibana/node/default/bin/node", "/setup/security.mjs"]
+    environment:
+      ELASTIC_PASSWORD: "${ELASTIC_PASSWORD:?Set ELASTIC_PASSWORD in .env}"
+      KIBANA_SYSTEM_PASSWORD: "${KIBANA_SYSTEM_PASSWORD:?Set KIBANA_SYSTEM_PASSWORD in .env}"
+      LOGSTASH_PASSWORD: "${LOGSTASH_PASSWORD:?Set LOGSTASH_PASSWORD in .env}"
+    mem_limit: "${SETUP_MEMORY:-192m}"
+    volumes:
+      - ./elk/setup/security.mjs:/setup/security.mjs:ro
+    depends_on:
+      elasticsearch:
+        condition: service_healthy
+
+  kibana:
+    image: "docker.elastic.co/kibana/kibana:${STACK_VERSION:?Copy .env.example to .env}"
+    environment:
+      SERVER_HOST: "0.0.0.0"
+      ELASTICSEARCH_HOSTS: '["http://elasticsearch:9200"]'
+      ELASTICSEARCH_USERNAME: kibana_system
+      ELASTICSEARCH_PASSWORD: "${KIBANA_SYSTEM_PASSWORD:?Set KIBANA_SYSTEM_PASSWORD in .env}"
+      NODE_OPTIONS: "--max-old-space-size=${KIBANA_HEAP_MB:-1024}"
+      TELEMETRY_ENABLED: "false"
+    mem_limit: "${KIBANA_MEMORY:-1536m}"
+    ports:
+      - "127.0.0.1:${KIBANA_PORT:-5601}:5601"
+    volumes:
+      - kibana-data:/usr/share/kibana/data
+    depends_on:
+      setup:
+        condition: service_completed_successfully
+    healthcheck:
+      test:
+        - CMD
+        - /usr/share/kibana/node/default/bin/node
+        - -e
+        - >-
+          fetch('http://127.0.0.1:5601/api/status', {signal: AbortSignal.timeout(4500)})
+          .then(async r => process.exit(r.ok && (await r.json()).status?.overall?.level === 'available' ? 0 : 1))
+          .catch(() => process.exit(1))
+      interval: 8s
+      timeout: 6s
+      start_period: 75s
+      retries: 20
+
+  logstash:
+    image: "docker.elastic.co/logstash/logstash:${STACK_VERSION:?Copy .env.example to .env}"
+    environment:
+      LS_JAVA_OPTS: "-Xms${LOGSTASH_HEAP:-1g} -Xmx${LOGSTASH_HEAP:-1g}"
+      LOGSTASH_PASSWORD: "${LOGSTASH_PASSWORD:?Set LOGSTASH_PASSWORD in .env}"
+    mem_limit: "${LOGSTASH_MEMORY:-2g}"
+    volumes:
+      - ./elk/logstash/config/logstash.yml:/usr/share/logstash/config/logstash.yml:ro
+      - ./elk/logstash/config/pipelines.yml:/usr/share/logstash/config/pipelines.yml:ro
+      - ./elk/logstash/pipeline:/usr/share/logstash/pipeline:ro
+      - logstash-data:/usr/share/logstash/data
+    depends_on:
+      setup:
+        condition: service_completed_successfully
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - >-
+          curl --fail --silent --max-time 4 http://127.0.0.1:9600/_health_report
+          | grep -oE '"status"[[:space:]]*:[[:space:]]*"[^"]+"'
+          | head -n 1
+          | grep -Eq '"status"[[:space:]]*:[[:space:]]*"green"'
+      interval: 8s
+      timeout: 6s
+      start_period: 75s
+      retries: 20
+
+volumes:
+  elasticsearch-data:
+  kibana-data:
+  logstash-data:

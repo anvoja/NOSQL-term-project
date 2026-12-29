@@ -2,7 +2,7 @@
 
 ## Úvod
 
-Práce zkoumá spotřebu a výrobu elektřiny a počasí v Německu v letech 2023 a 2024. Datová etapa ověřuje šest původních CSV, připravuje jejich časové propojení a navrhuje model pro budoucí analýzu v Elastic Stacku.
+Práce zkoumá spotřebu a výrobu elektřiny a počasí v Německu v letech 2023 a 2024. Datová etapa ověřila šest původních CSV a jejich časové propojení. Infrastrukturní etapa připravuje lokální Elastic Stack se zabezpečeným přístupem a automatickým nastavením účtů. [Postup spuštění a ověření](HOWTO.md).
 
 ## Data
 
@@ -57,7 +57,28 @@ Jádro čte lokální CSV přes relativní cesty, ukládá výsledky do notebook
 
 ## Konfigurace
 
-[Návrh datového modelu](../docs/elk-data-model.md) popisuje čtyři zdrojové indexy `energy-consumption`, `energy-generation`, `energy-weather` a `energy-weather-daily` a integrovaný `energy-hourly`. Přípravu, import a způsob spuštění pokryje implementační etapa.
+Používáme oficiální obrazy Elasticsearch, Kibany a Logstashe v jednotné verzi **9.6.0**. Zadání uvádí minimální verzi 9.2 a připouští aktuální minor verzi řady 9. Cluster má jeden uzel. [Architektura Elastic Stacku](../docs/elk-architecture.md), [Elastic – kompatibilita verzí](https://www.elastic.co/docs/deploy-manage/deploy/self-managed/installing-elasticsearch).
+
+### Popis docker-compose.yml
+
+| Služba a obraz 9.6.0 | Úloha | Interní API a výchozí přístup z hostitele |
+| --- | --- | --- |
+| `elasticsearch` · `elasticsearch/elasticsearch` | Jeden uzel, bezpečnost a uložení dat | 9200, `127.0.0.1:9200` |
+| `setup` · `kibana/kibana` | Jednorázová inicializace hesel, role a účtu Logstashe | Klient uvnitř projektové sítě |
+| `kibana` · `kibana/kibana` | Přístup ke clusteru přes služební účet | 5601, `127.0.0.1:5601` |
+| `logstash` · `logstash/logstash` | Inicializovaná pipeline `readiness` s ověřením výstupu | API 9600 a vstup 8080 jen na loopbacku kontejneru |
+
+Compose vytváří vlastní bridge síť a používá DNS jména služeb. K Dockeru jsou připojena pojmenovaná volumes `elasticsearch-data` pro data i systémové indexy, `kibana-data` pro identitu instance a `logstash-data` pro identitu a stav Logstashe. Soubor `elk/setup/security.mjs`, konfigurační soubory Logstashe a adresář pipeline jsou bind mounty pro čtení.
+
+V `.env` určuje `STACK_VERSION` všechny image tagy, `ELASTICSEARCH_PORT` a `KIBANA_PORT` porty na localhostu a proměnné s koncovkou `_PASSWORD` údaje pro účty `elastic`, `kibana_system` a `energy_logstash`. Proměnné `_HEAP`, `KIBANA_HEAP_MB` a `_MEMORY` nastavují haldy a kontejnerové limity. Elasticsearch má výchozí haldu 2 GiB a limit 4 GiB, Logstash haldu 1 GiB a limit 2 GiB, Kibana limit 1,5 GiB a setup 192 MiB.
+
+Připravenost Elasticsearch dokládá autentizovaný dotaz na stav clusteru. `setup` pak trvale nakonfiguruje heslo správce, zkontroluje účet Kibany a vytvoří samostatný účet a roli Logstashe. Platné přihlašovací údaje a shodnou roli při opakování přeskočí. Kibana i Logstash čekají na dokončení setupu a jejich healthchecky se ptají na vlastní stavové API. Sondy běží každých 8 s, s limitem 6 s, počáteční tolerancí 60 s u Elasticsearch a 75 s u Kibany a Logstashe a až 20 neúspěšnými pokusy po toleranci. [Pořadí startu a bezpečnostní nastavení](../docs/elk-architecture.md).
+
+Zabezpečení Elasticsearch je zapnuté. V jednouzlové lokální konfiguraci používáme HTTP uvnitř projektové sítě a služby pro hostitele publikujeme na loopbacku. Zadání u jednoho uzlu HTTPS ponechává jako volbu. Logstash má pouze `monitor` pro spojení pluginu a `create_doc` pro pět jmen projektu. Výstupní plugin má vypnutou správu šablon, ILM a data streams. Připravenost ověřuje spojení bez událostí z projektových CSV. [Role a schéma úložišť](../docs/elk-architecture.md#účty-síť-a-úložiště).
+
+### Návrh další datové etapy
+
+[Datový model](../docs/elk-data-model.md) popisuje čtyři zdrojové indexy `energy-consumption`, `energy-generation`, `energy-weather` a `energy-weather-daily` a integrovaný `energy-hourly`. Plán počítá se šesti pipeline pro původní soubory, sedmou pro integrované hodiny, pěti composable templates a automatickým předzpracováním. Budoucí privilegovaný setup připraví šablony a indexy před zápisem. Cestou všech dokumentů je Logstash.
 
 ## Dotazy
 
@@ -75,13 +96,22 @@ Souvislé UTC řady a úplné vazby umožňují spojit energetické ukazatele s 
 
 Codex (OpenAI) pomohl rozebrat zadání, vytvořit notebook, ověřit výsledky z původních CSV a připravit návrh datového modelu. Po kontrole definice Open-Meteo byl zpřesněn popis srážek. Značka hodiny u nich označuje konec předchozího srážkového intervalu. Součty srážek a záření se vykazují po lokalitách, aby měly jasný prostorový význam.
 
+V infrastrukturní etapě jsem Codex využila k ověření dostupnosti image tagů, návrhu jediného uzlu, přípravě Compose a sekvence zabezpečení a k izolovanému měření a kontrole oprávnění. První běh odhalil chybnou cestu k přibalenému Node.js. Po kontrole obrazu Kibany byla cesta opravena v setupu i healthchecku. Sonda Logstashe původně očekávala `status` jako první klíč JSON. Podle skutečné odpovědi API byla upravena tak, aby přečetla celkový stav za metadaty odpovědi.
+
 ## Zdroje a nástroje
 
 - [Bundesnetzagentur / SMARD – energetická data](https://www.smard.de/en/downloadcenter/download-market-data/)
 - [Codex – OpenAI](https://openai.com/codex/)
 - [Copernicus – pokyny k citaci Climate Data Store](https://confluence.ecmwf.int/spaces/CKB/pages/197704114/How+to+acknowledge+and+cite+a+Climate+Data+Store+CDS+catalogue+entry+and+the+data+published+as+part+of+it)
 - [Creative Commons – CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+- [Docker – named volumes](https://docs.docker.com/engine/storage/volumes/)
+- [Docker – pořadí při spuštění](https://docs.docker.com/compose/how-tos/startup-order/)
 - [Elastic – dokumentace mapování](https://www.elastic.co/docs/manage-data/data-store/mapping)
+- [Elastic – Elasticsearch 9.6.0 v registru](https://www.docker.elastic.co/r/elasticsearch/elasticsearch:9.6.0)
+- [Elastic – Kibana 9.6.0 v registru](https://www.docker.elastic.co/r/kibana/kibana:9.6.0)
+- [Elastic – kompatibilita verzí](https://www.elastic.co/docs/deploy-manage/deploy/self-managed/installing-elasticsearch)
+- [Elastic – Logstash 9.6.0](https://www.elastic.co/downloads/logstash)
+- [Elastic – výstupní plugin Logstashe](https://www.elastic.co/docs/reference/logstash/plugins/plugins-outputs-elasticsearch)
 - [IPython](https://ipython.org/)
 - [Jupyter – nbconvert](https://nbconvert.readthedocs.io/)
 - [Matplotlib](https://matplotlib.org/)
@@ -89,3 +119,4 @@ Codex (OpenAI) pomohl rozebrat zadání, vytvořit notebook, ověřit výsledky 
 - [Open-Meteo – Historical Weather API](https://open-meteo.com/en/docs/historical-weather-api)
 - [pandas](https://pandas.pydata.org/)
 - [Python – zoneinfo](https://docs.python.org/3/library/zoneinfo.html)
+- [Rancher Desktop – rdctl](https://docs.rancherdesktop.io/references/rdctl-command-reference/)

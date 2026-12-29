@@ -1,0 +1,3 @@
+- pipeline.id: readiness
+  pipeline.workers: 1
+  path.config: /usr/share/logstash/pipeline/readiness.conf
