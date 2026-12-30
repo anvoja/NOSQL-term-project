@@ -1,11 +1,12 @@
 # Infrastruktura Elastic Stacku
 
-Lokální Compose projekt tvoří jeden Elasticsearch, jedna Kibana, jeden Logstash a jednorázové služby `preprocess`, `setup`, `plan` a `verify`. Elastic Stack používá jednotný tag **9.6.0** z registru Elastic. Řada 9.6 byla aktuální při ověření 29. 12. 2026 a vyhovuje pravidlu aktuální minor verze řady 9 i minimu 9.2 ze zadání. `setup` znovu používá obraz Kibany kvůli přiloženému Node.js. Zbývající jednorázové služby používají standardní knihovnu Pythonu 3.14.4. Tag s otiskem obrazu připíná i přibalenou databázi časových pásem. Projekt má vlastní síť a volumes nezávislé na první části. [Kompatibilita verzí Elastic](https://www.elastic.co/docs/deploy-manage/deploy/self-managed/installing-elasticsearch), [Python – oficiální obraz](https://hub.docker.com/_/python).
+Lokální Compose projekt tvoří jeden Elasticsearch, jedna Kibana, jeden Logstash a jednorázové služby `preprocess`, `setup`, `plan`, `verify` a `dashboard-init`. Elastic Stack používá jednotný tag **9.6.0** z registru Elastic. Řada 9.6 byla aktuální při ověření 29. 12. 2026 a vyhovuje pravidlu aktuální minor verze řady 9 i minimu 9.2 ze zadání. `setup` a `dashboard-init` znovu používají obraz Kibany kvůli přiloženému Node.js. Zbývající jednorázové služby používají standardní knihovnu Pythonu 3.14.4. Tag s otiskem obrazu připíná i přibalenou databázi časových pásem. Projekt má vlastní síť a volumes nezávislé na první části. [Kompatibilita verzí Elastic](https://www.elastic.co/docs/deploy-manage/deploy/self-managed/installing-elasticsearch), [Python – oficiální obraz](https://hub.docker.com/_/python).
 
 ```mermaid
 flowchart LR
     Host["Prohlížeč a klient na hostiteli"]
     Raw["Šest původních CSV"]
+    Export["Export dashboardu NDJSON"]
     Normalized[("normalized-data")]
     Pending[("pending-data")]
     subgraph ELK["Vlastní síť Compose"]
@@ -16,18 +17,22 @@ flowchart LR
         Kibana["Kibana"]
         LS["Logstash · sedm pipeline"]
         Verify["verify · ověření obsahu"]
+        DashboardInit["dashboard-init · nastavení prostoru a kontrola objektů"]
         ES -->|"zdravý uzel"| Setup
         Setup -->|"úspěšné dokončení"| Plan
         Prep -->|"úspěšné dokončení"| Plan
         Plan -->|"úspěšné dokončení"| LS
         LS -->|"zdravé pipeline"| Verify
         Verify -->|"úspěšný import"| Kibana
+        Kibana -->|"status available"| DashboardInit
+        DashboardInit -. "Saved Objects API" .-> Kibana
         Kibana -->|"kibana_system"| ES
         LS -->|"pouze create"| ES
         Plan -->|"čtení uložených dat"| ES
         Verify -->|"čtení uložených dat"| ES
     end
     Raw -->|"jen pro čtení"| Prep
+    Export -->|"jen pro čtení"| DashboardInit
     Prep --> Normalized
     Normalized --> Plan
     Plan --> Pending
@@ -48,6 +53,7 @@ flowchart LR
 3. `preprocess` může běžet souběžně se startem Elasticsearch. Publikuje sedm normalizovaných CSV a manifest s otisky. Při shodě otisku zachová existující soubor.
 4. `plan` čeká na úspěch `setup` i `preprocess`. Porovná všechna uložená ID a jejich `_source` s očekávanými dokumenty. Pokud najde konfliktní obsah, zastaví automatický import. Po úspěchu zveřejní dávku pouze s chybějícími řádky. Logstash čeká na úspěšný plán. Jeho healthcheck vyžaduje zelený `/_health_report` a přítomnost všech sedmi pipeline.
 5. `verify` čeká na zdravý Logstash a sleduje zpracování naplánovaných řádků. Po obnovení viditelnosti indexů samostatně porovná každý uložený dokument s normalizovanými daty a ověří účinné šablony, typy, součty a shardy. Zapíše JSON výsledek a po úspěchu odstraní dočasné CSV dané dávky. Kibana při startu čeká na úspěšné ověření. Její `/api/status` musí hlásit `available`. Čekání na výstup Logstashe má výchozí limit 900 s. Jednotlivé HTTP požadavky mají vlastní limit.
+6. `dashboard-init` čeká na zdravou Kibanu a ověří, že projektový export obsahuje jeden dashboard, osm panelů Lens a dva datové pohledy se správnými odkazy. Založí vyhrazený prostor `energy-project`, nastaví v něm časové pásmo a porovná uložené objekty s NDJSON. Při shodě import přeskočí. Po případném importu ověří každou položku i převázání závislostí a vypíše skutečnou URL dashboardu. [Provozní návod](../2%20-%20Elastic%20Stack/results/HOWTO.md#automatické-nasazení).
 
 Healthchecky jsou opakované sondy s intervalem 8 s, limitem jednotlivé sondy 6 s a postupně posuzovanými chybami po počáteční toleranci 60 s u Elasticsearch a 75 s u Kibany a Logstashe. Po toleranci může následovat až 20 neúspěšných sond. Připravenost potvrzuje odpověď služby. [Docker – pořadí při spuštění](https://docs.docker.com/compose/how-tos/startup-order/), [Kibana – stav](https://www.elastic.co/docs/api/kibana/operation/operation-get-status), [Logstash – stav](https://www.elastic.co/docs/api/doc/logstash/operation/operation-healthreport).
 
@@ -55,7 +61,7 @@ Healthchecky jsou opakované sondy s intervalem 8 s, limitem jednotlivé sondy 6
 
 | Účet | Použití |
 | --- | --- |
-| `elastic` | Bootstrap, konfigurace zabezpečení a indexů, kontrola obsahu, lokální administrace |
+| `elastic` | Bootstrap, konfigurace zabezpečení a indexů, kontrola obsahu, založení prostoru a správa jeho Saved Objects, lokální administrace |
 | `kibana_system` | Servisní spojení Kibany s Elasticsearch |
 | `energy_logstash` | Výstupní plugin Logstashe s vlastní rolí `energy_logstash_writer` |
 
@@ -73,6 +79,14 @@ Přihlašovací údaje jsou v řádně ignorovaném `.env`. `.env.example` obsah
 | `verification-data` | `/verification`, aktuální `import-plan.json` a poslední `import-check.json` bez přihlašovacích údajů |
 
 Konfigurace a skripty se připojují pouze pro čtení. Běžné zastavení nebo znovuvytvoření kontejnerů může použít stejná volumes. [Docker – named volumes](https://docs.docker.com/engine/storage/volumes/).
+
+Jednorázová služba dashboardu používá stejné heslo správce z `.env` jako dosavadní setup, protože vytváří prostor a spravuje jeho objekty a pokročilá nastavení. Operace zápisu směřují do vyhrazeného prostoru, jehož popis při existenci služba ověřuje. Log uvádí stav, kódy HTTP a identifikátory objektů. Role Logstashe a způsob zápisu aplikačních dat se nemění.
+
+## Nastavení času a opakování importu dashboardu
+
+Kibana poskytuje vlastní objekt pokročilých nastavení typu `config`. Při prvním přístupu do prostoru jej vytvoří sama. Vyhledávací index může změnu ukázat s prodlevou, proto má inicializace desetisekundový limit pro opakování kontrol jeho viditelnosti přes exportní API. Služba zachová ostatní atributy objektu i migrační metadata a při změně ho uloží přes Saved Objects API. Zápis nastaví `dateFormat:tz` na `Europe/Berlin` pro prostor `energy-project`. Měsíční grafy proto používají německý občanský čas bez ohledu na pásmo prohlížeče. Klíče dokumentů zůstávají UTC. Původní meteorologické časové značky s pevným posunem UTC+1 se interpretují při předzpracování. [Elastic – pokročilá nastavení](https://www.elastic.co/docs/reference/kibana/advanced-settings), [Elastic – nastavení UI](https://www.elastic.co/docs/extend/kibana/tutorials/ui-settings), [datový model](elk-data-model.md).
+
+Před opakováním služba načte obsah objektů z Kibany. Ke zdrojovým identifikátorům přiřadí skutečné cíle přes `originId` nebo shodné ID. Porovnává celé atributy a všechny reference po překladu na cílová ID. Tím rozezná chybějící objekt, změněný export i ruční odchylku. Pokud je třeba importovat, Kibana obdrží původní NDJSON a případně přepíše projektové objekty se stejnou identitou. Opětovný export ověří shodu včetně vazeb. SHA-256 je součástí logu pro identifikaci verze souboru. Podmínkou přeskočení je aktuální shoda uložených objektů. [Elastic – import](https://www.elastic.co/docs/api/kibana/operation/operation-post-saved-objects-import), [Elastic – export](https://www.elastic.co/docs/api/kibana/operation/operation-post-saved-objects-export), [Elastic – identita uložených objektů](https://www.elastic.co/docs/explore-analyze/find-and-organize/saved-objects).
 
 ## Oprávnění výstupu Logstashe
 
@@ -100,7 +114,7 @@ Deterministické ID a akce `create` chrání uložený obsah i při souběhu. Po
 | Elasticsearch | 4 GiB | JVM `Xms=Xmx=2g` |
 | Kibana | 1,5 GiB | Node.js old space 1 024 MiB |
 | Logstash | 2 GiB | JVM `Xms=Xmx=1g` |
-| setup | 192 MiB | Krátký proces Node.js |
+| setup, dashboard-init | 192 MiB pro každou službu | Krátký proces Node.js |
 | preprocess | 512 MiB | Python |
 | plan, verify | 768 MiB pro každou službu | Python |
 

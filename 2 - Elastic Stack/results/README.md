@@ -35,8 +35,14 @@ Uložené období pokrývá oba zdrojové roky od 1. ledna 2023 do 31. prosince 
 
 **V8 – Počasí.** Každý řádek shrnuje 17 544 hodin u jednoho bodu. Nejvyšší hodinové maximum má Frankfurt nad Mohanem s 34,9 °C. Hamburk má mezi vybranými body nejvyšší průměrnou rychlost větru ve 100 m (23,5 km/h po zaokrouhlení) a průměrnou oblačnost (71,8 %). Údaje reprezentují šest vybraných lokalit. [Open-Meteo](https://open-meteo.com/en/docs/historical-weather-api).
 
-## Ověření a artefakty
+## Ověření vizualizací v etapě A
 
 Dashboard jsme po importu skutečně otevřeli v Microsoft Edge 159.0.4402.78 nad Kibanou 9.6.0. V plném období i po změně na jedinou hodinu prošlo všech osm požadavků Lens. Při výběru 1. května 2024 od 13:00 do 13:59:59.999 v místním čase zbývá jedna energetická hodina a po jednom měření v každé ze šesti lokalit. Pokrytí se změnilo na 133,02 %, maximální zátěž na 41 513,25 MWh a například v Berlíně se průměr i maximum teploty rovnaly 23,7 °C. Agregace z obou výběrů byly porovnány s nezávislým výpočtem ze všech šesti původních CSV a s dříve ověřenými výsledky Q1, Q4 a Q5.
 
-[Export dashboardu a závislostí (NDJSON)](energy-dashboard.ndjson) · [Číselný protokol ověření](dashboard-verification.json) · [Tvorba, nastavení a import](HOWTO.md).
+[Export dashboardu a závislostí (NDJSON)](energy-dashboard.ndjson) · [Číselný protokol etapy A](dashboard-verification.json) · [Tvorba, automatické nasazení a údržba](HOWTO.md).
+
+## Ověření automatického nasazení v etapě B
+
+Po čistém startu vznikl prostor `energy-project` s jedním dashboardem, osmi vizualizacemi Lens a dvěma datovými pohledy. Rozhraní Kibany ověřilo uložený rozsah a 16 vazeb mezi objekty. Samostatný dotaz do Elasticsearch v tomto rozsahu napočítal 17 544 energetických hodin a 105 264 meteorologických pozorování ve 24 měsících.
+
+V Microsoft Edge 159.0.4402.78 s pásmem `America/Los_Angeles` prošlo osm požadavků Lens pro celý rozsah a dalších osm po přepnutí na zkušební hodinu. Skutečné požadavky měsíčních grafů používaly kalendářní interval `1M` v pásmu `Europe/Berlin`. Plný rozsah znovu vykreslil 168 buněk heatmapy, 54,96 % obnovitelného pokrytí a špičku 75 508,25 MWh. Zkušební hodina vrátila 133,02 % a 41 513,25 MWh. [Snímek automaticky nasazeného dashboardu](dashboard-images/deployment.png), [běhový protokol etapy B](dashboard-deployment-verification.json), [měření startu](../HOWTO.md#ověření-automatického-nasazení-dashboardu).

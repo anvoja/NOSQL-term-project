@@ -2,6 +2,8 @@
 
 > V první části běží zabezpečený cluster MongoDB s automatickým importem tří syntetických datových sad o výrobě prefabrikátů. Dokumentace obsahuje 15 ověřených příkladů a zkoušku perzistence po znovuvytvoření kontejnerů. [Popis první části](1%20-%20NoSQL%20technologie/README.md).
 
+> Druhá část používá Elastic Stack k analýze německé elektroenergetiky a počasí v letech 2023–2024. Compose automaticky připraví data a nasadí dashboard s osmi vizualizacemi Lens. [Popis druhé části](2%20-%20Elastic%20Stack/README.md), [postup spuštění](2%20-%20Elastic%20Stack/HOWTO.md), [dashboard a jeho výsledky](2%20-%20Elastic%20Stack/results/README.md).
+
 ## Identifikace práce
 
 Jméno a příjmení:

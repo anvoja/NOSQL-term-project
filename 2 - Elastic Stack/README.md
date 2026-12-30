@@ -70,12 +70,13 @@ Používáme oficiální obrazy Elasticsearch, Kibany a Logstashe v jednotné ve
 | `preprocess` · `python` | SHA-256, převod časů, kontrola vazeb, agregace a spojení | Jednorázový proces |
 | `plan` · `python` | Porovnání dokumentů před importem a příprava chybějících řádků | Jednorázový proces |
 | `verify` · `python` | Úplná kontrola obsahu Elasticsearch, šablon, shardů a chyb | Jednorázový proces |
+| `dashboard-init` · `kibana/kibana` | Nastavení času projektového prostoru, import a kontrola uložených objektů | Klient Kibany uvnitř projektové sítě |
 
 Compose vytváří vlastní bridge síť a používá DNS jména služeb. Elasticsearch, Kibana a Logstash mají vlastní pojmenovaná volumes. Sedm normalizovaných CSV a jejich manifest zůstávají v `normalized-data`. Logstash čte změnovou dávku z `pending-data`. Výsledky předběžné a závěrečné kontroly `import-plan.json` a `import-check.json` jsou ve `verification-data`. Aplikační vstupy a konfigurace jsou připojeny pro čtení.
 
 V `.env` určuje `STACK_VERSION` tagy Elastic Stacku a `PYTHON_VERSION` tag a otisk pomocného obrazu. Python používá standardní knihovnu a časové zóny dodané přesným obrazem. Porty, účty, haldy a kontejnerové limity lze nastavit podle `.env.example`. Elasticsearch má výchozí haldu 2 GiB a limit 4 GiB, Logstash haldu 1 GiB a limit 2 GiB a Kibana limit 1,5 GiB.
 
-Proměnné s koncovkou `_HOST_DIR` nastavují hostitelské cesty k CSV, skriptům a konfiguraci. Výchozí hodnoty směřují do struktury repozitáře. Cesty uvnitř kontejnerů jsou součástí rozhraní mezi skripty a pipeline. [Přehled proměnných a cest](HOWTO.md#konfigurovatelné-cesty).
+Proměnné s koncovkou `_HOST_DIR` nastavují hostitelské cesty k CSV, skriptům a konfiguraci. `DASHBOARD_EXPORT_HOST_FILE` nastavuje cestu k souboru NDJSON. Výchozí hodnoty směřují do struktury repozitáře. Cesty uvnitř kontejnerů jsou součástí rozhraní mezi skripty a pipeline. [Přehled proměnných a cest](HOWTO.md#konfigurovatelné-cesty).
 
 Po připravenosti Elasticsearch služba `setup` ověří účty a účinná mapování. Služba `plan` čeká na úspěch setupu i předzpracování. Před zápisem porovná existující dokumenty podle ID a všech hodnot `_source`. Logstash dostane pouze chybějící řádky. Pokud stejnému ID odpovídá jiný obsah, plánování skončí s chybou a uvede index, ID a rozdíl. Služba `verify` po importu nezávisle znovu čte a kontroluje kompletní data. Kibana čeká na její úspěch. [Pořadí startu a bezpečnostní nastavení](../docs/elk-architecture.md).
 
@@ -123,7 +124,7 @@ Nejvyšší hodinová zátěž vzrostla z 73 747,50 MWh v roce 2023 na 75 508,25
 
 Dashboard **Německá elektroenergetika 2023–2024** v Kibaně 9.6.0 obsahuje osm typů vizualizací Lens. Kombinuje výrobu a zátěž z `energy-hourly` s porovnáním šesti meteorologických lokalit z `energy-weather`. Uložený časový rozsah zahrnuje všech 17 544 zdrojových energetických hodin a 105 264 meteorologických pozorování.
 
-V etapě A byl export znovu importován do prázdného prostoru a otevřen v prohlížeči. Pro nasazení do nové instance je aktuálně dostupný ruční import. Automatické spuštění importu v Compose je součástí etapy B. [Dashboard, snímky a interpretace](results/README.md), [tvorba a ruční import](results/HOWTO.md), [export NDJSON](results/energy-dashboard.ndjson), [výsledky ověření](results/dashboard-verification.json).
+Po `Copy-Item .env.example .env` a `docker compose up -d` zpřístupní `dashboard-init` ověřený dashboard v prostoru `energy-project` v pásmu `Europe/Berlin`. Při shodě uložených objektů import přeskočí. Přímý odkaz vychází ze skutečného cílového ID a z nastaveného portu. Je v poli `dashboardUrl` ve výstupu `docker compose logs --tail 10 dashboard-init`. [Postup startu](HOWTO.md#postup-nasazení), [dashboard, snímky a interpretace](results/README.md), [tvorba a údržba](results/HOWTO.md), [export NDJSON](results/energy-dashboard.ndjson).
 
 ## Závěr
 
@@ -142,6 +143,8 @@ Při kontrole souladu jsem Codex využila k porovnání implementace s původní
 V analytické etapě jsem Codex využila k formulaci dotazů, přípravě ověřovače a dokumentaci skutečných výsledků. První běh ověřovače odhalil chybný předpoklad o hloubce cesty při připojení skriptů do kontejneru. Výchozí cesty byly upraveny a všech sedm odpovědí následně prošlo nezávislou kontrolou proti zdrojovým CSV.
 
 Při tvorbě dashboardu jsem Codex využila k návrhu konfigurace Lens, ověření podporovaných rozhraní, automatizaci skutečného prohlížeče, porovnání agregací s CSV a dokumentaci exportu. Podle odpovědí Kibany se upřesnily hodnoty schématu pro velikost legendy prstencového grafu a paletu heatmapy. První vykreslení vedlo ke změně ukazatele pokrytí na vodorovnou stupnici s plně viditelnou mezí. Zkouška importu do jiného prostoru na stejné instanci ukázala, že Kibana přiděluje cílové identifikátory a při opakovaném importu je zachová.
+
+Při automatizaci nasazení jsem Codex využila k ověření rozhraní Kibany, implementaci služby `dashboard-init`, přípravě izolovaných testů a porovnání požadavků prohlížeče s historickými výsledky. Instalovaná Kibana nepovolila přímou cestu `/api/kibana/settings`. Praktická zkouška ověřila export a import objektu `config` samostatného prostoru. Při zkoušce remapování se objekt objevil v exportním API s prodlevou, proto inicializace ověřuje jeho dostupnost opakovaně s časovým limitem. První ověřovací dotaz na počet hodin vyžadoval explicitní formát hranic časového filtru podle jejich přesnosti.
 
 ## Zdroje a nástroje
 
@@ -163,14 +166,19 @@ Při tvorbě dashboardu jsem Codex využila k návrhu konfigurace Lens, ověřen
 - [Elastic – Elasticsearch 9.6.0 v registru](https://www.docker.elastic.co/r/elasticsearch/elasticsearch:9.6.0)
 - [Elastic – ES|QL REST API](https://www.elastic.co/docs/reference/query-languages/esql/esql-rest)
 - [Elastic – export uložených objektů](https://www.elastic.co/docs/api/kibana/operation/operation-post-saved-objects-export)
+- [Elastic – import uložených objektů](https://www.elastic.co/docs/api/kibana/operation/operation-post-saved-objects-import)
 - [Elastic – Kibana 9.6.0 v registru](https://www.docker.elastic.co/r/kibana/kibana:9.6.0)
 - [Elastic – kompatibilita verzí](https://www.elastic.co/docs/deploy-manage/deploy/self-managed/installing-elasticsearch)
 - [Elastic – Lens](https://www.elastic.co/docs/explore-analyze/visualize/lens)
 - [Elastic – Logstash 9.6.0](https://www.elastic.co/downloads/logstash)
 - [Elastic – Logstash CSV filtr](https://www.elastic.co/docs/reference/logstash/plugins/plugins-filters-csv)
 - [Elastic – Logstash souborový vstup](https://www.elastic.co/docs/reference/logstash/plugins/plugins-inputs-file)
+- [Elastic – nastavení rozhraní Kibany](https://www.elastic.co/docs/extend/kibana/tutorials/ui-settings)
 - [Elastic – oprávnění](https://www.elastic.co/docs/reference/elasticsearch/security-privileges)
+- [Elastic – pokročilá nastavení Kibany](https://www.elastic.co/docs/reference/kibana/advanced-settings)
 - [Elastic – simulace indexové šablony](https://www.elastic.co/docs/api/elasticsearch/operation/operation-indices-simulate-index-template)
+- [Elastic – správa uložených objektů a identita](https://www.elastic.co/docs/explore-analyze/find-and-organize/saved-objects)
+- [Elastic – vytvoření prostoru](https://www.elastic.co/docs/api/kibana/operation/operation-post-spaces-space)
 - [Elastic – výstupní plugin Logstashe](https://www.elastic.co/docs/reference/logstash/plugins/plugins-outputs-elasticsearch)
 - [Elastic – wildcard dotaz](https://www.elastic.co/docs/reference/query-languages/query-dsl/query-dsl-wildcard-query)
 - [IPython](https://ipython.org/)

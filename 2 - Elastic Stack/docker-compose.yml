@@ -64,7 +64,8 @@ services:
       LOGSTASH_PASSWORD: "${LOGSTASH_PASSWORD:?Set LOGSTASH_PASSWORD in .env}"
     mem_limit: "${SETUP_MEMORY:-192m}"
     volumes:
-      - type: bind
+      - &setup-scripts
+        type: bind
         source: "${SETUP_HOST_DIR:-./elk/setup}"
         target: /setup
         read_only: true
@@ -123,6 +124,24 @@ services:
       timeout: 6s
       start_period: 75s
       retries: 20
+
+  dashboard-init:
+    image: "docker.elastic.co/kibana/kibana:${STACK_VERSION:?Copy .env.example to .env}"
+    entrypoint: ["/usr/share/kibana/node/default/bin/node", "/setup/dashboard.mjs"]
+    environment:
+      ELASTIC_PASSWORD: "${ELASTIC_PASSWORD:?Set ELASTIC_PASSWORD in .env}"
+      KIBANA_PORT: "${KIBANA_PORT:-5601}"
+    mem_limit: "${SETUP_MEMORY:-192m}"
+    volumes:
+      - *setup-scripts
+      - type: bind
+        source: "${DASHBOARD_EXPORT_HOST_FILE:-./results/energy-dashboard.ndjson}"
+        target: /dashboard/energy-dashboard.ndjson
+        read_only: true
+        bind: {create_host_path: false}
+    depends_on:
+      kibana:
+        condition: service_healthy
 
   logstash:
     image: "docker.elastic.co/logstash/logstash:${STACK_VERSION:?Copy .env.example to .env}"

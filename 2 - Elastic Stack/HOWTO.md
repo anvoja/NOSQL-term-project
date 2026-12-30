@@ -9,9 +9,14 @@ Copy-Item .env.example .env
 docker compose up -d
 ```
 
-Příkaz automaticky připraví vstupy, zřídí účty a indexy, dokončí import a spustí jeho ověření. Kibanu Compose spustí po úspěšném ověření. Úspěšný návrat `up -d` znamená, že služba `verify` skončila s kódem 0. Stav Kibany může krátce poté ještě přecházet na `healthy`. Stav zobrazí `docker compose ps -a`. Při ověřování startu v automatizaci lze použít `docker compose up -d --wait`.
+Příkaz automaticky připraví vstupy, zřídí účty a indexy, importuje a ověří data. Po ověření spustí Kibanu. Jakmile je Kibana `healthy`, Compose spustí `dashboard-init`. Tato služba nastaví pásmo `Europe/Berlin` v projektovém prostoru, nasadí dashboard se všemi závislostmi a ověří uložené objekty. Úspěšný návrat `up -d` potvrzuje spuštění jednorázové služby. Dokončení potvrzuje její stav `Exited (0)` a zpráva `status: ready` v logu.
 
-Kibana je na [http://127.0.0.1:5601](http://127.0.0.1:5601). K přihlášení do rozhraní použijte účet `elastic` a jeho hodnotu z vlastního `.env`. Účet `kibana_system` slouží pro spojení procesu Kibany s Elasticsearch. Výchozí Elasticsearch API je na [http://127.0.0.1:9200](http://127.0.0.1:9200). Porty lze nastavit v `.env`.
+```powershell
+docker compose ps -a
+docker compose logs --tail 10 dashboard-init
+```
+
+K přihlášení do Kibany použijte účet `elastic` a jeho hodnotu z vlastního `.env`. Přesný odkaz poskytuje pole `dashboardUrl` z logu `dashboard-init`. Na čisté instanci s výchozím portem lze otevřít [Německou elektroenergetiku 2023–2024](http://127.0.0.1:5601/s/energy-project/app/dashboards#/view/de-energy-2023-2024). Účet `kibana_system` slouží pro spojení Kibany s Elasticsearch. Výchozí Elasticsearch API je na [http://127.0.0.1:9200](http://127.0.0.1:9200). Porty lze nastavit v `.env`.
 
 Při běžném dalším spuštění použijte stejný soubor `.env` a `docker compose up -d`. Hodnota `ELASTIC_PASSWORD` musí souhlasit s účtem v již uloženém clusteru. Pokud nesouhlasí, ověřte přihlášení s dosavadním správcovským heslem a nakonfigurujte stejnou hodnotu pro test připravenosti. [Zabezpečení a volumes](../docs/elk-architecture.md#účty-síť-a-úložiště).
 
@@ -28,13 +33,14 @@ Výchozí hodnoty v `.env.example` odpovídají složkám projektu. Relativní c
 | `LOGSTASH_PIPELINE_HOST_DIR` | `./elk/logstash/pipeline` | `/usr/share/logstash/pipeline` |
 | `LOGSTASH_SCRIPT_HOST_DIR` | `./elk/logstash/bin` | `/ingest-bin` |
 | `LOGSTASH_TEMPLATE_HOST_DIR` | `./elk/logstash/template` | `/templates` |
+| `DASHBOARD_EXPORT_HOST_FILE` | `./results/energy-dashboard.ndjson` | `/dashboard/energy-dashboard.ndjson` |
 
 Přípojné body jsou pevnou součástí rozhraní mezi kontejnery a skripty. Všechna tato připojení slouží pouze ke čtení a chybějící hostitelská cesta zastaví spuštění příslušného kontejneru. [Docker Compose – proměnné a interpolace](https://docs.docker.com/compose/how-tos/environment-variables/variable-interpolation/).
 
 ## Požadavky
 
 - Docker Engine s Linux kontejnery a Docker Compose v2 nebo novější s podporou podmíněných závislostí.
-- Cílová platforma x86_64 s 16 GB RAM. Výchozí součet limitů trvalých kontejnerů je 7,5 GiB. Jednorázové limity jsou 192 MiB pro `setup`, 512 MiB pro `preprocess` a 768 MiB pro každou ze služeb `plan` a `verify`. Haldy jsou 2 GiB pro Elasticsearch a 1 GiB pro Logstash.
+- Cílová platforma x86_64 s 16 GB RAM. Výchozí součet limitů trvalých kontejnerů je 7,5 GiB. Jednorázové limity jsou 192 MiB pro každou ze služeb `setup` a `dashboard-init`, 512 MiB pro `preprocess` a 768 MiB pro každou ze služeb `plan` a `verify`. Haldy jsou 2 GiB pro Elasticsearch a 1 GiB pro Logstash.
 - Registry Elastic a Docker Hub jsou potřeba při prvním stažení obrazů. Další běh používá původních šest CSV, lokální obrazy a síť Compose. Python používá standardní knihovnu a přibalená pravidla časových pásem. [Paměť a konfigurace](../docs/elk-architecture.md#navržené-prostředky).
 - Izolovaný test proběhl na Windows s Rancher Desktop a Docker Engine 29.9.2 na Linuxu x86_64 ve WSL 2. Docker Compose měl verzi 5.7.0. Windows hlásil 31,69 GiB RAM a Docker Engine měl k dispozici 15,47 GiB. Běh na fyzickém 16GB hostiteli je stále potřeba ověřit.
 
@@ -49,13 +55,39 @@ Přípojné body jsou pevnou součástí rozhraní mezi kontejnery a skripty. V�
 
 Stažení a připravenost služeb byly měřeny odděleně. Jejich orientační součet je 194,80 s pro postup, kdy se nejprve stáhnou obrazy a pak se čeká na čistý start. Samotné Compose může obrazy stahovat souběžně. [Podklady měření](results/infrastructure-check.json).
 
+## Ověření automatického nasazení dashboardu
+
+Etapa B byla měřena 30. 12. 2026 v oddělených Compose projektech s připravenými obrazy. Finální čistý start a zkouška v prohlížeči proběhly v `energy-dashboard-stage-b-final-v2` s novými volumes. Série opakování, obnovy a chybných vstupů proběhla v `energy-dashboard-stage-b-final`. Čas do připravenosti se měřil od spuštění `docker compose up -d` do zjištění, že `dashboard-init` úspěšně skončil. Ověření v prohlížeči následovalo samostatně.
+
+| Zkouška | Návrat Compose | Konec `dashboard-init` | Výsledek importu |
+| --- | ---: | ---: | --- |
+| Finální čistý start z prázdných volumes | 109,62 s | 114,15 s | 11 objektů |
+| Opakování finálního nasazení | 25,23 s | 25,87 s | 0 importovaných objektů |
+| Opakovaný start s hotovým dashboardem | 22,90 s | 23,75 s | 0 importovaných objektů |
+| Znovuvytvoření všech osmi kontejnerů se zachovanými šesti volumes | 95,17 s | 95,93 s | 0 importovaných objektů |
+| Obnova smazaného dashboardu v testovacím prostoru | 22,26 s | 24,25 s | 11 objektů bez duplicit |
+| Soubor s neplatným NDJSON | 24,31 s | 24,93 s | Kód 1, uložené objekty beze změny |
+| Změněný popis v dočasném exportu | 21,08 s | 23,49 s | 11 objektů, stejná cílová ID |
+| Návrat k původnímu exportu | 22,23 s | 24,05 s | 11 objektů, stejná cílová ID |
+| Ruční odchylka v jednom testovacím panelu | 21,87 s | 23,76 s | 11 objektů, obnoven stav z exportu |
+
+Při zkoušce neplatného souboru se Compose úspěšně vrátil, protože kontejner spustil. Chybu oznámil až kód ukončení `dashboard-init`. Při nezměněném opakování a znovuvytvoření zůstaly stejné i verze uložených objektů.
+
+V dalším izolovaném projektu už zdrojová ID využíval prostor z etapy A. Kibana při automatickém importu přiřadila všech 11 nových cílových ID. Opakování použilo stejná cílová ID a přeskočilo import. Výstupní odkaz obsahoval cílové ID dashboardu i ve zkoušce nastavený port 15631. Původní prostor z etapy A zůstal shodný podle kontrolního exportu před zkouškou a po ní.
+
+Bezprostředně po finálním čistém nasazení ukázal `docker stats` 3,068 GiB u Elasticsearch, 1,159 GiB u Kibany a 1,456 GiB u Logstashe. Limitům odpovídají 4 GiB, 1,5 GiB a 2 GiB. Jde o jednorázový odečet běžících služeb. Při opakovaném startu a výměně kontejnerů byly nejvyšší zachycené hodnoty 3 355,65 MiB u Elasticsearch, 1 233,92 MiB u Kibany a 1 448,96 MiB u Logstashe. Vzorkování může minout krátké špičky. Kódy ukončení, restarty, stav `OOMKilled` a podrobnosti zkoušek obsahuje strojový protokol. [Běhový protokol etapy B](results/dashboard-deployment-verification.json).
+
+Samostatné zopakování jednorázových služeb nad připraveným projektem zaznamenalo pomocí cgroup maximum 39,85 MiB pro `setup` a 40,60 MiB pro `dashboard-init` při přeskočení importu. Obě skončily s kódem 0. Tato měření patří pouze k opakování nad hotovou konfigurací.
+
+Prohlížeč Edge byl nastaven na `America/Los_Angeles`. Všech osm panelů se vykreslilo a měsíční grafy požadovaly `Europe/Berlin`. Plný výběr obsahoval 17 544 energetických hodin a 105 264 meteorologických pozorování ve 24 měsících. [Snímek a výsledky](results/README.md#ověření-automatického-nasazení-v-etapě-b).
+
 ## Kontrolní seznam
 
 Příkazy používají výchozí porty. `curl.exe` je název klienta pro Windows. V Bash použijte `curl` a u přesměrování do prázdného zařízení použijte `/dev/null` místo `NUL`. Přepínač `--user` s pouhým jménem vyvolá výzvu k zadání hesla.
 
 | Kontrola | Příkaz | Očekávaný výsledek |
 | --- | --- | --- |
-| Služby | `docker compose ps -a` | Elasticsearch, Kibana a Logstash jsou `healthy`. `preprocess`, `setup`, `plan` a `verify` skončily s kódem 0. |
+| Služby | `docker compose ps -a` | Elasticsearch, Kibana a Logstash jsou `healthy`. `preprocess`, `setup`, `plan`, `verify` a `dashboard-init` skončily s kódem 0. |
 | Anonymní požadavek na Elasticsearch | `curl.exe --silent --output NUL --write-out "%{http_code}" http://127.0.0.1:9200/` | HTTP 401 |
 | Správce a cluster | `curl.exe --fail --user elastic http://127.0.0.1:9200/_cluster/health` | Jeden uzel, všechny primární shardy přidělené. Aktuálně `yellow` kvůli replikám systémových indexů. |
 | Kibana | `curl.exe --fail --user elastic http://127.0.0.1:5601/api/status` | `status.overall.level` i Elasticsearch mají hodnotu `available` |
@@ -64,9 +96,10 @@ Příkazy používají výchozí porty. `curl.exe` je název klienta pro Windows
 | Omezení účtu | `curl.exe --user energy_logstash http://127.0.0.1:9200/energy-hourly/_search` | HTTP 403 při autentizaci účtem Logstashe |
 | Uložené indexy | `curl.exe --fail --user elastic "http://127.0.0.1:9200/_cat/indices?v"` | Pět zelených aplikačních indexů plus systémové indexy |
 | Výsledek importu | `docker compose logs --tail 15 verify` | Stav `passed` a počty ověřených dokumentů v každém indexu |
+| Dashboard | `docker compose logs --tail 10 dashboard-init` | `status: ready`, `action: imported` nebo `skipped`, počty 1 dashboard, 8 Lens a 2 datové pohledy, URL a pásmo `Europe/Berlin`. |
 | Paměť | `docker compose stats --no-stream` | Aktuální využití a limity pro běžící služby |
 
-Při čekání na stav použijte `docker compose logs --tail 50 preprocess elasticsearch setup plan logstash verify kibana` a `docker compose ps -a`. U přetrvávající chyby přihlášení ověřte hodnotu v lokálním `.env` vůči existujícímu účtu. Konfiguraci bez výpisu přihlašovacích údajů ověří `docker compose config --quiet`. Strojové výsledky poskytují ukončené kontejnery `plan` a `verify`. Pokud plán zablokoval import, je rozhodující nový `import-plan.json`. `import-check.json` v takovém případě může pocházet z předchozího ověření.
+Při čekání na stav použijte `docker compose logs --tail 50 preprocess elasticsearch setup plan logstash verify kibana dashboard-init` a `docker compose ps -a`. U přetrvávající chyby přihlášení ověřte hodnotu v lokálním `.env` vůči existujícímu účtu. Konfiguraci bez výpisu přihlašovacích údajů ověří `docker compose config --quiet`. Strojové výsledky poskytují ukončené kontejnery `plan` a `verify`. Pokud plán zablokoval import, je rozhodující nový `import-plan.json`. `import-check.json` v takovém případě může pocházet z předchozího ověření. [Obnova a údržba dashboardu](results/HOWTO.md#automatické-nasazení).
 
 ```powershell
 docker compose cp plan:/verification/import-plan.json "$env:TEMP/import-plan.local.json"

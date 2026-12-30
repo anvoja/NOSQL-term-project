@@ -1,0 +1,1588 @@
+{
+  "status": "passed",
+  "test_date": "2026-12-30",
+  "implementation": {
+    "compose": "../docker-compose.yml",
+    "one_shot": "dashboard-init",
+    "elastic_stack_version": "9.6.0",
+    "export": "energy-dashboard.ndjson",
+    "export_sha256": "ef8de7623bee98d743591873f10923078db555e386394d1fd1f80e5b0d61449c"
+  },
+  "environment": {
+    "docker_engine": "29.9.2",
+    "compose": "5.7.0",
+    "engine_os": "linux",
+    "engine_arch": "x86_64",
+    "engine_memory_bytes": 16605442048,
+    "images_cached": true,
+    "runtime": "Rancher Desktop on Windows / WSL 2"
+  },
+  "methodology": {
+    "startup": "Wall time from launching docker compose up -d until polling observes dashboard-init exited. Compose return time is distinct.",
+    "memory_after_init": "Docker stats one-time sample after the initialization container exits.",
+    "sampled_memory": "Highest observed Docker stats sample during repeat/recreation. A sampled high is not a continuous peak.",
+    "one_shot_memory": "Separate cgroup peak reading in one-off runs against an initialized stack.",
+    "verification": "Saved Objects API re-export and Elasticsearch exact count aggregations are separate from Edge DOM and Lens request validation.",
+    "fixtures": "The invalid and modified exports were mounted from separate files in the disposable test directory."
+  },
+  "api_verification": {
+    "clean": {
+      "compose_exit_code": 0,
+      "compose_seconds": 109.622767,
+      "dashboard_init_exit_seconds": 114.1461353,
+      "swap_limit_warning": true,
+      "states": {
+        "preprocess": {
+          "state": "exited",
+          "exit_code": 0,
+          "restart_count": 0,
+          "oom_killed": false,
+          "memory_limit_bytes": 536870912,
+          "health": null
+        },
+        "elasticsearch": {
+          "state": "running",
+          "exit_code": 0,
+          "restart_count": 0,
+          "oom_killed": false,
+          "memory_limit_bytes": 4294967296,
+          "health": "healthy"
+        },
+        "setup": {
+          "state": "exited",
+          "exit_code": 0,
+          "restart_count": 0,
+          "oom_killed": false,
+          "memory_limit_bytes": 201326592,
+          "health": null
+        },
+        "plan": {
+          "state": "exited",
+          "exit_code": 0,
+          "restart_count": 0,
+          "oom_killed": false,
+          "memory_limit_bytes": 805306368,
+          "health": null
+        },
+        "logstash": {
+          "state": "running",
+          "exit_code": 0,
+          "restart_count": 0,
+          "oom_killed": false,
+          "memory_limit_bytes": 2147483648,
+          "health": "healthy"
+        },
+        "verify": {
+          "state": "exited",
+          "exit_code": 0,
+          "restart_count": 0,
+          "oom_killed": false,
+          "memory_limit_bytes": 805306368,
+          "health": null
+        },
+        "kibana": {
+          "state": "running",
+          "exit_code": 0,
+          "restart_count": 0,
+          "oom_killed": false,
+          "memory_limit_bytes": 1610612736,
+          "health": "healthy"
+        },
+        "dashboard-init": {
+          "state": "exited",
+          "exit_code": 0,
+          "restart_count": 0,
+          "oom_killed": false,
+          "memory_limit_bytes": 201326592,
+          "health": null
+        }
+      },
+      "memory_after_init": {
+        "elasticsearch": "3.068GiB / 4GiB",
+        "kibana": "1.159GiB / 1.5GiB",
+        "logstash": "1.456GiB / 2GiB"
+      },
+      "project": "energy-dashboard-stage-b-final-v2",
+      "volumes": [
+        "energy-dashboard-stage-b-final-v2_elasticsearch-data",
+        "energy-dashboard-stage-b-final-v2_kibana-data",
+        "energy-dashboard-stage-b-final-v2_logstash-data",
+        "energy-dashboard-stage-b-final-v2_normalized-data",
+        "energy-dashboard-stage-b-final-v2_pending-data",
+        "energy-dashboard-stage-b-final-v2_verification-data"
+      ],
+      "containers_replaced": [],
+      "initializer": {
+        "status": "ready",
+        "version": "9.6.0",
+        "action": "imported",
+        "imported": 11,
+        "missingBefore": [
+          "index-pattern:de-energy-hourly",
+          "lens:de-energy-v1-renewable-coverage",
+          "lens:de-energy-v2-maximum-load",
+          "lens:de-energy-v3-load-and-production",
+          "lens:de-energy-v4-renewable-production",
+          "lens:de-energy-v5-negative-residual",
+          "lens:de-energy-v6-generation-mix",
+          "lens:de-energy-v7-load-heatmap",
+          "index-pattern:de-energy-weather",
+          "lens:de-energy-v8-local-weather",
+          "dashboard:de-energy-2023-2024"
+        ],
+        "differentBefore": [],
+        "counts": {
+          "dashboard": 1,
+          "lens": 8,
+          "index-pattern": 2
+        },
+        "exportSha256": "ef8de7623bee98d743591873f10923078db555e386394d1fd1f80e5b0d61449c",
+        "timeZone": "Europe/Berlin",
+        "settings": "updated",
+        "timeRange": {
+          "from": "2022-12-31T23:00:00.000Z",
+          "to": "2024-12-31T22:59:59.999Z"
+        },
+        "dashboardId": "de-energy-2023-2024",
+        "dashboardUrl": "http://127.0.0.1:5601/s/energy-project/app/dashboards#/view/de-energy-2023-2024",
+        "destinations": {
+          "index-pattern:de-energy-hourly": "de-energy-hourly",
+          "lens:de-energy-v1-renewable-coverage": "de-energy-v1-renewable-coverage",
+          "lens:de-energy-v2-maximum-load": "de-energy-v2-maximum-load",
+          "lens:de-energy-v3-load-and-production": "de-energy-v3-load-and-production",
+          "lens:de-energy-v4-renewable-production": "de-energy-v4-renewable-production",
+          "lens:de-energy-v5-negative-residual": "de-energy-v5-negative-residual",
+          "lens:de-energy-v6-generation-mix": "de-energy-v6-generation-mix",
+          "lens:de-energy-v7-load-heatmap": "de-energy-v7-load-heatmap",
+          "index-pattern:de-energy-weather": "de-energy-weather",
+          "lens:de-energy-v8-local-weather": "de-energy-v8-local-weather",
+          "dashboard:de-energy-2023-2024": "de-energy-2023-2024"
+        },
+        "durationMs": 2930
+      },
+      "independent_counts": {
+        "dashboard": 1,
+        "lens": 8,
+        "index-pattern": 2,
+        "config": 1
+      },
+      "default_space_timezone": null,
+      "reference_count": 16,
+      "dashboard_application_http_status": 200,
+      "range_index_counts": {
+        "energy-hourly": {
+          "documents": 17544,
+          "months": [
+            {
+              "start": "2023-01-01T00:00:00+01:00",
+              "count": 744
+            },
+            {
+              "start": "2023-02-01T00:00:00+01:00",
+              "count": 672
+            },
+            {
+              "start": "2023-03-01T00:00:00+01:00",
+              "count": 743
+            },
+            {
+              "start": "2023-04-01T00:00:00+02:00",
+              "count": 720
+            },
+            {
+              "start": "2023-05-01T00:00:00+02:00",
+              "count": 744
+            },
+            {
+              "start": "2023-06-01T00:00:00+02:00",
+              "count": 720
+            },
+            {
+              "start": "2023-07-01T00:00:00+02:00",
+              "count": 744
+            },
+            {
+              "start": "2023-08-01T00:00:00+02:00",
+              "count": 744
+            },
+            {
+              "start": "2023-09-01T00:00:00+02:00",
+              "count": 720
+            },
+            {
+              "start": "2023-10-01T00:00:00+02:00",
+              "count": 745
+            },
+            {
+              "start": "2023-11-01T00:00:00+01:00",
+              "count": 720
+            },
+            {
+              "start": "2023-12-01T00:00:00+01:00",
+              "count": 744
+            },
+            {
+              "start": "2024-01-01T00:00:00+01:00",
+              "count": 744
+            },
+            {
+              "start": "2024-02-01T00:00:00+01:00",
+              "count": 696
+            },
+            {
+              "start": "2024-03-01T00:00:00+01:00",
+              "count": 743
+            },
+            {
+              "start": "2024-04-01T00:00:00+02:00",
+              "count": 720
+            },
+            {
+              "start": "2024-05-01T00:00:00+02:00",
+              "count": 744
+            },
+            {
+              "start": "2024-06-01T00:00:00+02:00",
+              "count": 720
+            },
+            {
+              "start": "2024-07-01T00:00:00+02:00",
+              "count": 744
+            },
+            {
+              "start": "2024-08-01T00:00:00+02:00",
+              "count": 744
+            },
+            {
+              "start": "2024-09-01T00:00:00+02:00",
+              "count": 720
+            },
+            {
+              "start": "2024-10-01T00:00:00+02:00",
+              "count": 745
+            },
+            {
+              "start": "2024-11-01T00:00:00+01:00",
+              "count": 720
+            },
+            {
+              "start": "2024-12-01T00:00:00+01:00",
+              "count": 744
+            }
+          ]
+        },
+        "energy-weather": {
+          "documents": 105264,
+          "months": [
+            {
+              "start": "2023-01-01T00:00:00+01:00",
+              "count": 4464
+            },
+            {
+              "start": "2023-02-01T00:00:00+01:00",
+              "count": 4032
+            },
+            {
+              "start": "2023-03-01T00:00:00+01:00",
+              "count": 4458
+            },
+            {
+              "start": "2023-04-01T00:00:00+02:00",
+              "count": 4320
+            },
+            {
+              "start": "2023-05-01T00:00:00+02:00",
+              "count": 4464
+            },
+            {
+              "start": "2023-06-01T00:00:00+02:00",
+              "count": 4320
+            },
+            {
+              "start": "2023-07-01T00:00:00+02:00",
+              "count": 4464
+            },
+            {
+              "start": "2023-08-01T00:00:00+02:00",
+              "count": 4464
+            },
+            {
+              "start": "2023-09-01T00:00:00+02:00",
+              "count": 4320
+            },
+            {
+              "start": "2023-10-01T00:00:00+02:00",
+              "count": 4470
+            },
+            {
+              "start": "2023-11-01T00:00:00+01:00",
+              "count": 4320
+            },
+            {
+              "start": "2023-12-01T00:00:00+01:00",
+              "count": 4464
+            },
+            {
+              "start": "2024-01-01T00:00:00+01:00",
+              "count": 4464
+            },
+            {
+              "start": "2024-02-01T00:00:00+01:00",
+              "count": 4176
+            },
+            {
+              "start": "2024-03-01T00:00:00+01:00",
+              "count": 4458
+            },
+            {
+              "start": "2024-04-01T00:00:00+02:00",
+              "count": 4320
+            },
+            {
+              "start": "2024-05-01T00:00:00+02:00",
+              "count": 4464
+            },
+            {
+              "start": "2024-06-01T00:00:00+02:00",
+              "count": 4320
+            },
+            {
+              "start": "2024-07-01T00:00:00+02:00",
+              "count": 4464
+            },
+            {
+              "start": "2024-08-01T00:00:00+02:00",
+              "count": 4464
+            },
+            {
+              "start": "2024-09-01T00:00:00+02:00",
+              "count": 4320
+            },
+            {
+              "start": "2024-10-01T00:00:00+02:00",
+              "count": 4470
+            },
+            {
+              "start": "2024-11-01T00:00:00+01:00",
+              "count": 4320
+            },
+            {
+              "start": "2024-12-01T00:00:00+01:00",
+              "count": 4464
+            }
+          ]
+        }
+      }
+    },
+    "repeat": {
+      "compose_exit_code": 0,
+      "compose_seconds": 22.897644800000002,
+      "dashboard_init_exit_seconds": 23.748887600000003,
+      "swap_limit_warning": false,
+      "states": {
+        "preprocess": {
+          "state": "exited",
+          "exit_code": 0,
+          "restart_count": 0,
+          "oom_killed": false,
+          "memory_limit_bytes": 536870912,
+          "health": null
+        },
+        "elasticsearch": {
+          "state": "running",
+          "exit_code": 0,
+          "restart_count": 0,
+          "oom_killed": false,
+          "memory_limit_bytes": 4294967296,
+          "health": "healthy"
+        },
+        "setup": {
+          "state": "exited",
+          "exit_code": 0,
+          "restart_count": 0,
+          "oom_killed": false,
+          "memory_limit_bytes": 201326592,
+          "health": null
+        },
+        "plan": {
+          "state": "exited",
+          "exit_code": 0,
+          "restart_count": 0,
+          "oom_killed": false,
+          "memory_limit_bytes": 805306368,
+          "health": null
+        },
+        "logstash": {
+          "state": "running",
+          "exit_code": 0,
+          "restart_count": 0,
+          "oom_killed": false,
+          "memory_limit_bytes": 2147483648,
+          "health": "healthy"
+        },
+        "verify": {
+          "state": "exited",
+          "exit_code": 0,
+          "restart_count": 0,
+          "oom_killed": false,
+          "memory_limit_bytes": 805306368,
+          "health": null
+        },
+        "kibana": {
+          "state": "running",
+          "exit_code": 0,
+          "restart_count": 0,
+          "oom_killed": false,
+          "memory_limit_bytes": 1610612736,
+          "health": "healthy"
+        },
+        "dashboard-init": {
+          "state": "exited",
+          "exit_code": 0,
+          "restart_count": 0,
+          "oom_killed": false,
+          "memory_limit_bytes": 201326592,
+          "health": null
+        }
+      },
+      "memory_after_init": {
+        "elasticsearch": "3.277GiB / 4GiB",
+        "kibana": "1017MiB / 1.5GiB",
+        "logstash": "1.414GiB / 2GiB"
+      },
+      "project": "energy-dashboard-stage-b-final",
+      "volumes": [
+        "energy-dashboard-stage-b-final_elasticsearch-data",
+        "energy-dashboard-stage-b-final_kibana-data",
+        "energy-dashboard-stage-b-final_logstash-data",
+        "energy-dashboard-stage-b-final_normalized-data",
+        "energy-dashboard-stage-b-final_pending-data",
+        "energy-dashboard-stage-b-final_verification-data"
+      ],
+      "containers_replaced": [],
+      "initializer": {
+        "status": "ready",
+        "version": "9.6.0",
+        "action": "skipped",
+        "imported": 0,
+        "missingBefore": [],
+        "differentBefore": [],
+        "counts": {
+          "dashboard": 1,
+          "lens": 8,
+          "index-pattern": 2
+        },
+        "exportSha256": "ef8de7623bee98d743591873f10923078db555e386394d1fd1f80e5b0d61449c",
+        "timeZone": "Europe/Berlin",
+        "settings": "unchanged",
+        "timeRange": {
+          "from": "2022-12-31T23:00:00.000Z",
+          "to": "2024-12-31T22:59:59.999Z"
+        },
+        "dashboardId": "de-energy-2023-2024",
+        "dashboardUrl": "http://127.0.0.1:5601/s/energy-project/app/dashboards#/view/de-energy-2023-2024",
+        "destinations": {
+          "index-pattern:de-energy-hourly": "de-energy-hourly",
+          "lens:de-energy-v1-renewable-coverage": "de-energy-v1-renewable-coverage",
+          "lens:de-energy-v2-maximum-load": "de-energy-v2-maximum-load",
+          "lens:de-energy-v3-load-and-production": "de-energy-v3-load-and-production",
+          "lens:de-energy-v4-renewable-production": "de-energy-v4-renewable-production",
+          "lens:de-energy-v5-negative-residual": "de-energy-v5-negative-residual",
+          "lens:de-energy-v6-generation-mix": "de-energy-v6-generation-mix",
+          "lens:de-energy-v7-load-heatmap": "de-energy-v7-load-heatmap",
+          "index-pattern:de-energy-weather": "de-energy-weather",
+          "lens:de-energy-v8-local-weather": "de-energy-v8-local-weather",
+          "dashboard:de-energy-2023-2024": "de-energy-2023-2024"
+        },
+        "durationMs": 203
+      },
+      "independent_counts": {
+        "dashboard": 1,
+        "lens": 8,
+        "index-pattern": 2,
+        "config": 1
+      },
+      "default_space_timezone": null,
+      "reference_count": 16,
+      "dashboard_application_http_status": 200,
+      "unchanged_object_versions": true
+    },
+    "recreated_containers_with_retained_volumes": {
+      "compose_exit_code": 0,
+      "compose_seconds": 95.1742132,
+      "dashboard_init_exit_seconds": 95.9288466,
+      "swap_limit_warning": true,
+      "states": {
+        "preprocess": {
+          "state": "exited",
+          "exit_code": 0,
+          "restart_count": 0,
+          "oom_killed": false,
+          "memory_limit_bytes": 536870912,
+          "health": null
+        },
+        "elasticsearch": {
+          "state": "running",
+          "exit_code": 0,
+          "restart_count": 0,
+          "oom_killed": false,
+          "memory_limit_bytes": 4294967296,
+          "health": "healthy"
+        },
+        "setup": {
+          "state": "exited",
+          "exit_code": 0,
+          "restart_count": 0,
+          "oom_killed": false,
+          "memory_limit_bytes": 201326592,
+          "health": null
+        },
+        "plan": {
+          "state": "exited",
+          "exit_code": 0,
+          "restart_count": 0,
+          "oom_killed": false,
+          "memory_limit_bytes": 805306368,
+          "health": null
+        },
+        "logstash": {
+          "state": "running",
+          "exit_code": 0,
+          "restart_count": 0,
+          "oom_killed": false,
+          "memory_limit_bytes": 2147483648,
+          "health": "healthy"
+        },
+        "verify": {
+          "state": "exited",
+          "exit_code": 0,
+          "restart_count": 0,
+          "oom_killed": false,
+          "memory_limit_bytes": 805306368,
+          "health": null
+        },
+        "kibana": {
+          "state": "running",
+          "exit_code": 0,
+          "restart_count": 0,
+          "oom_killed": false,
+          "memory_limit_bytes": 1610612736,
+          "health": "healthy"
+        },
+        "dashboard-init": {
+          "state": "exited",
+          "exit_code": 0,
+          "restart_count": 0,
+          "oom_killed": false,
+          "memory_limit_bytes": 201326592,
+          "health": null
+        }
+      },
+      "memory_after_init": {
+        "elasticsearch": "2.897GiB / 4GiB",
+        "kibana": "1.036GiB / 1.5GiB",
+        "logstash": "1.054GiB / 2GiB"
+      },
+      "project": "energy-dashboard-stage-b-final",
+      "volumes": [
+        "energy-dashboard-stage-b-final_elasticsearch-data",
+        "energy-dashboard-stage-b-final_kibana-data",
+        "energy-dashboard-stage-b-final_logstash-data",
+        "energy-dashboard-stage-b-final_normalized-data",
+        "energy-dashboard-stage-b-final_pending-data",
+        "energy-dashboard-stage-b-final_verification-data"
+      ],
+      "containers_replaced": [
+        "preprocess",
+        "elasticsearch",
+        "setup",
+        "plan",
+        "logstash",
+        "verify",
+        "kibana",
+        "dashboard-init"
+      ],
+      "initializer": {
+        "status": "ready",
+        "version": "9.6.0",
+        "action": "skipped",
+        "imported": 0,
+        "missingBefore": [],
+        "differentBefore": [],
+        "counts": {
+          "dashboard": 1,
+          "lens": 8,
+          "index-pattern": 2
+        },
+        "exportSha256": "ef8de7623bee98d743591873f10923078db555e386394d1fd1f80e5b0d61449c",
+        "timeZone": "Europe/Berlin",
+        "settings": "unchanged",
+        "timeRange": {
+          "from": "2022-12-31T23:00:00.000Z",
+          "to": "2024-12-31T22:59:59.999Z"
+        },
+        "dashboardId": "de-energy-2023-2024",
+        "dashboardUrl": "http://127.0.0.1:5601/s/energy-project/app/dashboards#/view/de-energy-2023-2024",
+        "destinations": {
+          "index-pattern:de-energy-hourly": "de-energy-hourly",
+          "lens:de-energy-v1-renewable-coverage": "de-energy-v1-renewable-coverage",
+          "lens:de-energy-v2-maximum-load": "de-energy-v2-maximum-load",
+          "lens:de-energy-v3-load-and-production": "de-energy-v3-load-and-production",
+          "lens:de-energy-v4-renewable-production": "de-energy-v4-renewable-production",
+          "lens:de-energy-v5-negative-residual": "de-energy-v5-negative-residual",
+          "lens:de-energy-v6-generation-mix": "de-energy-v6-generation-mix",
+          "lens:de-energy-v7-load-heatmap": "de-energy-v7-load-heatmap",
+          "index-pattern:de-energy-weather": "de-energy-weather",
+          "lens:de-energy-v8-local-weather": "de-energy-v8-local-weather",
+          "dashboard:de-energy-2023-2024": "de-energy-2023-2024"
+        },
+        "durationMs": 228
+      },
+      "independent_counts": {
+        "dashboard": 1,
+        "lens": 8,
+        "index-pattern": 2,
+        "config": 1
+      },
+      "default_space_timezone": null,
+      "reference_count": 16,
+      "dashboard_application_http_status": 200,
+      "unchanged_object_versions": true
+    },
+    "missing_dashboard": {
+      "compose_exit_code": 0,
+      "compose_seconds": 22.256624399999996,
+      "dashboard_init_exit_seconds": 24.2512405,
+      "swap_limit_warning": false,
+      "states": {
+        "preprocess": {
+          "state": "exited",
+          "exit_code": 0,
+          "restart_count": 0,
+          "oom_killed": false,
+          "memory_limit_bytes": 536870912,
+          "health": null
+        },
+        "elasticsearch": {
+          "state": "running",
+          "exit_code": 0,
+          "restart_count": 0,
+          "oom_killed": false,
+          "memory_limit_bytes": 4294967296,
+          "health": "healthy"
+        },
+        "setup": {
+          "state": "exited",
+          "exit_code": 0,
+          "restart_count": 0,
+          "oom_killed": false,
+          "memory_limit_bytes": 201326592,
+          "health": null
+        },
+        "plan": {
+          "state": "exited",
+          "exit_code": 0,
+          "restart_count": 0,
+          "oom_killed": false,
+          "memory_limit_bytes": 805306368,
+          "health": null
+        },
+        "logstash": {
+          "state": "running",
+          "exit_code": 0,
+          "restart_count": 0,
+          "oom_killed": false,
+          "memory_limit_bytes": 2147483648,
+          "health": "healthy"
+        },
+        "verify": {
+          "state": "exited",
+          "exit_code": 0,
+          "restart_count": 0,
+          "oom_killed": false,
+          "memory_limit_bytes": 805306368,
+          "health": null
+        },
+        "kibana": {
+          "state": "running",
+          "exit_code": 0,
+          "restart_count": 0,
+          "oom_killed": false,
+          "memory_limit_bytes": 1610612736,
+          "health": "healthy"
+        },
+        "dashboard-init": {
+          "state": "exited",
+          "exit_code": 0,
+          "restart_count": 0,
+          "oom_killed": false,
+          "memory_limit_bytes": 201326592,
+          "health": null
+        }
+      },
+      "memory_after_init": {
+        "elasticsearch": "2.986GiB / 4GiB",
+        "kibana": "1.033GiB / 1.5GiB",
+        "logstash": "1.166GiB / 2GiB"
+      },
+      "project": "energy-dashboard-stage-b-final",
+      "volumes": [
+        "energy-dashboard-stage-b-final_elasticsearch-data",
+        "energy-dashboard-stage-b-final_kibana-data",
+        "energy-dashboard-stage-b-final_logstash-data",
+        "energy-dashboard-stage-b-final_normalized-data",
+        "energy-dashboard-stage-b-final_pending-data",
+        "energy-dashboard-stage-b-final_verification-data"
+      ],
+      "containers_replaced": [],
+      "initializer": {
+        "status": "ready",
+        "version": "9.6.0",
+        "action": "imported",
+        "imported": 11,
+        "missingBefore": [
+          "dashboard:de-energy-2023-2024"
+        ],
+        "differentBefore": [],
+        "counts": {
+          "dashboard": 1,
+          "lens": 8,
+          "index-pattern": 2
+        },
+        "exportSha256": "ef8de7623bee98d743591873f10923078db555e386394d1fd1f80e5b0d61449c",
+        "timeZone": "Europe/Berlin",
+        "settings": "unchanged",
+        "timeRange": {
+          "from": "2022-12-31T23:00:00.000Z",
+          "to": "2024-12-31T22:59:59.999Z"
+        },
+        "dashboardId": "de-energy-2023-2024",
+        "dashboardUrl": "http://127.0.0.1:5601/s/energy-project/app/dashboards#/view/de-energy-2023-2024",
+        "destinations": {
+          "index-pattern:de-energy-hourly": "de-energy-hourly",
+          "lens:de-energy-v1-renewable-coverage": "de-energy-v1-renewable-coverage",
+          "lens:de-energy-v2-maximum-load": "de-energy-v2-maximum-load",
+          "lens:de-energy-v3-load-and-production": "de-energy-v3-load-and-production",
+          "lens:de-energy-v4-renewable-production": "de-energy-v4-renewable-production",
+          "lens:de-energy-v5-negative-residual": "de-energy-v5-negative-residual",
+          "lens:de-energy-v6-generation-mix": "de-energy-v6-generation-mix",
+          "lens:de-energy-v7-load-heatmap": "de-energy-v7-load-heatmap",
+          "index-pattern:de-energy-weather": "de-energy-weather",
+          "lens:de-energy-v8-local-weather": "de-energy-v8-local-weather",
+          "dashboard:de-energy-2023-2024": "de-energy-2023-2024"
+        },
+        "durationMs": 785
+      },
+      "independent_counts": {
+        "dashboard": 1,
+        "lens": 8,
+        "index-pattern": 2,
+        "config": 1
+      },
+      "default_space_timezone": null,
+      "reference_count": 16,
+      "dashboard_application_http_status": 200
+    },
+    "rejected_invalid_export": {
+      "compose_exit_code": 0,
+      "compose_seconds": 24.3074769,
+      "dashboard_init_exit_seconds": 24.934719400000002,
+      "swap_limit_warning": true,
+      "states": {
+        "preprocess": {
+          "state": "exited",
+          "exit_code": 0,
+          "restart_count": 0,
+          "oom_killed": false,
+          "memory_limit_bytes": 536870912,
+          "health": null
+        },
+        "elasticsearch": {
+          "state": "running",
+          "exit_code": 0,
+          "restart_count": 0,
+          "oom_killed": false,
+          "memory_limit_bytes": 4294967296,
+          "health": "healthy"
+        },
+        "setup": {
+          "state": "exited",
+          "exit_code": 0,
+          "restart_count": 0,
+          "oom_killed": false,
+          "memory_limit_bytes": 201326592,
+          "health": null
+        },
+        "plan": {
+          "state": "exited",
+          "exit_code": 0,
+          "restart_count": 0,
+          "oom_killed": false,
+          "memory_limit_bytes": 805306368,
+          "health": null
+        },
+        "logstash": {
+          "state": "running",
+          "exit_code": 0,
+          "restart_count": 0,
+          "oom_killed": false,
+          "memory_limit_bytes": 2147483648,
+          "health": "healthy"
+        },
+        "verify": {
+          "state": "exited",
+          "exit_code": 0,
+          "restart_count": 0,
+          "oom_killed": false,
+          "memory_limit_bytes": 805306368,
+          "health": null
+        },
+        "kibana": {
+          "state": "running",
+          "exit_code": 0,
+          "restart_count": 0,
+          "oom_killed": false,
+          "memory_limit_bytes": 1610612736,
+          "health": "healthy"
+        },
+        "dashboard-init": {
+          "state": "exited",
+          "exit_code": 1,
+          "restart_count": 0,
+          "oom_killed": false,
+          "memory_limit_bytes": 201326592,
+          "health": null
+        }
+      },
+      "memory_after_init": {
+        "elasticsearch": "3GiB / 4GiB",
+        "kibana": "1.034GiB / 1.5GiB",
+        "logstash": "1.229GiB / 2GiB"
+      },
+      "project": "energy-dashboard-stage-b-final",
+      "volumes": [
+        "energy-dashboard-stage-b-final_elasticsearch-data",
+        "energy-dashboard-stage-b-final_kibana-data",
+        "energy-dashboard-stage-b-final_logstash-data",
+        "energy-dashboard-stage-b-final_normalized-data",
+        "energy-dashboard-stage-b-final_pending-data",
+        "energy-dashboard-stage-b-final_verification-data"
+      ],
+      "containers_replaced": [
+        "dashboard-init"
+      ],
+      "expected_failure": "Dashboard initialization failed: Input export is not valid saved object NDJSON"
+    },
+    "updated_export": {
+      "compose_exit_code": 0,
+      "compose_seconds": 21.082232,
+      "dashboard_init_exit_seconds": 23.4949045,
+      "swap_limit_warning": true,
+      "states": {
+        "preprocess": {
+          "state": "exited",
+          "exit_code": 0,
+          "restart_count": 0,
+          "oom_killed": false,
+          "memory_limit_bytes": 536870912,
+          "health": null
+        },
+        "elasticsearch": {
+          "state": "running",
+          "exit_code": 0,
+          "restart_count": 0,
+          "oom_killed": false,
+          "memory_limit_bytes": 4294967296,
+          "health": "healthy"
+        },
+        "setup": {
+          "state": "exited",
+          "exit_code": 0,
+          "restart_count": 0,
+          "oom_killed": false,
+          "memory_limit_bytes": 201326592,
+          "health": null
+        },
+        "plan": {
+          "state": "exited",
+          "exit_code": 0,
+          "restart_count": 0,
+          "oom_killed": false,
+          "memory_limit_bytes": 805306368,
+          "health": null
+        },
+        "logstash": {
+          "state": "running",
+          "exit_code": 0,
+          "restart_count": 0,
+          "oom_killed": false,
+          "memory_limit_bytes": 2147483648,
+          "health": "healthy"
+        },
+        "verify": {
+          "state": "exited",
+          "exit_code": 0,
+          "restart_count": 0,
+          "oom_killed": false,
+          "memory_limit_bytes": 805306368,
+          "health": null
+        },
+        "kibana": {
+          "state": "running",
+          "exit_code": 0,
+          "restart_count": 0,
+          "oom_killed": false,
+          "memory_limit_bytes": 1610612736,
+          "health": "healthy"
+        },
+        "dashboard-init": {
+          "state": "exited",
+          "exit_code": 0,
+          "restart_count": 0,
+          "oom_killed": false,
+          "memory_limit_bytes": 201326592,
+          "health": null
+        }
+      },
+      "memory_after_init": {
+        "elasticsearch": "3.015GiB / 4GiB",
+        "kibana": "1.034GiB / 1.5GiB",
+        "logstash": "1.248GiB / 2GiB"
+      },
+      "project": "energy-dashboard-stage-b-final",
+      "volumes": [
+        "energy-dashboard-stage-b-final_elasticsearch-data",
+        "energy-dashboard-stage-b-final_kibana-data",
+        "energy-dashboard-stage-b-final_logstash-data",
+        "energy-dashboard-stage-b-final_normalized-data",
+        "energy-dashboard-stage-b-final_pending-data",
+        "energy-dashboard-stage-b-final_verification-data"
+      ],
+      "containers_replaced": [
+        "dashboard-init"
+      ],
+      "initializer": {
+        "status": "ready",
+        "version": "9.6.0",
+        "action": "imported",
+        "imported": 11,
+        "missingBefore": [],
+        "differentBefore": [
+          "lens:de-energy-v4-renewable-production"
+        ],
+        "counts": {
+          "dashboard": 1,
+          "lens": 8,
+          "index-pattern": 2
+        },
+        "exportSha256": "7ead34000410b2308625c84270c9a99416945a22a3048bae48c7dad7bf116d0d",
+        "timeZone": "Europe/Berlin",
+        "settings": "unchanged",
+        "timeRange": {
+          "from": "2022-12-31T23:00:00.000Z",
+          "to": "2024-12-31T22:59:59.999Z"
+        },
+        "dashboardId": "de-energy-2023-2024",
+        "dashboardUrl": "http://127.0.0.1:5601/s/energy-project/app/dashboards#/view/de-energy-2023-2024",
+        "destinations": {
+          "index-pattern:de-energy-hourly": "de-energy-hourly",
+          "lens:de-energy-v1-renewable-coverage": "de-energy-v1-renewable-coverage",
+          "lens:de-energy-v2-maximum-load": "de-energy-v2-maximum-load",
+          "lens:de-energy-v3-load-and-production": "de-energy-v3-load-and-production",
+          "lens:de-energy-v4-renewable-production": "de-energy-v4-renewable-production",
+          "lens:de-energy-v5-negative-residual": "de-energy-v5-negative-residual",
+          "lens:de-energy-v6-generation-mix": "de-energy-v6-generation-mix",
+          "lens:de-energy-v7-load-heatmap": "de-energy-v7-load-heatmap",
+          "index-pattern:de-energy-weather": "de-energy-weather",
+          "lens:de-energy-v8-local-weather": "de-energy-v8-local-weather",
+          "dashboard:de-energy-2023-2024": "de-energy-2023-2024"
+        },
+        "durationMs": 657
+      },
+      "independent_counts": {
+        "dashboard": 1,
+        "lens": 8,
+        "index-pattern": 2,
+        "config": 1
+      },
+      "default_space_timezone": null,
+      "reference_count": 16,
+      "dashboard_application_http_status": 200
+    },
+    "original_export_restored": {
+      "compose_exit_code": 0,
+      "compose_seconds": 22.226894799999997,
+      "dashboard_init_exit_seconds": 24.0480618,
+      "swap_limit_warning": true,
+      "states": {
+        "preprocess": {
+          "state": "exited",
+          "exit_code": 0,
+          "restart_count": 0,
+          "oom_killed": false,
+          "memory_limit_bytes": 536870912,
+          "health": null
+        },
+        "elasticsearch": {
+          "state": "running",
+          "exit_code": 0,
+          "restart_count": 0,
+          "oom_killed": false,
+          "memory_limit_bytes": 4294967296,
+          "health": "healthy"
+        },
+        "setup": {
+          "state": "exited",
+          "exit_code": 0,
+          "restart_count": 0,
+          "oom_killed": false,
+          "memory_limit_bytes": 201326592,
+          "health": null
+        },
+        "plan": {
+          "state": "exited",
+          "exit_code": 0,
+          "restart_count": 0,
+          "oom_killed": false,
+          "memory_limit_bytes": 805306368,
+          "health": null
+        },
+        "logstash": {
+          "state": "running",
+          "exit_code": 0,
+          "restart_count": 0,
+          "oom_killed": false,
+          "memory_limit_bytes": 2147483648,
+          "health": "healthy"
+        },
+        "verify": {
+          "state": "exited",
+          "exit_code": 0,
+          "restart_count": 0,
+          "oom_killed": false,
+          "memory_limit_bytes": 805306368,
+          "health": null
+        },
+        "kibana": {
+          "state": "running",
+          "exit_code": 0,
+          "restart_count": 0,
+          "oom_killed": false,
+          "memory_limit_bytes": 1610612736,
+          "health": "healthy"
+        },
+        "dashboard-init": {
+          "state": "exited",
+          "exit_code": 0,
+          "restart_count": 0,
+          "oom_killed": false,
+          "memory_limit_bytes": 201326592,
+          "health": null
+        }
+      },
+      "memory_after_init": {
+        "elasticsearch": "3.023GiB / 4GiB",
+        "kibana": "1.033GiB / 1.5GiB",
+        "logstash": "1.254GiB / 2GiB"
+      },
+      "project": "energy-dashboard-stage-b-final",
+      "volumes": [
+        "energy-dashboard-stage-b-final_elasticsearch-data",
+        "energy-dashboard-stage-b-final_kibana-data",
+        "energy-dashboard-stage-b-final_logstash-data",
+        "energy-dashboard-stage-b-final_normalized-data",
+        "energy-dashboard-stage-b-final_pending-data",
+        "energy-dashboard-stage-b-final_verification-data"
+      ],
+      "containers_replaced": [
+        "dashboard-init"
+      ],
+      "initializer": {
+        "status": "ready",
+        "version": "9.6.0",
+        "action": "imported",
+        "imported": 11,
+        "missingBefore": [],
+        "differentBefore": [
+          "lens:de-energy-v4-renewable-production"
+        ],
+        "counts": {
+          "dashboard": 1,
+          "lens": 8,
+          "index-pattern": 2
+        },
+        "exportSha256": "ef8de7623bee98d743591873f10923078db555e386394d1fd1f80e5b0d61449c",
+        "timeZone": "Europe/Berlin",
+        "settings": "unchanged",
+        "timeRange": {
+          "from": "2022-12-31T23:00:00.000Z",
+          "to": "2024-12-31T22:59:59.999Z"
+        },
+        "dashboardId": "de-energy-2023-2024",
+        "dashboardUrl": "http://127.0.0.1:5601/s/energy-project/app/dashboards#/view/de-energy-2023-2024",
+        "destinations": {
+          "index-pattern:de-energy-hourly": "de-energy-hourly",
+          "lens:de-energy-v1-renewable-coverage": "de-energy-v1-renewable-coverage",
+          "lens:de-energy-v2-maximum-load": "de-energy-v2-maximum-load",
+          "lens:de-energy-v3-load-and-production": "de-energy-v3-load-and-production",
+          "lens:de-energy-v4-renewable-production": "de-energy-v4-renewable-production",
+          "lens:de-energy-v5-negative-residual": "de-energy-v5-negative-residual",
+          "lens:de-energy-v6-generation-mix": "de-energy-v6-generation-mix",
+          "lens:de-energy-v7-load-heatmap": "de-energy-v7-load-heatmap",
+          "index-pattern:de-energy-weather": "de-energy-weather",
+          "lens:de-energy-v8-local-weather": "de-energy-v8-local-weather",
+          "dashboard:de-energy-2023-2024": "de-energy-2023-2024"
+        },
+        "durationMs": 1113
+      },
+      "independent_counts": {
+        "dashboard": 1,
+        "lens": 8,
+        "index-pattern": 2,
+        "config": 1
+      },
+      "default_space_timezone": null,
+      "reference_count": 16,
+      "dashboard_application_http_status": 200
+    },
+    "manual_visualization_reverted": {
+      "compose_exit_code": 0,
+      "compose_seconds": 21.8675021,
+      "dashboard_init_exit_seconds": 23.762611099999997,
+      "swap_limit_warning": false,
+      "states": {
+        "preprocess": {
+          "state": "exited",
+          "exit_code": 0,
+          "restart_count": 0,
+          "oom_killed": false,
+          "memory_limit_bytes": 536870912,
+          "health": null
+        },
+        "elasticsearch": {
+          "state": "running",
+          "exit_code": 0,
+          "restart_count": 0,
+          "oom_killed": false,
+          "memory_limit_bytes": 4294967296,
+          "health": "healthy"
+        },
+        "setup": {
+          "state": "exited",
+          "exit_code": 0,
+          "restart_count": 0,
+          "oom_killed": false,
+          "memory_limit_bytes": 201326592,
+          "health": null
+        },
+        "plan": {
+          "state": "exited",
+          "exit_code": 0,
+          "restart_count": 0,
+          "oom_killed": false,
+          "memory_limit_bytes": 805306368,
+          "health": null
+        },
+        "logstash": {
+          "state": "running",
+          "exit_code": 0,
+          "restart_count": 0,
+          "oom_killed": false,
+          "memory_limit_bytes": 2147483648,
+          "health": "healthy"
+        },
+        "verify": {
+          "state": "exited",
+          "exit_code": 0,
+          "restart_count": 0,
+          "oom_killed": false,
+          "memory_limit_bytes": 805306368,
+          "health": null
+        },
+        "kibana": {
+          "state": "running",
+          "exit_code": 0,
+          "restart_count": 0,
+          "oom_killed": false,
+          "memory_limit_bytes": 1610612736,
+          "health": "healthy"
+        },
+        "dashboard-init": {
+          "state": "exited",
+          "exit_code": 0,
+          "restart_count": 0,
+          "oom_killed": false,
+          "memory_limit_bytes": 201326592,
+          "health": null
+        }
+      },
+      "memory_after_init": {
+        "elasticsearch": "3.026GiB / 4GiB",
+        "kibana": "1.034GiB / 1.5GiB",
+        "logstash": "1.257GiB / 2GiB"
+      },
+      "project": "energy-dashboard-stage-b-final",
+      "volumes": [
+        "energy-dashboard-stage-b-final_elasticsearch-data",
+        "energy-dashboard-stage-b-final_kibana-data",
+        "energy-dashboard-stage-b-final_logstash-data",
+        "energy-dashboard-stage-b-final_normalized-data",
+        "energy-dashboard-stage-b-final_pending-data",
+        "energy-dashboard-stage-b-final_verification-data"
+      ],
+      "containers_replaced": [],
+      "initializer": {
+        "status": "ready",
+        "version": "9.6.0",
+        "action": "imported",
+        "imported": 11,
+        "missingBefore": [],
+        "differentBefore": [
+          "lens:de-energy-v2-maximum-load"
+        ],
+        "counts": {
+          "dashboard": 1,
+          "lens": 8,
+          "index-pattern": 2
+        },
+        "exportSha256": "ef8de7623bee98d743591873f10923078db555e386394d1fd1f80e5b0d61449c",
+        "timeZone": "Europe/Berlin",
+        "settings": "unchanged",
+        "timeRange": {
+          "from": "2022-12-31T23:00:00.000Z",
+          "to": "2024-12-31T22:59:59.999Z"
+        },
+        "dashboardId": "de-energy-2023-2024",
+        "dashboardUrl": "http://127.0.0.1:5601/s/energy-project/app/dashboards#/view/de-energy-2023-2024",
+        "destinations": {
+          "index-pattern:de-energy-hourly": "de-energy-hourly",
+          "lens:de-energy-v1-renewable-coverage": "de-energy-v1-renewable-coverage",
+          "lens:de-energy-v2-maximum-load": "de-energy-v2-maximum-load",
+          "lens:de-energy-v3-load-and-production": "de-energy-v3-load-and-production",
+          "lens:de-energy-v4-renewable-production": "de-energy-v4-renewable-production",
+          "lens:de-energy-v5-negative-residual": "de-energy-v5-negative-residual",
+          "lens:de-energy-v6-generation-mix": "de-energy-v6-generation-mix",
+          "lens:de-energy-v7-load-heatmap": "de-energy-v7-load-heatmap",
+          "index-pattern:de-energy-weather": "de-energy-weather",
+          "lens:de-energy-v8-local-weather": "de-energy-v8-local-weather",
+          "dashboard:de-energy-2023-2024": "de-energy-2023-2024"
+        },
+        "durationMs": 324
+      },
+      "independent_counts": {
+        "dashboard": 1,
+        "lens": 8,
+        "index-pattern": 2,
+        "config": 1
+      },
+      "default_space_timezone": null,
+      "reference_count": 16,
+      "dashboard_application_http_status": 200
+    },
+    "remapped_destinations": {
+      "project": "energy-compliance-2912b",
+      "source_space": "energy-stage-a",
+      "target_space": "energy-project",
+      "first": {
+        "elapsed_seconds": 26.9535792,
+        "data": {
+          "status": "ready",
+          "version": "9.6.0",
+          "action": "imported",
+          "imported": 11,
+          "missingBefore": [
+            "index-pattern:de-energy-hourly",
+            "lens:de-energy-v1-renewable-coverage",
+            "lens:de-energy-v2-maximum-load",
+            "lens:de-energy-v3-load-and-production",
+            "lens:de-energy-v4-renewable-production",
+            "lens:de-energy-v5-negative-residual",
+            "lens:de-energy-v6-generation-mix",
+            "lens:de-energy-v7-load-heatmap",
+            "index-pattern:de-energy-weather",
+            "lens:de-energy-v8-local-weather",
+            "dashboard:de-energy-2023-2024"
+          ],
+          "differentBefore": [],
+          "counts": {
+            "dashboard": 1,
+            "lens": 8,
+            "index-pattern": 2
+          },
+          "exportSha256": "ef8de7623bee98d743591873f10923078db555e386394d1fd1f80e5b0d61449c",
+          "timeZone": "Europe/Berlin",
+          "settings": "updated",
+          "timeRange": {
+            "from": "2022-12-31T23:00:00.000Z",
+            "to": "2024-12-31T22:59:59.999Z"
+          },
+          "dashboardId": "dfd0179a-6e54-46a3-a0cc-1f72918446d0",
+          "dashboardUrl": "http://127.0.0.1:15631/s/energy-project/app/dashboards#/view/dfd0179a-6e54-46a3-a0cc-1f72918446d0",
+          "destinations": {
+            "index-pattern:de-energy-hourly": "62ff9d7f-9c2f-4200-b106-888b0adcfc9c",
+            "lens:de-energy-v4-renewable-production": "07ea8c5b-17b0-4c3d-a2b3-3120932c423e",
+            "index-pattern:de-energy-weather": "66765de4-b8a2-4b78-8c1d-2d650c78bc5a",
+            "lens:de-energy-v8-local-weather": "4c7c6762-9a0a-4428-bec8-3585e7ba6a5e",
+            "lens:de-energy-v6-generation-mix": "73cef39f-d946-45f0-b26e-93876fa072de",
+            "lens:de-energy-v3-load-and-production": "7e448eb4-76f9-4c40-b082-c0f38461dd0f",
+            "lens:de-energy-v1-renewable-coverage": "b7c5a1d4-55ba-4b5d-a3d8-15bfa298819d",
+            "lens:de-energy-v2-maximum-load": "fa84e7e0-71f3-4e3e-9371-4bdd058abbb8",
+            "lens:de-energy-v5-negative-residual": "e217abf5-6691-4979-9526-b07c8eb1cd3b",
+            "lens:de-energy-v7-load-heatmap": "e4cae44f-eb85-44dc-b4c8-54c6ce942caf",
+            "dashboard:de-energy-2023-2024": "dfd0179a-6e54-46a3-a0cc-1f72918446d0"
+          },
+          "durationMs": 3243
+        },
+        "exit_code": 0
+      },
+      "second": {
+        "elapsed_seconds": 22.799260200000003,
+        "data": {
+          "status": "ready",
+          "version": "9.6.0",
+          "action": "skipped",
+          "imported": 0,
+          "missingBefore": [],
+          "differentBefore": [],
+          "counts": {
+            "dashboard": 1,
+            "lens": 8,
+            "index-pattern": 2
+          },
+          "exportSha256": "ef8de7623bee98d743591873f10923078db555e386394d1fd1f80e5b0d61449c",
+          "timeZone": "Europe/Berlin",
+          "settings": "unchanged",
+          "timeRange": {
+            "from": "2022-12-31T23:00:00.000Z",
+            "to": "2024-12-31T22:59:59.999Z"
+          },
+          "dashboardId": "dfd0179a-6e54-46a3-a0cc-1f72918446d0",
+          "dashboardUrl": "http://127.0.0.1:15631/s/energy-project/app/dashboards#/view/dfd0179a-6e54-46a3-a0cc-1f72918446d0",
+          "destinations": {
+            "index-pattern:de-energy-hourly": "62ff9d7f-9c2f-4200-b106-888b0adcfc9c",
+            "lens:de-energy-v4-renewable-production": "07ea8c5b-17b0-4c3d-a2b3-3120932c423e",
+            "index-pattern:de-energy-weather": "66765de4-b8a2-4b78-8c1d-2d650c78bc5a",
+            "lens:de-energy-v8-local-weather": "4c7c6762-9a0a-4428-bec8-3585e7ba6a5e",
+            "lens:de-energy-v6-generation-mix": "73cef39f-d946-45f0-b26e-93876fa072de",
+            "lens:de-energy-v3-load-and-production": "7e448eb4-76f9-4c40-b082-c0f38461dd0f",
+            "lens:de-energy-v1-renewable-coverage": "b7c5a1d4-55ba-4b5d-a3d8-15bfa298819d",
+            "lens:de-energy-v2-maximum-load": "fa84e7e0-71f3-4e3e-9371-4bdd058abbb8",
+            "lens:de-energy-v5-negative-residual": "e217abf5-6691-4979-9526-b07c8eb1cd3b",
+            "lens:de-energy-v7-load-heatmap": "e4cae44f-eb85-44dc-b4c8-54c6ce942caf",
+            "dashboard:de-energy-2023-2024": "dfd0179a-6e54-46a3-a0cc-1f72918446d0"
+          },
+          "durationMs": 142
+        },
+        "exit_code": 0
+      },
+      "object_count": 11,
+      "source_space_unchanged": true,
+      "application_http_status": 200
+    },
+    "final_dashboard_available": {
+      "compose_exit_code": 0,
+      "compose_seconds": 25.225825999999998,
+      "dashboard_init_exit_seconds": 25.8668722,
+      "swap_limit_warning": false,
+      "states": {
+        "preprocess": {
+          "state": "exited",
+          "exit_code": 0,
+          "restart_count": 0,
+          "oom_killed": false,
+          "memory_limit_bytes": 536870912,
+          "health": null
+        },
+        "elasticsearch": {
+          "state": "running",
+          "exit_code": 0,
+          "restart_count": 0,
+          "oom_killed": false,
+          "memory_limit_bytes": 4294967296,
+          "health": "healthy"
+        },
+        "setup": {
+          "state": "exited",
+          "exit_code": 0,
+          "restart_count": 0,
+          "oom_killed": false,
+          "memory_limit_bytes": 201326592,
+          "health": null
+        },
+        "plan": {
+          "state": "exited",
+          "exit_code": 0,
+          "restart_count": 0,
+          "oom_killed": false,
+          "memory_limit_bytes": 805306368,
+          "health": null
+        },
+        "logstash": {
+          "state": "running",
+          "exit_code": 0,
+          "restart_count": 0,
+          "oom_killed": false,
+          "memory_limit_bytes": 2147483648,
+          "health": "healthy"
+        },
+        "verify": {
+          "state": "exited",
+          "exit_code": 0,
+          "restart_count": 0,
+          "oom_killed": false,
+          "memory_limit_bytes": 805306368,
+          "health": null
+        },
+        "kibana": {
+          "state": "running",
+          "exit_code": 0,
+          "restart_count": 0,
+          "oom_killed": false,
+          "memory_limit_bytes": 1610612736,
+          "health": "healthy"
+        },
+        "dashboard-init": {
+          "state": "exited",
+          "exit_code": 0,
+          "restart_count": 0,
+          "oom_killed": false,
+          "memory_limit_bytes": 201326592,
+          "health": null
+        }
+      },
+      "memory_after_init": {
+        "elasticsearch": "3.155GiB / 4GiB",
+        "kibana": "1.155GiB / 1.5GiB",
+        "logstash": "1.459GiB / 2GiB"
+      },
+      "project": "energy-dashboard-stage-b-final-v2",
+      "volumes": [
+        "energy-dashboard-stage-b-final-v2_elasticsearch-data",
+        "energy-dashboard-stage-b-final-v2_kibana-data",
+        "energy-dashboard-stage-b-final-v2_logstash-data",
+        "energy-dashboard-stage-b-final-v2_normalized-data",
+        "energy-dashboard-stage-b-final-v2_pending-data",
+        "energy-dashboard-stage-b-final-v2_verification-data"
+      ],
+      "containers_replaced": [],
+      "initializer": {
+        "status": "ready",
+        "version": "9.6.0",
+        "action": "skipped",
+        "imported": 0,
+        "missingBefore": [],
+        "differentBefore": [],
+        "counts": {
+          "dashboard": 1,
+          "lens": 8,
+          "index-pattern": 2
+        },
+        "exportSha256": "ef8de7623bee98d743591873f10923078db555e386394d1fd1f80e5b0d61449c",
+        "timeZone": "Europe/Berlin",
+        "settings": "unchanged",
+        "timeRange": {
+          "from": "2022-12-31T23:00:00.000Z",
+          "to": "2024-12-31T22:59:59.999Z"
+        },
+        "dashboardId": "de-energy-2023-2024",
+        "dashboardUrl": "http://127.0.0.1:5601/s/energy-project/app/dashboards#/view/de-energy-2023-2024",
+        "destinations": {
+          "index-pattern:de-energy-hourly": "de-energy-hourly",
+          "lens:de-energy-v1-renewable-coverage": "de-energy-v1-renewable-coverage",
+          "lens:de-energy-v2-maximum-load": "de-energy-v2-maximum-load",
+          "lens:de-energy-v3-load-and-production": "de-energy-v3-load-and-production",
+          "lens:de-energy-v4-renewable-production": "de-energy-v4-renewable-production",
+          "lens:de-energy-v5-negative-residual": "de-energy-v5-negative-residual",
+          "lens:de-energy-v6-generation-mix": "de-energy-v6-generation-mix",
+          "lens:de-energy-v7-load-heatmap": "de-energy-v7-load-heatmap",
+          "index-pattern:de-energy-weather": "de-energy-weather",
+          "lens:de-energy-v8-local-weather": "de-energy-v8-local-weather",
+          "dashboard:de-energy-2023-2024": "de-energy-2023-2024"
+        },
+        "durationMs": 241
+      },
+      "independent_counts": {
+        "dashboard": 1,
+        "lens": 8,
+        "index-pattern": 2,
+        "config": 1
+      },
+      "default_space_timezone": null,
+      "reference_count": 16,
+      "dashboard_application_http_status": 200
+    }
+  },
+  "browser_verification": {
+    "browser": "Microsoft Edge 159.0.4402.78",
+    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0",
+    "browser_timezone": "America/Los_Angeles",
+    "observed_month_histogram_timezone": "Europe/Berlin",
+    "url": "http://127.0.0.1:5601/s/energy-project/app/dashboards#/view/de-energy-2023-2024",
+    "full_period": {
+      "from": "2022-12-31T23:00:00.000Z",
+      "to": "2024-12-31T22:59:59.999Z",
+      "panels": 8,
+      "successful_searches": 8,
+      "energy_hours": 17544,
+      "weather_observations": 105264,
+      "months": 24,
+      "heatmap_cells": 168,
+      "coverage_pct": 54.96090853550353,
+      "max_load_mwh": 75508.25
+    },
+    "hour_sample": {
+      "from": "2024-05-01T11:00:00.000Z",
+      "to": "2024-05-01T11:59:59.999Z",
+      "panels": 8,
+      "successful_searches": 8,
+      "energy_hours": 1,
+      "weather_observations": 6,
+      "coverage_pct": 133.02258917333623,
+      "max_load_mwh": 41513.25
+    },
+    "page_exceptions": 0,
+    "screenshot": "dashboard-images/deployment.png",
+    "screenshot_px": [
+      1700,
+      2180
+    ]
+  },
+  "sampled_memory_mib": {
+    "kibana": {
+      "samples": 35,
+      "highest_mib": 1233.92
+    },
+    "logstash": {
+      "samples": 44,
+      "highest_mib": 1448.96
+    },
+    "elasticsearch": {
+      "samples": 62,
+      "highest_mib": 3355.648
+    },
+    "plan": {
+      "samples": 7,
+      "highest_mib": 188.1
+    },
+    "verify": {
+      "samples": 5,
+      "highest_mib": 184.8
+    },
+    "preprocess": {
+      "samples": 3,
+      "highest_mib": 133.3
+    }
+  },
+  "one_shot_cgroup_memory": {
+    "setup": {
+      "exit_code": 0,
+      "memory_peak_bytes": 41787392,
+      "action": "existing_configuration"
+    },
+    "dashboard-init": {
+      "exit_code": 0,
+      "memory_peak_bytes": 42569728,
+      "action": "skipped"
+    }
+  }
+}

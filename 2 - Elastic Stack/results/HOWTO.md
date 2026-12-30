@@ -7,7 +7,7 @@ Všechny panely jsou vizualizace **Lens** v Kibaně 9.6.0. Vznikly přes podporo
 1. Ve vyhrazeném prostoru `energy-stage-a` jsme přes `POST /api/data_views/data_view` vytvořili dva pohledy. `de-energy-hourly` odkazuje přesně na `energy-hourly` a `de-energy-weather` přesně na `energy-weather`. Oba používají časové pole `timestamp_utc`. V prostoru odlišném od výchozího se k cestě API přidává předpona `/s/{space_id}`. [API datových pohledů](https://www.elastic.co/docs/api/kibana/group/endpoint-data-views).
 2. Na poli `local_weekday` v energetickém pohledu jsme nastavili formát `static_lookup`. Hodnoty 1 až 7 se zobrazují jako Po, Út, St, Čt, Pá, So, Ne. Hodnoty pro agregace a jejich řazení zůstávají číselné.
 3. Dashboard má uložený absolutní rozsah od `2022-12-31T23:00:00.000Z` do `2024-12-31T22:59:59.999Z` včetně. V `Europe/Berlin` jde o interval od začátku 1. ledna 2023 do konce 31. prosince 2024. Další UTC hodina `2024-12-31T23:00:00.000Z` už spadá do roku 2025.
-4. Pro správné hranice kalendářních měsíců nastavte v cílovém prostoru přes **Stack Management → Advanced Settings** položku `dateFormat:tz` na `Europe/Berlin`, případně použijte výchozí nastavení `Browser` s prohlížečem ve stejném pásmu. Ověření proběhlo druhým postupem. V požadavcích pro V3–V5 jsme pozorovali `calendar_interval: "1M"` a `time_zone: "Europe/Berlin"`. Export přenáší absolutní rozsah, nastavení časového pásma cílového prostoru se spravuje samostatně. [Pokročilá nastavení Kibany](https://www.elastic.co/docs/reference/kibana/advanced-settings).
+4. V etapě A převzal ověřovací prostor časové pásmo z prohlížeče nastaveného na `Europe/Berlin`. V automatickém nasazení jej služba `dashboard-init` nastavuje v prostoru `energy-project` jako `dateFormat:tz`. Pro V3–V5 tak rozhodují měsíční hranice v Německu i v prohlížeči s jinou časovou zónou. Absolutní rozsah pochází z exportu. Uložené klíče zůstávají v UTC, původní meteorologické časové značky mají pevný posun UTC+1. [Pokročilá nastavení Kibany](https://www.elastic.co/docs/reference/kibana/advanced-settings), [datový model](../../docs/elk-data-model.md).
 
 ## Vytvoření panelů v Lens
 
@@ -39,7 +39,15 @@ Výseče V6 skládají následující součty.
 
 Dashboard jsme uložili přes `PUT /api/dashboards/de-energy-2023-2024` s odkazy na všech osm vizualizací a s uloženým časovým rozsahem. V1 a V2 jsou v první řadě, V3 a V4 ve druhé, V5 a V6 ve třetí. Heatmapa a tabulka dostaly každá vlastní řadu přes celou šířku, aby se vešly všechny hodiny a lokality. Vlastní titulky, legendy a popisky os jsou české. Automatické zkratky měsíců a oddělovače čísel na snímcích odpovídají anglickému rozhraní ověřovací instance.
 
-## Export, ruční import a kontrola
+## Automatické nasazení
+
+Z adresáře druhé části po zkopírování `.env.example` do `.env` spusťte `docker compose up -d`. Po dokončení `dashboard-init` otevřete odkaz z pole `dashboardUrl` ve výstupu `docker compose logs --tail 10 dashboard-init`. [Postup startu a kontroly](../HOWTO.md#postup-nasazení).
+
+Po nalezení shodného obsahu vrátí služba `action: skipped`. Pokud objekt chybí nebo se od exportu liší, provede import s přepsáním projektových objektů a znovu ověří všech 11 položek. Návratový kód 1 znamená, že nasazení nebylo potvrzeno. Při opravě chybného souboru znovu použijte `docker compose up -d`. Sledujte konkrétní důvod v logu služby. Při nesouladu popisu prostoru `energy-project` služba zastaví operaci kvůli možné kolizi s cizím prostorem.
+
+Ruční úprava projektového panelu uvnitř `energy-project` bude při dalším spuštění s aktuálním exportem vrácena. Trvalou změnu vytvořte v prostoru určeném k editaci. Zachovejte původní zdrojová ID a typy vizualizací. Použijte níže uvedený API export se závislostmi a s `excludeExportDetails: true`, pak soubor uložte na cestu `DASHBOARD_EXPORT_HOST_FILE`. Při startu se porovnají hodnoty a reference. Pořadí objektů v souboru ani časové značky zapsané exportérem nemění výsledek porovnání. SHA-256 v logu umožňuje přiřadit výsledek ke konkrétním bajtům souboru. Vyhrazený prostor je určen pro obsah spravovaný projektem. Vlastní dashboardy lze udržovat v jiných prostorech.
+
+## Export a volitelný ruční import
 
 Export vznikl ve zdrojovém prostoru voláním `POST /s/energy-stage-a/api/saved_objects/_export` s hlavičkou `kbn-xsrf: true` a následujícím tělem. Souborem NDJSON je přímo odpověď Kibany. [Oficiální API exportu](https://www.elastic.co/docs/api/kibana/operation/operation-post-saved-objects-export).
 
@@ -51,10 +59,10 @@ Export vznikl ve zdrojovém prostoru voláním `POST /s/energy-stage-a/api/saved
 }
 ```
 
+Následující ruční postup slouží pro diagnostiku nebo editaci ve vlastním pracovním prostoru.
+
 1. Spusťte Elastic Stack a vyčkejte na vytvoření a naplnění obou indexů. Použijte [návod pro druhou část](../HOWTO.md).
-2. V cílovém prostoru otevřete **Stack Management → Saved Objects → Import** a vyberte [energy-dashboard.ndjson](energy-dashboard.ndjson). Při opakovaném importu použijte přepsání existujících objektů.
+2. V pracovním prostoru otevřete **Stack Management → Saved Objects → Import** a vyberte [energy-dashboard.ndjson](energy-dashboard.ndjson). Při opakovaném ručním importu zvolte přepsání existujících objektů. Pro stejná kalendářní období jako v projektovém prostoru použijte v pracovním prostoru stejné `dateFormat:tz`.
 3. V **Dashboards** otevřete **Německá elektroenergetika 2023–2024** a zkontrolujte osm panelů a uložený rozsah. Při zkoušce kratšího intervalu zadejte 1. května 2024 od 13:00 do 13:59:59.999 v pásmu `Europe/Berlin`. Po kontrole obnovte celý zdrojový rozsah. [Výsledky a snímky](README.md).
 
 V izolované zkoušce jsme importovali export přes `POST /s/energy-stage-a-check/api/saved_objects/_import?overwrite=true` jako formulář se souborem. Import vrátil 11 objektů (dashboard, osm Lens a dva datové pohledy) a Kibana při souběhu se zdrojovým prostorem na téže instanci přidělila nové cílové identifikátory. Opakování importu vrátilo stejných 11 cílových identifikátorů. Pro přímý odkaz na importovaný dashboard je rozhodující identifikátor z odpovědi importu. Snímky jsme pořídili v Edge přímo z importovaného dashboardu. [Správa uložených objektů](https://www.elastic.co/docs/explore-analyze/find-and-organize/saved-objects), [číselný protokol](dashboard-verification.json).
-
-Automatický import při startu Compose patří do etapy B. V etapě A se pro novou instanci používá ruční import.
