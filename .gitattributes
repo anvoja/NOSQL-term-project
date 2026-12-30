@@ -8,7 +8,8 @@
 *.ipynb text eol=lf
 *.md text eol=lf
 *.txt text eol=lf
-*.csv text eol=lf
+# Source CSVs are verified against byte-level checksums.
+*.csv -text !eol
 *.ps1 text eol=crlf
 *.png binary
 *.jpg binary

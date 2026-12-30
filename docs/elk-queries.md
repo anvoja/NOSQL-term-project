@@ -4,7 +4,7 @@
 
 ## Q1 – Špičky síťové zátěže
 
-**Otázka.** Kterých deset hodin mělo v každém roce nejvyšší síťovou zátěž a jaké počasí a výroba je doprovázely? [Přesný dotaz](../2%20-%20Elastic%20Stack/elk/queries/queries.txt#L7), [úplný výstup s 20 hodinami](../2%20-%20Elastic%20Stack/results/q1-peak-demand.json).
+**Otázka.** Kterých deset hodin mělo v každém roce nejvyšší síťovou zátěž a jaké počasí a výroba je doprovázely? [Přesný dotaz](../2%20-%20Elastic%20Stack/elk/queries/queries.txt#L13), [úplný výstup s 20 hodinami](../2%20-%20Elastic%20Stack/results/q1-peak-demand.json).
 
 Výřez ukazuje nejvyšší hodinu každého roku. Výroba je v MWh a teplota ve °C.
 
@@ -19,7 +19,7 @@ Výřez ukazuje nejvyšší hodinu každého roku. Výroba je v MWh a teplota ve
 
 ## Q2 – Hodinový profil všedních dnů a víkendů
 
-**Otázka.** Ve kterých místních hodinách se nejvíce liší síťová zátěž od pondělí do pátku a o víkendu? [Přesný dotaz](../2%20-%20Elastic%20Stack/elk/queries/queries.txt#L44), [úplný výstup pro 24 hodin](../2%20-%20Elastic%20Stack/results/q2-demand-profiles.json).
+**Otázka.** Ve kterých místních hodinách se nejvíce liší síťová zátěž od pondělí do pátku a o víkendu? [Přesný dotaz](../2%20-%20Elastic%20Stack/elk/queries/queries.txt#L55), [úplný výstup pro 24 hodin](../2%20-%20Elastic%20Stack/results/q2-demand-profiles.json).
 
 Výřez společného profilu let 2023 a 2024 v MWh. `P95` je 95. percentil. Rozdíl je průměr pondělí až pátku minus průměr víkendu.
 
@@ -36,7 +36,7 @@ Největší rozdíl nastává v 07:00, bezprostředně po něm v 08:00 s rozdíl
 
 ## Q3 – Červencové počasí v šesti lokalitách
 
-**Otázka.** Jak se lišily teplota, oblačnost a vítr mezi šesti body v červencových pozorováních ve 12:00 zdrojového času? [Přesný dotaz](../2%20-%20Elastic%20Stack/elk/queries/queries.txt#L89), [úplný výstup s 12 skupinami](../2%20-%20Elastic%20Stack/results/q3-july-weather.json).
+**Otázka.** Jak se lišily teplota, oblačnost a vítr mezi šesti body v červencových pozorováních ve 12:00 zdrojového času? [Přesný dotaz](../2%20-%20Elastic%20Stack/elk/queries/queries.txt#L105), [úplný výstup s 12 skupinami](../2%20-%20Elastic%20Stack/results/q3-july-weather.json).
 
 Každá skupina má 31 pozorování. Hodnoty jsou v pořadí **2023 / 2024**. Meteorologická data poskytuje [Open-Meteo.com](https://open-meteo.com/).
 
@@ -57,7 +57,7 @@ Dresden měl v obou letech nejvyšší průměrnou teplotu této skupiny. Nejvy�
 
 ## Q4 – Měsíční pokrytí zátěže obnovitelnou výrobou
 
-**Otázka.** Jak se mezi stejnými měsíci let 2023 a 2024 měnil poměr obnovitelné výroby k síťové zátěži? [Přesný dotaz](../2%20-%20Elastic%20Stack/elk/queries/queries.txt#L119), [úplný výstup s 24 měsíci a součty v MWh](../2%20-%20Elastic%20Stack/results/q4-monthly-renewables.json).
+**Otázka.** Jak se mezi stejnými měsíci let 2023 a 2024 měnil poměr obnovitelné výroby k síťové zátěži? [Přesný dotaz](../2%20-%20Elastic%20Stack/elk/queries/queries.txt#L140), [úplný výstup s 24 měsíci a součty v MWh](../2%20-%20Elastic%20Stack/results/q4-monthly-renewables.json).
 
 | Měsíc | 2023 [%] | 2024 [%] | Změna [p. b.] |
 | --- | ---: | ---: | ---: |
@@ -80,7 +80,7 @@ V sedmi měsících byl podíl v roce 2024 vyšší. V únoru vzrostl nejvíce z
 
 ## Q5 – Záporná zbytková zátěž
 
-**Otázka.** Ve kterých měsících a hodinách převýšila výroba z větru a fotovoltaiky síťovou zátěž a jak velký byl tento přebytek? [Přesný dotaz](../2%20-%20Elastic%20Stack/elk/queries/queries.txt#L149), [úplný výstup s 24 měsíci a 126 hodinami](../2%20-%20Elastic%20Stack/results/q5-negative-residual.json).
+**Otázka.** Ve kterých měsících a hodinách převýšila výroba z větru a fotovoltaiky síťovou zátěž a jak velký byl tento přebytek? [Přesný dotaz](../2%20-%20Elastic%20Stack/elk/queries/queries.txt#L176), [úplný výstup s 24 měsíci a 126 hodinami](../2%20-%20Elastic%20Stack/results/q5-negative-residual.json).
 
 | Měsíc | Všechny hodiny | Záporné hodiny | Minimum zbytkové zátěže [MWh] | Přebytek [MWh] | Podíl hodin [%] |
 | --- | ---: | ---: | ---: | ---: | ---: |
@@ -94,7 +94,7 @@ Za rok 2023 vyšlo **51 hodin** a **109 526,00 MWh** přebytku, za rok 2024 **75
 
 ## Q6 – Větrná výroba podle rychlosti větru
 
-**Otázka.** Jak se mezi intervaly průměrné rychlosti větru ve 100 m liší celková, pevninská a mořská větrná výroba a její podíl na veškeré výrobě? [Dotaz ES|QL](../2%20-%20Elastic%20Stack/elk/queries/queries.txt#L198), [ekvivalent Query DSL](../2%20-%20Elastic%20Stack/elk/queries/queries.txt#L223), [úplný výstup ES|QL](../2%20-%20Elastic%20Stack/results/q6-wind-esql.json), [úplný výstup DSL](../2%20-%20Elastic%20Stack/results/q6-wind-dsl.json).
+**Otázka.** Jak se mezi intervaly průměrné rychlosti větru ve 100 m liší celková, pevninská a mořská větrná výroba a její podíl na veškeré výrobě? [Dotaz ES|QL](../2%20-%20Elastic%20Stack/elk/queries/queries.txt#L231), [ekvivalent Query DSL](../2%20-%20Elastic%20Stack/elk/queries/queries.txt#L261), [úplný výstup ES|QL](../2%20-%20Elastic%20Stack/results/q6-wind-esql.json), [úplný výstup DSL](../2%20-%20Elastic%20Stack/results/q6-wind-dsl.json).
 
 | Interval [km/h] | Hodiny | Průměrná rychlost [km/h] | Průměr vítr [MWh] | Průměr pevnina [MWh] | Průměr moře [MWh] | Podíl na výrobě [%] |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |

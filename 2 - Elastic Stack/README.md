@@ -4,6 +4,8 @@
 
 Práce zkoumá spotřebu a výrobu elektřiny a počasí v Německu v letech 2023 a 2024. Zabezpečený Elastic Stack automaticky připraví šest původních CSV, načte je sedmi pipeline Logstashe a ověří všech pět indexů. [Postup spuštění a ověření](HOWTO.md).
 
+Průzkum vstupů a datový model vysvětlují časové propojování, následné dotazy a osm vizualizací ukazují, co lze z hodinových řad vyčíst. Predikce, kauzální odhad vlivu počasí a úplná bilance přeshraničních toků jsou mimo rozsah. Sada obsahuje provozní časové řady a počasí pro šest bodů. Pro tyto další úlohy by byly potřeba jiné vstupy a ověření modelu.
+
 ## Data
 
 | Sada | Rok | Datové řádky | Velikost [B] |
@@ -76,9 +78,23 @@ Compose vytváří vlastní bridge síť a používá DNS jména služeb. Elasti
 
 V `.env` určuje `STACK_VERSION` tagy Elastic Stacku a `PYTHON_VERSION` tag a otisk pomocného obrazu. Python používá standardní knihovnu a časové zóny dodané přesným obrazem. Porty, účty, haldy a kontejnerové limity lze nastavit podle `.env.example`. Elasticsearch má výchozí haldu 2 GiB a limit 4 GiB, Logstash haldu 1 GiB a limit 2 GiB a Kibana limit 1,5 GiB.
 
+Služby `setup` a `dashboard-init` používají stejný obraz Kibany 9.6.0 a jeho Node.js. Obraz `python:3.14.4-slim` je ve vzoru připnutý i otiskem pro `preprocess`, `plan` a `verify`. Kibana má výchozí limit Node.js old space 1 024 MiB. `setup` a `dashboard-init` mají každá limit 192 MiB, `preprocess` 512 MiB a `plan` i `verify` po 768 MiB. Haldu JVM Elasticsearch a Logstashe nastavují shodné dvojice hodnot `-Xms` a `-Xmx`. [Limity a úložiště](../docs/elk-architecture.md#navržené-prostředky).
+
 Proměnné s koncovkou `_HOST_DIR` nastavují hostitelské cesty k CSV, skriptům a konfiguraci. `DASHBOARD_EXPORT_HOST_FILE` nastavuje cestu k souboru NDJSON. Výchozí hodnoty směřují do struktury repozitáře. Cesty uvnitř kontejnerů jsou součástí rozhraní mezi skripty a pipeline. [Přehled proměnných a cest](HOWTO.md#konfigurovatelné-cesty).
 
 Po připravenosti Elasticsearch služba `setup` ověří účty a účinná mapování. Služba `plan` čeká na úspěch setupu i předzpracování. Před zápisem porovná existující dokumenty podle ID a všech hodnot `_source`. Logstash dostane pouze chybějící řádky. Pokud stejnému ID odpovídá jiný obsah, plánování skončí s chybou a uvede index, ID a rozdíl. Služba `verify` po importu nezávisle znovu čte a kontroluje kompletní data. Kibana čeká na její úspěch. [Pořadí startu a bezpečnostní nastavení](../docs/elk-architecture.md).
+
+Vazby `service_completed_successfully` určují pořadí od `preprocess` a `setup` přes `plan` k Logstashi a od `verify` ke Kibaně. `setup`, `verify` a `dashboard-init` čekají přes `service_healthy` na Elasticsearch, Logstash a Kibanu v tomto pořadí. Všechny tři sondy mají interval 8 s, timeout 6 s a 20 pokusů. Počáteční tolerance je 60 s u Elasticsearch a 75 s u Logstashe i Kibany.
+
+| Sonda | Co ověřuje |
+| --- | --- |
+| Elasticsearch | Autentizovaný `curl` na `/_cluster/health` s `wait_for_status=yellow` a limitem čekání 3 s. Vyžaduje `timed_out: false`. |
+| Logstash | `healthy.sh` vyžaduje zelený `/_health_report` a všech sedm registrovaných pipeline. |
+| Kibana | Přibalený Node.js načte `/api/status` s limitem 4,5 s a vyžaduje `status.overall.level: available`. |
+
+`prepare.py` zkontroluje SHA-256 a připraví normalizované soubory. `security.mjs` ověřuje účty a přes `indexes.mjs` kontroluje šablony a indexy. `plan.py` připraví dávku, Logstash zapíše dokumenty pomocí `create` a `verify.py` porovná výsledky s celým očekávaným obsahem. `dashboard.mjs` následně ověří projektové nastavení času a podle obsahu uložených objektů importuje nebo přeskočí NDJSON.
+
+Volumes `elasticsearch-data` a `kibana-data` uchovávají indexy a místní identitu Kibany. Saved Objects jsou v Elasticsearch. `logstash-data` ukládá stav pipeline a souborových vstupů. `normalized-data`, `pending-data` a `verification-data` uchovají předzpracované vstupy, stav chybějící dávky a kontrolní protokoly. CSV, šablony, konfigurace Logstashe, skripty a export dashboardu jsou read-only bind mounty. [Cesty, obnova a kontroly](HOWTO.md).
 
 Zabezpečení Elasticsearch je zapnuté. V jednouzlové lokální konfiguraci používáme HTTP uvnitř projektové sítě a služby pro hostitele publikujeme na loopbacku. Zadání u jednoho uzlu HTTPS ponechává jako volbu. Logstash má `monitor` pro spojení pluginu a `create_doc` pro pět jmen projektu. [Role a volby správy šablon](../docs/elk-architecture.md#oprávnění-výstupu-logstashe).
 
@@ -130,6 +146,8 @@ Po `Copy-Item .env.example .env` a `docker compose up -d` zpřístupní `dashboa
 
 Souvislé UTC řady a úplné vazby umožňují spojit energetické ukazatele s vybranými meteorologickými body bez násobení národních hodnot. Při modelování je podstatné oddělit denní záření, neúplnou zdrojovou jadernou řadu a skutečnou nulu. Přesná konfigurace meteorologického exportu zůstává nedoložená a porovnání šesti bodů neurčuje celostátní meteorologický průměr.
 
+Obnovitelné zdroje poskytly 54,96 % síťové zátěže za celé období. Výsledky zároveň ukazují rozdílný sezónní průběh fotovoltaiky a větru a 126 hodin, kdy jejich součet překonal zátěž. Pro navazující práci mají smysl další roky a prostorově vážené meteorologické údaje. Srovnání by pak lépe oddělilo běžný sezónní průběh od rozdílů mezi roky. [Výsledky dashboardu](results/README.md).
+
 ## Prohlášení o použití AI
 
 Codex (OpenAI) pomohl rozebrat zadání, vytvořit notebook, ověřit výsledky z původních CSV a připravit návrh datového modelu. Po kontrole definice Open-Meteo byl zpřesněn popis srážek. Značka hodiny u nich označuje konec předchozího srážkového intervalu. Součty srážek a záření se vykazují po lokalitách, aby měly jasný prostorový význam.
@@ -146,6 +164,8 @@ Při tvorbě dashboardu jsem Codex využila k návrhu konfigurace Lens, ověřen
 
 Při automatizaci nasazení jsem Codex využila k ověření rozhraní Kibany, implementaci služby `dashboard-init`, přípravě izolovaných testů a porovnání požadavků prohlížeče s historickými výsledky. Instalovaná Kibana nepovolila přímou cestu `/api/kibana/settings`. Praktická zkouška ověřila export a import objektu `config` samostatného prostoru. Při zkoušce remapování se objekt objevil v exportním API s prodlevou, proto inicializace ověřuje jeho dostupnost opakovaně s časovým limitem. První ověřovací dotaz na počet hodin vyžadoval explicitní formát hranic časového filtru podle jejich přesnosti.
 
+Při závěrečném auditu jsem Codex využila k porovnání bajtů v pracovní kopii, Git indexu a exportu, k opravě atributů CSV a k testům z čistého archivu. Běžné přidání po změně atributů nepřepsalo staré normalizované bloby. Cílené opětovné načtení čtyř souborů do indexu a kontrola původních SHA-256 nápravu ověřily.
+
 ## Zdroje a nástroje
 
 - [Bundesnetzagentur / SMARD – energetická data](https://www.smard.de/en/downloadcenter/download-market-data/)
@@ -154,6 +174,7 @@ Při automatizaci nasazení jsem Codex využila k ověření rozhraní Kibany, i
 - [Creative Commons – CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
 - [Docker – named volumes](https://docs.docker.com/engine/storage/volumes/)
 - [Docker – pořadí při spuštění](https://docs.docker.com/compose/how-tos/startup-order/)
+- [Docker – stažení obrazů služeb](https://docs.docker.com/reference/cli/docker/compose/pull/)
 - [Elastic – agregace date_histogram](https://www.elastic.co/docs/reference/aggregations/search-aggregations-bucket-datehistogram-aggregation)
 - [Elastic – agregace percentiles](https://www.elastic.co/docs/reference/aggregations/search-aggregations-metrics-percentile-aggregation)
 - [Elastic – agregace range](https://www.elastic.co/docs/reference/aggregations/search-aggregations-bucket-range-aggregation)
@@ -178,15 +199,20 @@ Při automatizaci nasazení jsem Codex využila k ověření rozhraní Kibany, i
 - [Elastic – pokročilá nastavení Kibany](https://www.elastic.co/docs/reference/kibana/advanced-settings)
 - [Elastic – simulace indexové šablony](https://www.elastic.co/docs/api/elasticsearch/operation/operation-indices-simulate-index-template)
 - [Elastic – správa uložených objektů a identita](https://www.elastic.co/docs/explore-analyze/find-and-organize/saved-objects)
-- [Elastic – vytvoření prostoru](https://www.elastic.co/docs/api/kibana/operation/operation-post-spaces-space)
 - [Elastic – výstupní plugin Logstashe](https://www.elastic.co/docs/reference/logstash/plugins/plugins-outputs-elasticsearch)
+- [Elastic – vytvoření prostoru](https://www.elastic.co/docs/api/kibana/operation/operation-post-spaces-space)
 - [Elastic – wildcard dotaz](https://www.elastic.co/docs/reference/query-languages/query-dsl/query-dsl-wildcard-query)
+- [Git – atributy souborů](https://git-scm.com/docs/gitattributes)
+- [Git – export Git stromu](https://git-scm.com/docs/git-archive)
 - [IPython](https://ipython.org/)
 - [Jupyter – nbconvert](https://nbconvert.readthedocs.io/)
 - [Matplotlib](https://matplotlib.org/)
+- [Microsoft Edge](https://www.microsoft.com/edge)
 - [NumPy](https://numpy.org/)
+- [OCI Distribution Specification](https://github.com/opencontainers/distribution-spec/blob/main/spec.md)
 - [Open-Meteo – Historical Weather API](https://open-meteo.com/en/docs/historical-weather-api)
 - [pandas](https://pandas.pydata.org/)
+- [PowerShell – Microsoft](https://learn.microsoft.com/en-us/powershell/)
 - [Python – oficiální obraz](https://hub.docker.com/_/python)
 - [Python – zoneinfo](https://docs.python.org/3/library/zoneinfo.html)
 - [Rancher Desktop – rdctl](https://docs.rancherdesktop.io/references/rdctl-command-reference/)

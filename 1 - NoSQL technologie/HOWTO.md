@@ -2,11 +2,16 @@
 
 ## Postup nasazení
 
-Po získání repozitáře (`git clone` nebo rozbalení) otevřete složku `1 - NoSQL technologie`. Při prvním spuštění vytvořte `.env` ze vzoru. Compose po registraci shardů automaticky spustí `data-init`. Příkaz `check` čeká na jeho úspěšné dokončení. Do staršího lokálního `.env` doplňte `MONGO_QUALITY_ANALYST_PASSWORD` podle vzoru a zachovejte dosavadní přihlašovací údaje k existujícím účtům.
+Repozitář získejte příkazem `git clone <URL-repozitáře>` nebo rozbalením odevzdaného archivu. V získané pracovní složce otevřete `1 - NoSQL technologie`. Při prvním spuštění vytvořte `.env` ze vzoru. Compose po registraci shardů automaticky spustí `data-init`. Příkazy `check` slouží k následnému ověření. Při aktualizaci dřívějšího lokálního `.env` případně doplňte `MONGO_QUALITY_ANALYST_PASSWORD` podle vzoru a zachovejte přihlašovací údaje k existujícím účtům.
 
 ```powershell
 Copy-Item .env.example .env
 docker compose up -d
+```
+
+Po dokončení `data-init` ověřte provoz následujícími příkazy.
+
+```powershell
 docker compose run --rm check
 docker compose run --rm check-analysis
 docker compose run --rm check-validation
@@ -21,7 +26,7 @@ docker compose exec mongos mongosh --host 127.0.0.1 --port 27017 --username qual
 ## Požadavky
 
 - Docker Engine s Linux kontejnery a aktuální Docker Compose s podporou podmíněných závislostí. Na Windows odpovídá Linux backend Docker Desktop nebo jiný funkční Linux Docker Engine.
-- Cílová platforma je x86_64 s AVX a 16 GB RAM. Výchozí součet limitů běžících databázových kontejnerů je 6 336 MiB. Skutečné minimum se změří při běhu.
+- Cílová platforma je x86_64 s AVX a 16 GB RAM. Výchozí součet limitů běžících databázových kontejnerů je 6 336 MiB. Další paměť potřebují souběžné jednorázové služby, Docker Engine a operační systém.
 - Skutečný běh ověřen na Windows s Rancher Desktop a Docker Engine 29.9.2 na Linuxu x86_64 ve WSL 2 (`6.6.87.2-microsoft-standard-WSL2`). Compose měl verzi v5.7.0. Při testu perzistence Windows hlásil 34 029 125 632 bajtů RAM (31,69 GiB), Docker Engine 16 605 446 144 bajtů (15,47 GiB). Test na fyzickém 16GB počítači zůstává otevřený.
 
 ## Orientační čas nastartování
@@ -31,7 +36,11 @@ docker compose exec mongos mongosh --host 127.0.0.1 --port 27017 --username qual
 | První start z prázdných volumes s lokálním obrazem | 46,153 s | 326,043 s |
 | Opakovaný start po vytvoření nových kontejnerů se zachovanými volumes | 58,513 s | 157,999 s |
 
-Oba běhy použily `--pull never`. Čas stažení obrazu do prázdné cache ani první start včetně stažení nebyly změřeny. V dřívějším ověření s připraveným obrazem skončilo samotné `up -d` po 36,91 s a od jeho začátku do konce `data-init` uběhlo 245,77 s. Samostatný opakovaný běh služby `data-init` nad úplným stavem tehdy trval 39,95 s a přeskočil všech 103 374 dokumentů. [Měření obou startů při testu perzistence](results/mongodb-persistence.json).
+Oba historické běhy použily `--pull never`. V dřívějším ověření s připraveným obrazem skončilo samotné `up -d` po 36,91 s a od jeho začátku do konce `data-init` uběhlo 245,77 s. Samostatný opakovaný běh služby `data-init` nad úplným stavem tehdy trval 39,95 s a přeskočil všech 103 374 dokumentů. [Měření obou startů při testu perzistence](results/mongodb-persistence.json).
+
+Při závěrečném auditu šel poprvé izolovaný projekt z čistého Git archivu. Od vytvoření prvního kontejneru do konce `data-init` uběhlo **246,18 s**. Opakované `up -d` dosáhlo připravenosti za **46,59 s** od vyvolání a znovuvytvoření všech 20 kontejnerů se zachovanými 13 volumes za **76,27 s**. Po obnově prošly kontroly clusteru, validace i dotazy 1–12.
+
+Samostatný přenos všech linux/amd64 vrstev z registru trval **7,47 s** pro 397 455 063 bajtů. Orientační první start na stejném připojení je tedy **přibližně 4 min 14 s plus rozbalení vrstev**. Je to součet zvlášť měřeného přenosu a čistého běhu s připraveným obrazem. Docker se studenou cache se netestoval. `docker compose pull` nad připraveným obrazem trval 1,83 s. [Metoda a společné výsledky auditu](../docs/final-audit.md#měření-spuštění).
 
 ## Kontrolní seznam
 

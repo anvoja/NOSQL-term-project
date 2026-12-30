@@ -1596,6 +1596,7 @@ Při zpracování první části jsem využila nástroje OpenAI ChatGPT a Codex.
 - Codex jsem využila při implementaci a provedení clusterových experimentů 13–15, kontrole evidence a zpracování CAP a PACELC. Při čtení distribuce v `mongosh` vznikla chyba v řetězení volitelných vlastností. Codex zavedl výslovnou kontrolu přítomnosti statistik před jejich čtením. První výpadkové sondy navíc zachytily timeout jako vyhozenou chybu. Codex doplnil jeho rozpoznávání mezi timeouty potvrzení a oba pokusy zopakoval.
 
 - Při závěrečné revizi jsem využila Codex k porovnání dokumentace se zadáním, k ověření dat po znovuvytvoření kontejnerů a k nezávislému přepočtu metrik z uložených sond. Interpretace byla zpřesněna podle časových značek. Interval 499 ms popisuje jediný timeout a následující úspěšný zápis. Pro srovnání potvrzení byla navíc dopočítána část párů zahájených po prvním pozorování nového primáru.
+- Při závěrečném auditu obou částí jsem využila Codex k ověření vstupních otisků a spuštění z Git archivu. První sběr časů selhal při zpracování výstupu Dockeru. Čas čistého startu MongoDB jsem proto doložila časovými značkami vytvoření kontejnerů a ukončení importu.
 
 ## Zdroje a nástroje
 
@@ -1607,7 +1608,10 @@ Při zpracování první části jsem využila nástroje OpenAI ChatGPT a Codex.
 - [Docker – omezení prostředků kontejnerů](https://docs.docker.com/engine/containers/resource_constraints/)
 - [Docker – pořadí startu služeb](https://docs.docker.com/compose/how-tos/startup-order/)
 - [Docker – řádné zastavení kontejneru](https://docs.docker.com/reference/cli/docker/container/stop/)
+- [Docker – stažení obrazů služeb](https://docs.docker.com/reference/cli/docker/compose/pull/)
 - [Docker – volumes](https://docs.docker.com/engine/storage/volumes/)
+- [Git – atributy souborů](https://git-scm.com/docs/gitattributes)
+- [Git – export Git stromu](https://git-scm.com/docs/git-archive)
 - [ChatGPT – OpenAI](https://chatgpt.com/)
 - [IPython](https://ipython.org/)
 - [Jupyter – nbconvert](https://nbconvert.readthedocs.io/)
@@ -1639,6 +1643,7 @@ Při zpracování první části jsem využila nástroje OpenAI ChatGPT a Codex.
 - [mongosh – MongoDB Shell](https://www.mongodb.com/docs/mongodb-shell/)
 - [Node.js](https://nodejs.org/en)
 - [NumPy](https://numpy.org/)
+- [OCI Distribution Specification](https://github.com/opencontainers/distribution-spec/blob/main/spec.md)
 - [pandas](https://pandas.pydata.org/)
 - [PowerShell – Microsoft](https://learn.microsoft.com/en-us/powershell/)
 - [Python – zoneinfo](https://docs.python.org/3/library/zoneinfo.html)

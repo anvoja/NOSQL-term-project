@@ -4,6 +4,12 @@
 
 # Q1 — Kterých deset hodin mělo v každém roce nejvyšší síťovou zátěž?
 # Výstup: results/q1-peak-demand.json
+# Výřez z 20 hodin: v roce 2024 má nejvyšší dokument timestamp_utc
+# 2024-01-15T10:00:00Z a grid_load_mwh 75508.25.
+# Vysvětlení: bool/filter omezuje území a roky. terms seskupí hodiny podle
+# roku. top_hits vybere deset dokumentů v každé skupině a při stejně vysoké
+# zátěži rozhodne čas UTC. script_fields přidá německý občanský čas.
+# Interpretace: špička roku 2024 byla o 1760.75 MWh vyšší a nastala v 11:00 CET.
 GET /energy-hourly/_search
 {
   "size": 0,
@@ -41,6 +47,11 @@ GET /energy-hourly/_search
 
 # Q2 — Jak se po místních hodinách liší zatížení v pondělí až pátek a o víkendu?
 # Výstup: results/q2-demand-profiles.json
+# Výřez z 24 košů: v 07:00 je průměr Po–Pá 58702.95 MWh a So–Ne 42792.91 MWh.
+# Vysvětlení: terms seskupí místní hodiny. Dva vnořené filtry oddělí víkendy
+# od ostatních dnů. avg a percentiles popíší každou skupinu a bucket_script
+# odečte průměry téže hodiny.
+# Interpretace: největší rozdíl 15910.04 MWh je ráno v 07:00.
 GET /energy-hourly/_search
 {
   "size": 0,
@@ -86,6 +97,11 @@ GET /energy-hourly/_search
 
 # Q3 — Jak se lišila červencová polední pozorování mezi šesti body a oběma roky?
 # Výstup: results/q3-july-weather.json
+# Výřez z 12 skupin: v Kölnu v roce 2023 je nejvyšší teplota 33.4 °C.
+# Vysvětlení: wildcard vybírá zdrojové 12:00 v červenci z textového pole.
+# terms vytvoří skupiny podle roku a lokality. avg a max počítají čtyři metriky.
+# Interpretace: ve všech šesti bodech v roce 2024 průměrná rychlost větru
+# klesla. Výběr odpovídá 13:00 německého letního času.
 GET /energy-weather/_search
 {
   "size": 0,
@@ -116,6 +132,11 @@ GET /energy-weather/_search
 
 # Q4 — Jakou část měsíční síťové zátěže pokryl objem obnovitelné výroby?
 # Výstup: results/q4-monthly-renewables.json
+# Výřez z 24 měsíců: v únoru 2024 je síťová zátěž 39956911.00 MWh
+# a obnovitelná výroba 23595476.00 MWh.
+# Vysvětlení: kalendářní date_histogram používá zónu Europe/Berlin.
+# Dva součty a bucket_script vyjádří poměr za celý měsíc.
+# Interpretace: únorový podíl vzrostl z 48.14 % na 59.05 %.
 GET /energy-hourly/_search
 {
   "size": 0,
@@ -146,6 +167,12 @@ GET /energy-hourly/_search
 
 # Q5 — Kdy výroba z větru a fotovoltaiky překročila síťovou zátěž a v jakém objemu?
 # Výstup: results/q5-negative-residual.json
+# Výřez z 24 měsíců a 126 záporných hodin: červenec 2023 má 18 záporných hodin
+# ze 744 a odpovídající přebytek 41859.50 MWh.
+# Vysvětlení: histogram zachová všechny měsíce. Vnořený filtr vybírá záporné
+# hodiny a top_hits je seřadí chronologicky. Pipeline metriky spočítají objem
+# přebytku a podíl hodin vůči všem hodinám v koši.
+# Interpretace: záporných hodin bylo 51 v roce 2023 a 75 v roce 2024.
 GET /energy-hourly/_search
 {
   "size": 0,
@@ -195,6 +222,12 @@ GET /energy-hourly/_search
 
 # Q6-ESQL — Jak se liší větrná výroba a její podíl mezi rychlostními intervaly?
 # Výstup: results/q6-wind-esql.json
+# Výřez ze šesti intervalů: skupina se spodní mezí 50 km/h má 37 hodin
+# a podíl větru 65.90 %.
+# Vysvětlení: WHERE vybere úplné záznamy, EVAL CASE přiřadí interval a STATS
+# BY spočítá počty, průměry a součty. Další EVAL dělí agregované objemy.
+# Interpretace: podíl větru roste od 5.86 % v prvním intervalu. Nejrychlejší
+# skupina je malá a šest bodů charakterizuje počasí jen přibližně.
 POST /_query
 {
   "query": """
@@ -220,6 +253,11 @@ POST /_query
 
 # Q6-DSL — Ekvivalent Q6 pomocí intervalů range a pipeline agregací.
 # Výstup: results/q6-wind-dsl.json
+# Výřez ze šesti košů: koš s klíčem 50 má doc_count 37 a podíl větru 65.90 %.
+# Vysvětlení: bool/filter vytvoří stejný výběr jako WHERE. range nahrazuje
+# CASE. Metriky uvnitř koše a bucket_script odpovídají STATS a následnému
+# EVAL. bucket_selector vynechá koše bez hodin.
+# Interpretace: všech šest skupin má stejné počty i metriky v obou jazycích.
 GET /energy-hourly/_search
 {
   "size": 0,

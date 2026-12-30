@@ -27,6 +27,6 @@ Pokud se potvrdí podklad Copernicus, doplní se viditelné označení služby C
 
 ## Provedené úpravy
 
-Původní CSV jsou uložena beze změny. Odvozené tabulky, profilace a grafy v notebooku vznikly převodem typů, převodem hodinových časů na UTC a agregací podle období a lokality. Jaderné nuly použité pouze v označeném odvozeném výpočtu za rok 2024 jsou analytický předpoklad doložený v notebooku. Denní záření zůstává na úrovni kalendářního dne původního meteorologického exportu.
+Původní CSV jsou uložena beze změny. Git zachovává konce řádků CRLF u čtyř souborů SMARD a LF u obou souborů Open-Meteo. Odvozené tabulky, profilace a grafy v notebooku vznikly převodem typů, převodem hodinových časů na UTC a agregací podle období a lokality. Jaderné nuly použité pouze v označeném odvozeném výpočtu za rok 2024 jsou analytický předpoklad doložený v notebooku. Denní záření zůstává na úrovni kalendářního dne původního meteorologického exportu.
 
 Automatický import ověřuje stejné otisky SHA-256. Šest archivních CSV čte v režimu jen pro čtení. Oddělené mezivýstupy zachovávají název zdrojového souboru, skutečný rok exportu, původní jaderný token a metadata meteorologického posunu. Integrovaný index odkazuje na tři zdrojové soubory daného roku. Počasí se před spojením průměruje ze šesti lokalit. [Datový model a přesná pravidla převodu](../../docs/elk-data-model.md).

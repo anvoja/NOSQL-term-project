@@ -1,0 +1,1669 @@
+{
+  "test_date": "2026-12-30",
+  "status": "technical_audit_passed",
+  "methodology": {
+    "runtime_archive": "Created with git archive from a temporary index and extracted before both isolated starts.",
+    "empty_cache": "Registry transfer measured separately; Docker unpack and an end-to-end cold-cache start were not measured.",
+    "physical_host": "Docker Engine 29.9.2, Compose 5.7.0, x86_64 Linux in WSL 2; 16605442048 engine RAM bytes; no physical 16 GB test.",
+    "analytical_requests": "The seven parsed Elastic requests are identical before and after the documentation-only comments."
+  },
+  "runtime_archive": {
+    "tree": "280ef052be2231b3750b85ca449b458803400793",
+    "archive_sha256": "0e0b4f74c2579eed25971565944c6a5ceb7c60efb4f1fd4d6366bc112720a37b",
+    "archive_files": 123,
+    "largest_file": "1 - NoSQL technologie/data/production_records.json",
+    "largest_bytes": 11096521,
+    "inputs": {
+      "2 - Elastic Stack/data/consumption/consumption_2023.csv": {
+        "expected": "8dc7830ac8bae84bae7aa2998c53c616ebf122769d1a306e4b418da58b05af75",
+        "working_tree": "8dc7830ac8bae84bae7aa2998c53c616ebf122769d1a306e4b418da58b05af75",
+        "git_index": "8dc7830ac8bae84bae7aa2998c53c616ebf122769d1a306e4b418da58b05af75",
+        "git_archive": "8dc7830ac8bae84bae7aa2998c53c616ebf122769d1a306e4b418da58b05af75",
+        "extracted": "8dc7830ac8bae84bae7aa2998c53c616ebf122769d1a306e4b418da58b05af75"
+      },
+      "2 - Elastic Stack/data/consumption/consumption_2024.csv": {
+        "expected": "ca773d58710a305d059c6c918be3453e7ecd7c9cd4a756540f6c0d98b6a74a8b",
+        "working_tree": "ca773d58710a305d059c6c918be3453e7ecd7c9cd4a756540f6c0d98b6a74a8b",
+        "git_index": "ca773d58710a305d059c6c918be3453e7ecd7c9cd4a756540f6c0d98b6a74a8b",
+        "git_archive": "ca773d58710a305d059c6c918be3453e7ecd7c9cd4a756540f6c0d98b6a74a8b",
+        "extracted": "ca773d58710a305d059c6c918be3453e7ecd7c9cd4a756540f6c0d98b6a74a8b"
+      },
+      "2 - Elastic Stack/data/generation/generation_2023.csv": {
+        "expected": "8fb88656d48e8b31125862c592e959295e25022dc90dab71f763a783d346e336",
+        "working_tree": "8fb88656d48e8b31125862c592e959295e25022dc90dab71f763a783d346e336",
+        "git_index": "8fb88656d48e8b31125862c592e959295e25022dc90dab71f763a783d346e336",
+        "git_archive": "8fb88656d48e8b31125862c592e959295e25022dc90dab71f763a783d346e336",
+        "extracted": "8fb88656d48e8b31125862c592e959295e25022dc90dab71f763a783d346e336"
+      },
+      "2 - Elastic Stack/data/generation/generation_2024.csv": {
+        "expected": "189a3fb24e889c5d23f9976d0bd0fe534802f214d3b6a239d70eabf9dccb28f4",
+        "working_tree": "189a3fb24e889c5d23f9976d0bd0fe534802f214d3b6a239d70eabf9dccb28f4",
+        "git_index": "189a3fb24e889c5d23f9976d0bd0fe534802f214d3b6a239d70eabf9dccb28f4",
+        "git_archive": "189a3fb24e889c5d23f9976d0bd0fe534802f214d3b6a239d70eabf9dccb28f4",
+        "extracted": "189a3fb24e889c5d23f9976d0bd0fe534802f214d3b6a239d70eabf9dccb28f4"
+      },
+      "2 - Elastic Stack/data/weather/weather_2023.csv": {
+        "expected": "1b07dd8493c87a9e09cd739f5e014081762340f834d6d9b79cc00204e5d6f2b3",
+        "working_tree": "1b07dd8493c87a9e09cd739f5e014081762340f834d6d9b79cc00204e5d6f2b3",
+        "git_index": "1b07dd8493c87a9e09cd739f5e014081762340f834d6d9b79cc00204e5d6f2b3",
+        "git_archive": "1b07dd8493c87a9e09cd739f5e014081762340f834d6d9b79cc00204e5d6f2b3",
+        "extracted": "1b07dd8493c87a9e09cd739f5e014081762340f834d6d9b79cc00204e5d6f2b3"
+      },
+      "2 - Elastic Stack/data/weather/weather_2024.csv": {
+        "expected": "9c5328785f3eff80f4d13fd362633064483a401bf2715cabac3d8c88f4b8c49d",
+        "working_tree": "9c5328785f3eff80f4d13fd362633064483a401bf2715cabac3d8c88f4b8c49d",
+        "git_index": "9c5328785f3eff80f4d13fd362633064483a401bf2715cabac3d8c88f4b8c49d",
+        "git_archive": "9c5328785f3eff80f4d13fd362633064483a401bf2715cabac3d8c88f4b8c49d",
+        "extracted": "9c5328785f3eff80f4d13fd362633064483a401bf2715cabac3d8c88f4b8c49d"
+      },
+      "1 - NoSQL technologie/data/products.json": {
+        "expected": "af363b7d8c2e96df6fa45e18c33526e60dc71d23be6be00184cf4d081d879795",
+        "working_tree": "af363b7d8c2e96df6fa45e18c33526e60dc71d23be6be00184cf4d081d879795",
+        "git_index": "af363b7d8c2e96df6fa45e18c33526e60dc71d23be6be00184cf4d081d879795",
+        "git_archive": "af363b7d8c2e96df6fa45e18c33526e60dc71d23be6be00184cf4d081d879795",
+        "extracted": "af363b7d8c2e96df6fa45e18c33526e60dc71d23be6be00184cf4d081d879795"
+      },
+      "1 - NoSQL technologie/data/production_records.json": {
+        "expected": "07d13ec03d6527a6414aa43edd616c4be9b9fad95264abcdb3e4d01d3271d1e7",
+        "working_tree": "07d13ec03d6527a6414aa43edd616c4be9b9fad95264abcdb3e4d01d3271d1e7",
+        "git_index": "07d13ec03d6527a6414aa43edd616c4be9b9fad95264abcdb3e4d01d3271d1e7",
+        "git_archive": "07d13ec03d6527a6414aa43edd616c4be9b9fad95264abcdb3e4d01d3271d1e7",
+        "extracted": "07d13ec03d6527a6414aa43edd616c4be9b9fad95264abcdb3e4d01d3271d1e7"
+      },
+      "1 - NoSQL technologie/data/inspections.json": {
+        "expected": "7c3add60f95699856b2dbc9963579e2806e17285f56687fda81c51765bd32914",
+        "working_tree": "7c3add60f95699856b2dbc9963579e2806e17285f56687fda81c51765bd32914",
+        "git_index": "7c3add60f95699856b2dbc9963579e2806e17285f56687fda81c51765bd32914",
+        "git_archive": "7c3add60f95699856b2dbc9963579e2806e17285f56687fda81c51765bd32914",
+        "extracted": "7c3add60f95699856b2dbc9963579e2806e17285f56687fda81c51765bd32914"
+      }
+    }
+  },
+  "mongo": {
+    "version": "9.0.9",
+    "startup": {
+      "clean": {
+        "project": "precast-cluster-final-audit",
+        "exit_code": 0,
+        "compose_seconds": null,
+        "ready_seconds": 246.176834,
+        "ready_basis": "earliest container creation to initializer exit (Docker timestamps)",
+        "volumes_before": [],
+        "volumes_after": [
+          "precast-cluster-final-audit_cfg-1-data",
+          "precast-cluster-final-audit_cfg-2-data",
+          "precast-cluster-final-audit_cfg-3-data",
+          "precast-cluster-final-audit_mongo-keyfile",
+          "precast-cluster-final-audit_shard01-1-data",
+          "precast-cluster-final-audit_shard01-2-data",
+          "precast-cluster-final-audit_shard01-3-data",
+          "precast-cluster-final-audit_shard02-1-data",
+          "precast-cluster-final-audit_shard02-2-data",
+          "precast-cluster-final-audit_shard02-3-data",
+          "precast-cluster-final-audit_shard03-1-data",
+          "precast-cluster-final-audit_shard03-2-data",
+          "precast-cluster-final-audit_shard03-3-data"
+        ],
+        "memory_after_init": [
+          "precast-cluster-final-audit-cfg-1-1 150.2MiB / 448MiB",
+          "precast-cluster-final-audit-cfg-2-1 141.8MiB / 448MiB",
+          "precast-cluster-final-audit-cfg-3-1 144.3MiB / 448MiB",
+          "precast-cluster-final-audit-mongos-1 83.58MiB / 384MiB",
+          "precast-cluster-final-audit-shard01-1-1 223.7MiB / 512MiB",
+          "precast-cluster-final-audit-shard01-2-1 193.2MiB / 512MiB",
+          "precast-cluster-final-audit-shard01-3-1 199.6MiB / 512MiB",
+          "precast-cluster-final-audit-shard02-1-1 193.6MiB / 512MiB",
+          "precast-cluster-final-audit-shard02-2-1 197MiB / 512MiB",
+          "precast-cluster-final-audit-shard02-3-1 197.5MiB / 512MiB",
+          "precast-cluster-final-audit-shard03-1-1 197.3MiB / 512MiB",
+          "precast-cluster-final-audit-shard03-2-1 205.5MiB / 512MiB",
+          "precast-cluster-final-audit-shard03-3-1 194.2MiB / 512MiB"
+        ],
+        "recreated": 0,
+        "swap_limit_warning": true,
+        "services": {
+          "cfg-1": {
+            "status": "running",
+            "exit_code": 0,
+            "restarts": 0,
+            "oom_killed": false,
+            "started": "2026-12-30T21:16:19.788424278Z",
+            "finished": "0001-01-01T00:00:00Z",
+            "health": "healthy",
+            "created": "2026-12-30T21:16:15.907671943Z"
+          },
+          "cfg-2": {
+            "status": "running",
+            "exit_code": 0,
+            "restarts": 0,
+            "oom_killed": false,
+            "started": "2026-12-30T21:16:18.311684692Z",
+            "finished": "0001-01-01T00:00:00Z",
+            "health": "healthy",
+            "created": "2026-12-30T21:16:15.898159727Z"
+          },
+          "cfg-3": {
+            "status": "running",
+            "exit_code": 0,
+            "restarts": 0,
+            "oom_killed": false,
+            "started": "2026-12-30T21:16:18.725572194Z",
+            "finished": "0001-01-01T00:00:00Z",
+            "health": "healthy",
+            "created": "2026-12-30T21:16:15.899228917Z"
+          },
+          "data-init": {
+            "status": "exited",
+            "exit_code": 0,
+            "restarts": 0,
+            "oom_killed": false,
+            "started": "2026-12-30T21:16:51.19593853Z",
+            "finished": "2026-12-30T21:20:21.989994348Z",
+            "health": null,
+            "created": "2026-12-30T21:16:17.118869958Z"
+          },
+          "init-cluster": {
+            "status": "exited",
+            "exit_code": 0,
+            "restarts": 0,
+            "oom_killed": false,
+            "started": "2026-12-30T21:16:46.075796215Z",
+            "finished": "2026-12-30T21:16:50.759759363Z",
+            "health": null,
+            "created": "2026-12-30T21:16:16.702374868Z"
+          },
+          "init-csrs": {
+            "status": "exited",
+            "exit_code": 0,
+            "restarts": 0,
+            "oom_killed": false,
+            "started": "2026-12-30T21:16:25.455250358Z",
+            "finished": "2026-12-30T21:16:38.799089142Z",
+            "health": null,
+            "created": "2026-12-30T21:16:16.347197622Z"
+          },
+          "init-shard01": {
+            "status": "exited",
+            "exit_code": 0,
+            "restarts": 0,
+            "oom_killed": false,
+            "started": "2026-12-30T21:16:25.687348946Z",
+            "finished": "2026-12-30T21:16:39.998724713Z",
+            "health": null,
+            "created": "2026-12-30T21:16:16.354887975Z"
+          },
+          "init-shard02": {
+            "status": "exited",
+            "exit_code": 0,
+            "restarts": 0,
+            "oom_killed": false,
+            "started": "2026-12-30T21:16:25.284417151Z",
+            "finished": "2026-12-30T21:16:39.730874939Z",
+            "health": null,
+            "created": "2026-12-30T21:16:16.357990509Z"
+          },
+          "init-shard03": {
+            "status": "exited",
+            "exit_code": 0,
+            "restarts": 0,
+            "oom_killed": false,
+            "started": "2026-12-30T21:16:25.945886719Z",
+            "finished": "2026-12-30T21:16:39.037316304Z",
+            "health": null,
+            "created": "2026-12-30T21:16:16.363458725Z"
+          },
+          "key-init": {
+            "status": "exited",
+            "exit_code": 0,
+            "restarts": 0,
+            "oom_killed": false,
+            "started": "2026-12-30T21:16:17.208802134Z",
+            "finished": "2026-12-30T21:16:17.492402754Z",
+            "health": null,
+            "created": "2026-12-30T21:16:15.813160985Z"
+          },
+          "mongos": {
+            "status": "running",
+            "exit_code": 0,
+            "restarts": 0,
+            "oom_killed": false,
+            "started": "2026-12-30T21:16:40.324362789Z",
+            "finished": "0001-01-01T00:00:00Z",
+            "health": "healthy",
+            "created": "2026-12-30T21:16:16.485784546Z"
+          },
+          "shard01-1": {
+            "status": "running",
+            "exit_code": 0,
+            "restarts": 0,
+            "oom_killed": false,
+            "started": "2026-12-30T21:16:17.86597028Z",
+            "finished": "0001-01-01T00:00:00Z",
+            "health": "healthy",
+            "created": "2026-12-30T21:16:15.922033185Z"
+          },
+          "shard01-2": {
+            "status": "running",
+            "exit_code": 0,
+            "restarts": 0,
+            "oom_killed": false,
+            "started": "2026-12-30T21:16:18.969680099Z",
+            "finished": "0001-01-01T00:00:00Z",
+            "health": "healthy",
+            "created": "2026-12-30T21:16:15.900288587Z"
+          },
+          "shard01-3": {
+            "status": "running",
+            "exit_code": 0,
+            "restarts": 0,
+            "oom_killed": false,
+            "started": "2026-12-30T21:16:19.95575137Z",
+            "finished": "0001-01-01T00:00:00Z",
+            "health": "healthy",
+            "created": "2026-12-30T21:16:15.900989056Z"
+          },
+          "shard02-1": {
+            "status": "running",
+            "exit_code": 0,
+            "restarts": 0,
+            "oom_killed": false,
+            "started": "2026-12-30T21:16:19.605927805Z",
+            "finished": "0001-01-01T00:00:00Z",
+            "health": "healthy",
+            "created": "2026-12-30T21:16:15.914100095Z"
+          },
+          "shard02-2": {
+            "status": "running",
+            "exit_code": 0,
+            "restarts": 0,
+            "oom_killed": false,
+            "started": "2026-12-30T21:16:19.188265258Z",
+            "finished": "0001-01-01T00:00:00Z",
+            "health": "healthy",
+            "created": "2026-12-30T21:16:15.896715785Z"
+          },
+          "shard02-3": {
+            "status": "running",
+            "exit_code": 0,
+            "restarts": 0,
+            "oom_killed": false,
+            "started": "2026-12-30T21:16:19.393557786Z",
+            "finished": "0001-01-01T00:00:00Z",
+            "health": "healthy",
+            "created": "2026-12-30T21:16:15.915862798Z"
+          },
+          "shard03-1": {
+            "status": "running",
+            "exit_code": 0,
+            "restarts": 0,
+            "oom_killed": false,
+            "started": "2026-12-30T21:16:18.527098188Z",
+            "finished": "0001-01-01T00:00:00Z",
+            "health": "healthy",
+            "created": "2026-12-30T21:16:15.907479733Z"
+          },
+          "shard03-2": {
+            "status": "running",
+            "exit_code": 0,
+            "restarts": 0,
+            "oom_killed": false,
+            "started": "2026-12-30T21:16:18.118450446Z",
+            "finished": "0001-01-01T00:00:00Z",
+            "health": "healthy",
+            "created": "2026-12-30T21:16:15.929197576Z"
+          },
+          "shard03-3": {
+            "status": "running",
+            "exit_code": 0,
+            "restarts": 0,
+            "oom_killed": false,
+            "started": "2026-12-30T21:16:20.194908465Z",
+            "finished": "0001-01-01T00:00:00Z",
+            "health": "healthy",
+            "created": "2026-12-30T21:16:15.90869203Z"
+          }
+        },
+        "initialization": [
+          "products: imported=14094, matched=0, skipped=0",
+          "production_records: imported=44667, matched=0, skipped=0",
+          "inspections: imported=44613, matched=0, skipped=0",
+          "Application validated and initialized in 209.68s."
+        ]
+      },
+      "repeat": {
+        "project": "precast-cluster-final-audit",
+        "exit_code": 0,
+        "compose_seconds": 5.256371499999659,
+        "ready_seconds": 46.59342160000233,
+        "ready_basis": "compose invocation to observing initializer exit",
+        "volumes_before": [
+          "precast-cluster-final-audit_cfg-1-data",
+          "precast-cluster-final-audit_cfg-2-data",
+          "precast-cluster-final-audit_cfg-3-data",
+          "precast-cluster-final-audit_mongo-keyfile",
+          "precast-cluster-final-audit_shard01-1-data",
+          "precast-cluster-final-audit_shard01-2-data",
+          "precast-cluster-final-audit_shard01-3-data",
+          "precast-cluster-final-audit_shard02-1-data",
+          "precast-cluster-final-audit_shard02-2-data",
+          "precast-cluster-final-audit_shard02-3-data",
+          "precast-cluster-final-audit_shard03-1-data",
+          "precast-cluster-final-audit_shard03-2-data",
+          "precast-cluster-final-audit_shard03-3-data"
+        ],
+        "volumes_after": [
+          "precast-cluster-final-audit_cfg-1-data",
+          "precast-cluster-final-audit_cfg-2-data",
+          "precast-cluster-final-audit_cfg-3-data",
+          "precast-cluster-final-audit_mongo-keyfile",
+          "precast-cluster-final-audit_shard01-1-data",
+          "precast-cluster-final-audit_shard01-2-data",
+          "precast-cluster-final-audit_shard01-3-data",
+          "precast-cluster-final-audit_shard02-1-data",
+          "precast-cluster-final-audit_shard02-2-data",
+          "precast-cluster-final-audit_shard02-3-data",
+          "precast-cluster-final-audit_shard03-1-data",
+          "precast-cluster-final-audit_shard03-2-data",
+          "precast-cluster-final-audit_shard03-3-data"
+        ],
+        "memory_after_init": [
+          "precast-cluster-final-audit-cfg-1-1 150.4MiB / 448MiB",
+          "precast-cluster-final-audit-cfg-2-1 144.3MiB / 448MiB",
+          "precast-cluster-final-audit-cfg-3-1 145MiB / 448MiB",
+          "precast-cluster-final-audit-mongos-1 89.29MiB / 384MiB",
+          "precast-cluster-final-audit-shard01-1-1 228.4MiB / 512MiB",
+          "precast-cluster-final-audit-shard01-2-1 196.1MiB / 512MiB",
+          "precast-cluster-final-audit-shard01-3-1 201.7MiB / 512MiB",
+          "precast-cluster-final-audit-shard02-1-1 198.6MiB / 512MiB",
+          "precast-cluster-final-audit-shard02-2-1 199.4MiB / 512MiB",
+          "precast-cluster-final-audit-shard02-3-1 199.8MiB / 512MiB",
+          "precast-cluster-final-audit-shard03-1-1 201.1MiB / 512MiB",
+          "precast-cluster-final-audit-shard03-2-1 207.1MiB / 512MiB",
+          "precast-cluster-final-audit-shard03-3-1 197MiB / 512MiB"
+        ],
+        "recreated": 0,
+        "swap_limit_warning": false,
+        "services": {
+          "cfg-1": {
+            "status": "running",
+            "exit_code": 0,
+            "restarts": 0,
+            "oom_killed": false,
+            "started": "2026-12-30T21:16:19.788424278Z",
+            "finished": "0001-01-01T00:00:00Z",
+            "health": "healthy",
+            "created": "2026-12-30T21:16:15.907671943Z"
+          },
+          "cfg-2": {
+            "status": "running",
+            "exit_code": 0,
+            "restarts": 0,
+            "oom_killed": false,
+            "started": "2026-12-30T21:16:18.311684692Z",
+            "finished": "0001-01-01T00:00:00Z",
+            "health": "healthy",
+            "created": "2026-12-30T21:16:15.898159727Z"
+          },
+          "cfg-3": {
+            "status": "running",
+            "exit_code": 0,
+            "restarts": 0,
+            "oom_killed": false,
+            "started": "2026-12-30T21:16:18.725572194Z",
+            "finished": "0001-01-01T00:00:00Z",
+            "health": "healthy",
+            "created": "2026-12-30T21:16:15.899228917Z"
+          },
+          "data-init": {
+            "status": "exited",
+            "exit_code": 0,
+            "restarts": 0,
+            "oom_killed": false,
+            "started": "2026-12-30T21:20:33.271874461Z",
+            "finished": "2026-12-30T21:21:11.75321818Z",
+            "health": null,
+            "created": "2026-12-30T21:16:17.118869958Z"
+          },
+          "init-cluster": {
+            "status": "exited",
+            "exit_code": 0,
+            "restarts": 0,
+            "oom_killed": false,
+            "started": "2026-12-30T21:20:32.12631072Z",
+            "finished": "2026-12-30T21:20:33.023622749Z",
+            "health": null,
+            "created": "2026-12-30T21:16:16.702374868Z"
+          },
+          "init-csrs": {
+            "status": "exited",
+            "exit_code": 0,
+            "restarts": 0,
+            "oom_killed": false,
+            "started": "2026-12-30T21:20:29.586251975Z",
+            "finished": "2026-12-30T21:20:31.168975826Z",
+            "health": null,
+            "created": "2026-12-30T21:16:16.347197622Z"
+          },
+          "init-shard01": {
+            "status": "exited",
+            "exit_code": 0,
+            "restarts": 0,
+            "oom_killed": false,
+            "started": "2026-12-30T21:20:29.964423506Z",
+            "finished": "2026-12-30T21:20:31.781320893Z",
+            "health": null,
+            "created": "2026-12-30T21:16:16.354887975Z"
+          },
+          "init-shard02": {
+            "status": "exited",
+            "exit_code": 0,
+            "restarts": 0,
+            "oom_killed": false,
+            "started": "2026-12-30T21:20:29.856353779Z",
+            "finished": "2026-12-30T21:20:31.629824555Z",
+            "health": null,
+            "created": "2026-12-30T21:16:16.357990509Z"
+          },
+          "init-shard03": {
+            "status": "exited",
+            "exit_code": 0,
+            "restarts": 0,
+            "oom_killed": false,
+            "started": "2026-12-30T21:20:29.738920776Z",
+            "finished": "2026-12-30T21:20:31.537907473Z",
+            "health": null,
+            "created": "2026-12-30T21:16:16.363458725Z"
+          },
+          "key-init": {
+            "status": "exited",
+            "exit_code": 0,
+            "restarts": 0,
+            "oom_killed": false,
+            "started": "2026-12-30T21:20:28.919534852Z",
+            "finished": "2026-12-30T21:20:29.070879167Z",
+            "health": null,
+            "created": "2026-12-30T21:16:15.813160985Z"
+          },
+          "mongos": {
+            "status": "running",
+            "exit_code": 0,
+            "restarts": 0,
+            "oom_killed": false,
+            "started": "2026-12-30T21:16:40.324362789Z",
+            "finished": "0001-01-01T00:00:00Z",
+            "health": "healthy",
+            "created": "2026-12-30T21:16:16.485784546Z"
+          },
+          "shard01-1": {
+            "status": "running",
+            "exit_code": 0,
+            "restarts": 0,
+            "oom_killed": false,
+            "started": "2026-12-30T21:16:17.86597028Z",
+            "finished": "0001-01-01T00:00:00Z",
+            "health": "healthy",
+            "created": "2026-12-30T21:16:15.922033185Z"
+          },
+          "shard01-2": {
+            "status": "running",
+            "exit_code": 0,
+            "restarts": 0,
+            "oom_killed": false,
+            "started": "2026-12-30T21:16:18.969680099Z",
+            "finished": "0001-01-01T00:00:00Z",
+            "health": "healthy",
+            "created": "2026-12-30T21:16:15.900288587Z"
+          },
+          "shard01-3": {
+            "status": "running",
+            "exit_code": 0,
+            "restarts": 0,
+            "oom_killed": false,
+            "started": "2026-12-30T21:16:19.95575137Z",
+            "finished": "0001-01-01T00:00:00Z",
+            "health": "healthy",
+            "created": "2026-12-30T21:16:15.900989056Z"
+          },
+          "shard02-1": {
+            "status": "running",
+            "exit_code": 0,
+            "restarts": 0,
+            "oom_killed": false,
+            "started": "2026-12-30T21:16:19.605927805Z",
+            "finished": "0001-01-01T00:00:00Z",
+            "health": "healthy",
+            "created": "2026-12-30T21:16:15.914100095Z"
+          },
+          "shard02-2": {
+            "status": "running",
+            "exit_code": 0,
+            "restarts": 0,
+            "oom_killed": false,
+            "started": "2026-12-30T21:16:19.188265258Z",
+            "finished": "0001-01-01T00:00:00Z",
+            "health": "healthy",
+            "created": "2026-12-30T21:16:15.896715785Z"
+          },
+          "shard02-3": {
+            "status": "running",
+            "exit_code": 0,
+            "restarts": 0,
+            "oom_killed": false,
+            "started": "2026-12-30T21:16:19.393557786Z",
+            "finished": "0001-01-01T00:00:00Z",
+            "health": "healthy",
+            "created": "2026-12-30T21:16:15.915862798Z"
+          },
+          "shard03-1": {
+            "status": "running",
+            "exit_code": 0,
+            "restarts": 0,
+            "oom_killed": false,
+            "started": "2026-12-30T21:16:18.527098188Z",
+            "finished": "0001-01-01T00:00:00Z",
+            "health": "healthy",
+            "created": "2026-12-30T21:16:15.907479733Z"
+          },
+          "shard03-2": {
+            "status": "running",
+            "exit_code": 0,
+            "restarts": 0,
+            "oom_killed": false,
+            "started": "2026-12-30T21:16:18.118450446Z",
+            "finished": "0001-01-01T00:00:00Z",
+            "health": "healthy",
+            "created": "2026-12-30T21:16:15.929197576Z"
+          },
+          "shard03-3": {
+            "status": "running",
+            "exit_code": 0,
+            "restarts": 0,
+            "oom_killed": false,
+            "started": "2026-12-30T21:16:20.194908465Z",
+            "finished": "0001-01-01T00:00:00Z",
+            "health": "healthy",
+            "created": "2026-12-30T21:16:15.90869203Z"
+          }
+        },
+        "initialization": [
+          "products: imported=0, matched=0, skipped=14094",
+          "production_records: imported=0, matched=0, skipped=44667",
+          "inspections: imported=0, matched=0, skipped=44613",
+          "Application validated and initialized in 37.48s."
+        ]
+      },
+      "recreate": {
+        "project": "precast-cluster-final-audit",
+        "exit_code": 0,
+        "compose_seconds": 35.515494899998885,
+        "ready_seconds": 76.26589619999868,
+        "ready_basis": "compose invocation to observing initializer exit",
+        "volumes_before": [
+          "precast-cluster-final-audit_cfg-1-data",
+          "precast-cluster-final-audit_cfg-2-data",
+          "precast-cluster-final-audit_cfg-3-data",
+          "precast-cluster-final-audit_mongo-keyfile",
+          "precast-cluster-final-audit_shard01-1-data",
+          "precast-cluster-final-audit_shard01-2-data",
+          "precast-cluster-final-audit_shard01-3-data",
+          "precast-cluster-final-audit_shard02-1-data",
+          "precast-cluster-final-audit_shard02-2-data",
+          "precast-cluster-final-audit_shard02-3-data",
+          "precast-cluster-final-audit_shard03-1-data",
+          "precast-cluster-final-audit_shard03-2-data",
+          "precast-cluster-final-audit_shard03-3-data"
+        ],
+        "volumes_after": [
+          "precast-cluster-final-audit_cfg-1-data",
+          "precast-cluster-final-audit_cfg-2-data",
+          "precast-cluster-final-audit_cfg-3-data",
+          "precast-cluster-final-audit_mongo-keyfile",
+          "precast-cluster-final-audit_shard01-1-data",
+          "precast-cluster-final-audit_shard01-2-data",
+          "precast-cluster-final-audit_shard01-3-data",
+          "precast-cluster-final-audit_shard02-1-data",
+          "precast-cluster-final-audit_shard02-2-data",
+          "precast-cluster-final-audit_shard02-3-data",
+          "precast-cluster-final-audit_shard03-1-data",
+          "precast-cluster-final-audit_shard03-2-data",
+          "precast-cluster-final-audit_shard03-3-data"
+        ],
+        "memory_after_init": [
+          "precast-cluster-final-audit-cfg-1-1 236.1MiB / 448MiB",
+          "precast-cluster-final-audit-cfg-2-1 241.8MiB / 448MiB",
+          "precast-cluster-final-audit-cfg-3-1 233.5MiB / 448MiB",
+          "precast-cluster-final-audit-mongos-1 37.96MiB / 384MiB",
+          "precast-cluster-final-audit-shard01-1-1 246.6MiB / 512MiB",
+          "precast-cluster-final-audit-shard01-2-1 228.4MiB / 512MiB",
+          "precast-cluster-final-audit-shard01-3-1 229.7MiB / 512MiB",
+          "precast-cluster-final-audit-shard02-1-1 246.4MiB / 512MiB",
+          "precast-cluster-final-audit-shard02-2-1 229.8MiB / 512MiB",
+          "precast-cluster-final-audit-shard02-3-1 227MiB / 512MiB",
+          "precast-cluster-final-audit-shard03-1-1 232.1MiB / 512MiB",
+          "precast-cluster-final-audit-shard03-2-1 242.6MiB / 512MiB",
+          "precast-cluster-final-audit-shard03-3-1 378.4MiB / 512MiB"
+        ],
+        "recreated": 20,
+        "swap_limit_warning": true,
+        "services": {
+          "cfg-1": {
+            "status": "running",
+            "exit_code": 0,
+            "restarts": 0,
+            "oom_killed": false,
+            "started": "2026-12-30T21:21:56.977508703Z",
+            "finished": "0001-01-01T00:00:00Z",
+            "health": "healthy",
+            "created": "2026-12-30T21:21:54.110183565Z"
+          },
+          "cfg-2": {
+            "status": "running",
+            "exit_code": 0,
+            "restarts": 0,
+            "oom_killed": false,
+            "started": "2026-12-30T21:21:57.190363102Z",
+            "finished": "0001-01-01T00:00:00Z",
+            "health": "healthy",
+            "created": "2026-12-30T21:21:54.107409971Z"
+          },
+          "cfg-3": {
+            "status": "running",
+            "exit_code": 0,
+            "restarts": 0,
+            "oom_killed": false,
+            "started": "2026-12-30T21:21:58.550047489Z",
+            "finished": "0001-01-01T00:00:00Z",
+            "health": "healthy",
+            "created": "2026-12-30T21:21:54.136863922Z"
+          },
+          "data-init": {
+            "status": "exited",
+            "exit_code": 0,
+            "restarts": 0,
+            "oom_killed": false,
+            "started": "2026-12-30T21:22:27.663123202Z",
+            "finished": "2026-12-30T21:23:06.280143198Z",
+            "health": null,
+            "created": "2026-12-30T21:21:56.131017429Z"
+          },
+          "init-cluster": {
+            "status": "exited",
+            "exit_code": 0,
+            "restarts": 0,
+            "oom_killed": false,
+            "started": "2026-12-30T21:22:26.538979625Z",
+            "finished": "2026-12-30T21:22:27.367675211Z",
+            "health": null,
+            "created": "2026-12-30T21:21:55.562999809Z"
+          },
+          "init-csrs": {
+            "status": "exited",
+            "exit_code": 0,
+            "restarts": 0,
+            "oom_killed": false,
+            "started": "2026-12-30T21:22:04.270993875Z",
+            "finished": "2026-12-30T21:22:09.943729378Z",
+            "health": null,
+            "created": "2026-12-30T21:21:54.941695116Z"
+          },
+          "init-shard01": {
+            "status": "exited",
+            "exit_code": 0,
+            "restarts": 0,
+            "oom_killed": false,
+            "started": "2026-12-30T21:22:14.209848496Z",
+            "finished": "2026-12-30T21:22:20.319030014Z",
+            "health": null,
+            "created": "2026-12-30T21:21:54.942255942Z"
+          },
+          "init-shard02": {
+            "status": "exited",
+            "exit_code": 0,
+            "restarts": 0,
+            "oom_killed": false,
+            "started": "2026-12-30T21:22:15.035406903Z",
+            "finished": "2026-12-30T21:22:20.455142795Z",
+            "health": null,
+            "created": "2026-12-30T21:21:54.917578734Z"
+          },
+          "init-shard03": {
+            "status": "exited",
+            "exit_code": 0,
+            "restarts": 0,
+            "oom_killed": false,
+            "started": "2026-12-30T21:22:13.897350827Z",
+            "finished": "2026-12-30T21:22:20.12584583Z",
+            "health": null,
+            "created": "2026-12-30T21:21:54.915075677Z"
+          },
+          "key-init": {
+            "status": "exited",
+            "exit_code": 0,
+            "restarts": 0,
+            "oom_killed": false,
+            "started": "2026-12-30T21:21:56.278814993Z",
+            "finished": "2026-12-30T21:21:56.474436722Z",
+            "health": null,
+            "created": "2026-12-30T21:21:53.833698972Z"
+          },
+          "mongos": {
+            "status": "running",
+            "exit_code": 0,
+            "restarts": 0,
+            "oom_killed": false,
+            "started": "2026-12-30T21:22:20.811983565Z",
+            "finished": "0001-01-01T00:00:00Z",
+            "health": "healthy",
+            "created": "2026-12-30T21:21:55.159955911Z"
+          },
+          "shard01-1": {
+            "status": "running",
+            "exit_code": 0,
+            "restarts": 0,
+            "oom_killed": false,
+            "started": "2026-12-30T21:21:59.442541708Z",
+            "finished": "0001-01-01T00:00:00Z",
+            "health": "healthy",
+            "created": "2026-12-30T21:21:54.146230735Z"
+          },
+          "shard01-2": {
+            "status": "running",
+            "exit_code": 0,
+            "restarts": 0,
+            "oom_killed": false,
+            "started": "2026-12-30T21:21:57.920367952Z",
+            "finished": "0001-01-01T00:00:00Z",
+            "health": "healthy",
+            "created": "2026-12-30T21:21:54.103565254Z"
+          },
+          "shard01-3": {
+            "status": "running",
+            "exit_code": 0,
+            "restarts": 0,
+            "oom_killed": false,
+            "started": "2026-12-30T21:21:59.027946208Z",
+            "finished": "0001-01-01T00:00:00Z",
+            "health": "healthy",
+            "created": "2026-12-30T21:21:54.121084624Z"
+          },
+          "shard02-1": {
+            "status": "running",
+            "exit_code": 0,
+            "restarts": 0,
+            "oom_killed": false,
+            "started": "2026-12-30T21:21:58.217204633Z",
+            "finished": "0001-01-01T00:00:00Z",
+            "health": "healthy",
+            "created": "2026-12-30T21:21:54.125423892Z"
+          },
+          "shard02-2": {
+            "status": "running",
+            "exit_code": 0,
+            "restarts": 0,
+            "oom_killed": false,
+            "started": "2026-12-30T21:21:57.406755528Z",
+            "finished": "0001-01-01T00:00:00Z",
+            "health": "healthy",
+            "created": "2026-12-30T21:21:54.129078703Z"
+          },
+          "shard02-3": {
+            "status": "running",
+            "exit_code": 0,
+            "restarts": 0,
+            "oom_killed": false,
+            "started": "2026-12-30T21:21:59.241700443Z",
+            "finished": "0001-01-01T00:00:00Z",
+            "health": "healthy",
+            "created": "2026-12-30T21:21:54.115452878Z"
+          },
+          "shard03-1": {
+            "status": "running",
+            "exit_code": 0,
+            "restarts": 0,
+            "oom_killed": false,
+            "started": "2026-12-30T21:21:57.640734225Z",
+            "finished": "0001-01-01T00:00:00Z",
+            "health": "healthy",
+            "created": "2026-12-30T21:21:54.114874247Z"
+          },
+          "shard03-2": {
+            "status": "running",
+            "exit_code": 0,
+            "restarts": 0,
+            "oom_killed": false,
+            "started": "2026-12-30T21:21:58.773893205Z",
+            "finished": "0001-01-01T00:00:00Z",
+            "health": "healthy",
+            "created": "2026-12-30T21:21:54.101765869Z"
+          },
+          "shard03-3": {
+            "status": "running",
+            "exit_code": 0,
+            "restarts": 0,
+            "oom_killed": false,
+            "started": "2026-12-30T21:21:59.673485784Z",
+            "finished": "0001-01-01T00:00:00Z",
+            "health": "healthy",
+            "created": "2026-12-30T21:21:54.108903934Z"
+          }
+        },
+        "initialization": [
+          "products: imported=0, matched=0, skipped=14094",
+          "production_records: imported=0, matched=0, skipped=44667",
+          "inspections: imported=0, matched=0, skipped=44613",
+          "Application validated and initialized in 37.66s."
+        ]
+      }
+    },
+    "checks": {
+      "cluster_check_exit": 0,
+      "logical_counts": {
+        "products": 14094,
+        "production_records": 44667,
+        "inspections": 44613
+      },
+      "distribution": {
+        "products": {
+          "shard01": 4762,
+          "shard02": 4567,
+          "shard03": 4765
+        },
+        "production_records": {
+          "shard01": 15051,
+          "shard02": 14502,
+          "shard03": 15114
+        },
+        "inspections": {
+          "shard01": 15033,
+          "shard02": 14489,
+          "shard03": 15091
+        }
+      },
+      "validation_exit": 0,
+      "accepted_examples": 3,
+      "rejections_121": 10,
+      "analyze_shard_key_exit": 0,
+      "queries_verified": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "q12_identical_results": true,
+      "q12_july_final_inspections": 1305,
+      "source_validator_files": {
+        "products": {
+          "documents": 14094,
+          "bytes": 9036819
+        },
+        "production_records": {
+          "documents": 44667,
+          "bytes": 11096521
+        },
+        "inspections": {
+          "documents": 44613,
+          "bytes": 9811775
+        }
+      }
+    },
+    "cached_compose_pull": {
+      "seconds": 1.82980890001636,
+      "exit_code": 0,
+      "images": [
+        "mongo:9.0.9-resolute"
+      ],
+      "already_cached": true,
+      "local_image_ids_unchanged": true
+    },
+    "registry_transfer": {
+      "part": "mongo",
+      "platform": "linux/amd64",
+      "image_sizes_bytes": {
+        "registry-1.docker.io/library/mongo:9.0.9-resolute": 397455063
+      },
+      "unique_registry_blobs": 10,
+      "compressed_bytes": 397455063,
+      "transferred_bytes": 397455063,
+      "transfer_and_manifest_seconds": 7.4727984000055585,
+      "registry_sha256_verified": true,
+      "docker_unpack_measured": false
+    },
+    "estimated_start_seconds_excluding_unpack": 253.65
+  },
+  "elastic_stack": {
+    "version": "9.6.0",
+    "startup": {
+      "clean": {
+        "project": "energy-final-archive-audit",
+        "exit_code": 0,
+        "compose_seconds": 123.09955130002345,
+        "ready_seconds": 127.07255780001287,
+        "ready_basis": "compose invocation to observing initializer exit",
+        "volumes_before": [],
+        "volumes_after": [
+          "energy-final-archive-audit_elasticsearch-data",
+          "energy-final-archive-audit_kibana-data",
+          "energy-final-archive-audit_logstash-data",
+          "energy-final-archive-audit_normalized-data",
+          "energy-final-archive-audit_pending-data",
+          "energy-final-archive-audit_verification-data"
+        ],
+        "memory_after_init": [
+          "energy-final-archive-audit-elasticsearch-1 3.112GiB / 4GiB",
+          "energy-final-archive-audit-kibana-1 1.179GiB / 1.5GiB",
+          "energy-final-archive-audit-logstash-1 1.424GiB / 2GiB"
+        ],
+        "recreated": 0,
+        "swap_limit_warning": true,
+        "services": {
+          "dashboard-init": {
+            "status": "exited",
+            "exit_code": 0,
+            "restarts": 0,
+            "oom_killed": false,
+            "started": "2026-12-30T21:27:23.321353081Z",
+            "finished": "2026-12-30T21:27:27.173859661Z",
+            "health": null,
+            "created": "2026-12-30T21:25:24.394682994Z"
+          },
+          "elasticsearch": {
+            "status": "running",
+            "exit_code": 0,
+            "restarts": 0,
+            "oom_killed": false,
+            "started": "2026-12-30T21:25:24.465097991Z",
+            "finished": "0001-01-01T00:00:00Z",
+            "health": "healthy",
+            "created": "2026-12-30T21:25:21.359036684Z"
+          },
+          "kibana": {
+            "status": "running",
+            "exit_code": 0,
+            "restarts": 0,
+            "oom_killed": false,
+            "started": "2026-12-30T21:26:52.036043503Z",
+            "finished": "0001-01-01T00:00:00Z",
+            "health": "healthy",
+            "created": "2026-12-30T21:25:23.933328862Z"
+          },
+          "logstash": {
+            "status": "running",
+            "exit_code": 0,
+            "restarts": 0,
+            "oom_killed": false,
+            "started": "2026-12-30T21:26:01.326417046Z",
+            "finished": "0001-01-01T00:00:00Z",
+            "health": "healthy",
+            "created": "2026-12-30T21:25:23.443008261Z"
+          },
+          "plan": {
+            "status": "exited",
+            "exit_code": 0,
+            "restarts": 0,
+            "oom_killed": false,
+            "started": "2026-12-30T21:25:53.277348346Z",
+            "finished": "2026-12-30T21:26:01.02966386Z",
+            "health": null,
+            "created": "2026-12-30T21:25:22.545061347Z"
+          },
+          "preprocess": {
+            "status": "exited",
+            "exit_code": 0,
+            "restarts": 0,
+            "oom_killed": false,
+            "started": "2026-12-30T21:25:24.771166487Z",
+            "finished": "2026-12-30T21:25:30.962570106Z",
+            "health": null,
+            "created": "2026-12-30T21:25:22.003255474Z"
+          },
+          "setup": {
+            "status": "exited",
+            "exit_code": 0,
+            "restarts": 0,
+            "oom_killed": false,
+            "started": "2026-12-30T21:25:50.264731337Z",
+            "finished": "2026-12-30T21:25:52.965264431Z",
+            "health": null,
+            "created": "2026-12-30T21:25:21.895153125Z"
+          },
+          "verify": {
+            "status": "exited",
+            "exit_code": 0,
+            "restarts": 0,
+            "oom_killed": false,
+            "started": "2026-12-30T21:26:19.591778537Z",
+            "finished": "2026-12-30T21:26:51.748715616Z",
+            "health": null,
+            "created": "2026-12-30T21:25:23.847901062Z"
+          }
+        },
+        "initialization": {
+          "status": "ready",
+          "version": "9.6.0",
+          "action": "imported",
+          "imported": 11,
+          "missingBefore": [
+            "index-pattern:de-energy-hourly",
+            "lens:de-energy-v1-renewable-coverage",
+            "lens:de-energy-v2-maximum-load",
+            "lens:de-energy-v3-load-and-production",
+            "lens:de-energy-v4-renewable-production",
+            "lens:de-energy-v5-negative-residual",
+            "lens:de-energy-v6-generation-mix",
+            "lens:de-energy-v7-load-heatmap",
+            "index-pattern:de-energy-weather",
+            "lens:de-energy-v8-local-weather",
+            "dashboard:de-energy-2023-2024"
+          ],
+          "differentBefore": [],
+          "counts": {
+            "dashboard": 1,
+            "lens": 8,
+            "index-pattern": 2
+          },
+          "exportSha256": "ef8de7623bee98d743591873f10923078db555e386394d1fd1f80e5b0d61449c",
+          "timeZone": "Europe/Berlin",
+          "settings": "updated",
+          "timeRange": {
+            "from": "2022-12-31T23:00:00.000Z",
+            "to": "2024-12-31T22:59:59.999Z"
+          },
+          "dashboardId": "de-energy-2023-2024",
+          "dashboardUrl": "http://127.0.0.1:5601/s/energy-project/app/dashboards#/view/de-energy-2023-2024",
+          "destinations": {
+            "index-pattern:de-energy-hourly": "de-energy-hourly",
+            "lens:de-energy-v1-renewable-coverage": "de-energy-v1-renewable-coverage",
+            "lens:de-energy-v2-maximum-load": "de-energy-v2-maximum-load",
+            "lens:de-energy-v3-load-and-production": "de-energy-v3-load-and-production",
+            "lens:de-energy-v4-renewable-production": "de-energy-v4-renewable-production",
+            "lens:de-energy-v5-negative-residual": "de-energy-v5-negative-residual",
+            "lens:de-energy-v6-generation-mix": "de-energy-v6-generation-mix",
+            "lens:de-energy-v7-load-heatmap": "de-energy-v7-load-heatmap",
+            "index-pattern:de-energy-weather": "de-energy-weather",
+            "lens:de-energy-v8-local-weather": "de-energy-v8-local-weather",
+            "dashboard:de-energy-2023-2024": "de-energy-2023-2024"
+          },
+          "durationMs": 3540
+        }
+      },
+      "repeat": {
+        "project": "energy-final-archive-audit",
+        "exit_code": 0,
+        "compose_seconds": 22.353630300000077,
+        "ready_seconds": 23.155537999991793,
+        "ready_basis": "compose invocation to observing initializer exit",
+        "volumes_before": [
+          "energy-final-archive-audit_elasticsearch-data",
+          "energy-final-archive-audit_kibana-data",
+          "energy-final-archive-audit_logstash-data",
+          "energy-final-archive-audit_normalized-data",
+          "energy-final-archive-audit_pending-data",
+          "energy-final-archive-audit_verification-data"
+        ],
+        "volumes_after": [
+          "energy-final-archive-audit_elasticsearch-data",
+          "energy-final-archive-audit_kibana-data",
+          "energy-final-archive-audit_logstash-data",
+          "energy-final-archive-audit_normalized-data",
+          "energy-final-archive-audit_pending-data",
+          "energy-final-archive-audit_verification-data"
+        ],
+        "memory_after_init": [
+          "energy-final-archive-audit-elasticsearch-1 3.267GiB / 4GiB",
+          "energy-final-archive-audit-kibana-1 1021MiB / 1.5GiB",
+          "energy-final-archive-audit-logstash-1 1.635GiB / 2GiB"
+        ],
+        "recreated": 0,
+        "swap_limit_warning": false,
+        "services": {
+          "dashboard-init": {
+            "status": "exited",
+            "exit_code": 0,
+            "restarts": 0,
+            "oom_killed": false,
+            "started": "2026-12-30T21:38:03.665454734Z",
+            "finished": "2026-12-30T21:38:04.100083933Z",
+            "health": null,
+            "created": "2026-12-30T21:25:24.394682994Z"
+          },
+          "elasticsearch": {
+            "status": "running",
+            "exit_code": 0,
+            "restarts": 0,
+            "oom_killed": false,
+            "started": "2026-12-30T21:25:24.465097991Z",
+            "finished": "0001-01-01T00:00:00Z",
+            "health": "healthy",
+            "created": "2026-12-30T21:25:21.359036684Z"
+          },
+          "kibana": {
+            "status": "running",
+            "exit_code": 0,
+            "restarts": 0,
+            "oom_killed": false,
+            "started": "2026-12-30T21:26:52.036043503Z",
+            "finished": "0001-01-01T00:00:00Z",
+            "health": "healthy",
+            "created": "2026-12-30T21:25:23.933328862Z"
+          },
+          "logstash": {
+            "status": "running",
+            "exit_code": 0,
+            "restarts": 0,
+            "oom_killed": false,
+            "started": "2026-12-30T21:26:01.326417046Z",
+            "finished": "0001-01-01T00:00:00Z",
+            "health": "healthy",
+            "created": "2026-12-30T21:25:23.443008261Z"
+          },
+          "plan": {
+            "status": "exited",
+            "exit_code": 0,
+            "restarts": 0,
+            "oom_killed": false,
+            "started": "2026-12-30T21:37:48.073428773Z",
+            "finished": "2026-12-30T21:37:55.587621357Z",
+            "health": null,
+            "created": "2026-12-30T21:25:22.545061347Z"
+          },
+          "preprocess": {
+            "status": "exited",
+            "exit_code": 0,
+            "restarts": 0,
+            "oom_killed": false,
+            "started": "2026-12-30T21:37:42.255307125Z",
+            "finished": "2026-12-30T21:37:47.802561118Z",
+            "health": null,
+            "created": "2026-12-30T21:25:22.003255474Z"
+          },
+          "setup": {
+            "status": "exited",
+            "exit_code": 0,
+            "restarts": 0,
+            "oom_killed": false,
+            "started": "2026-12-30T21:37:42.500188559Z",
+            "finished": "2026-12-30T21:37:42.960895658Z",
+            "health": null,
+            "created": "2026-12-30T21:25:21.895153125Z"
+          },
+          "verify": {
+            "status": "exited",
+            "exit_code": 0,
+            "restarts": 0,
+            "oom_killed": false,
+            "started": "2026-12-30T21:37:55.840160999Z",
+            "finished": "2026-12-30T21:38:03.361114746Z",
+            "health": null,
+            "created": "2026-12-30T21:25:23.847901062Z"
+          }
+        },
+        "initialization": {
+          "status": "ready",
+          "version": "9.6.0",
+          "action": "skipped",
+          "imported": 0,
+          "missingBefore": [],
+          "differentBefore": [],
+          "counts": {
+            "dashboard": 1,
+            "lens": 8,
+            "index-pattern": 2
+          },
+          "exportSha256": "ef8de7623bee98d743591873f10923078db555e386394d1fd1f80e5b0d61449c",
+          "timeZone": "Europe/Berlin",
+          "settings": "unchanged",
+          "timeRange": {
+            "from": "2022-12-31T23:00:00.000Z",
+            "to": "2024-12-31T22:59:59.999Z"
+          },
+          "dashboardId": "de-energy-2023-2024",
+          "dashboardUrl": "http://127.0.0.1:5601/s/energy-project/app/dashboards#/view/de-energy-2023-2024",
+          "destinations": {
+            "index-pattern:de-energy-hourly": "de-energy-hourly",
+            "lens:de-energy-v1-renewable-coverage": "de-energy-v1-renewable-coverage",
+            "lens:de-energy-v2-maximum-load": "de-energy-v2-maximum-load",
+            "lens:de-energy-v3-load-and-production": "de-energy-v3-load-and-production",
+            "lens:de-energy-v4-renewable-production": "de-energy-v4-renewable-production",
+            "lens:de-energy-v5-negative-residual": "de-energy-v5-negative-residual",
+            "lens:de-energy-v6-generation-mix": "de-energy-v6-generation-mix",
+            "lens:de-energy-v7-load-heatmap": "de-energy-v7-load-heatmap",
+            "index-pattern:de-energy-weather": "de-energy-weather",
+            "lens:de-energy-v8-local-weather": "de-energy-v8-local-weather",
+            "dashboard:de-energy-2023-2024": "de-energy-2023-2024"
+          },
+          "durationMs": 139
+        }
+      },
+      "recreate": {
+        "project": "energy-final-archive-audit",
+        "exit_code": 0,
+        "compose_seconds": 105.5639305000077,
+        "ready_seconds": 106.73730570002226,
+        "ready_basis": "compose invocation to observing initializer exit",
+        "volumes_before": [
+          "energy-final-archive-audit_elasticsearch-data",
+          "energy-final-archive-audit_kibana-data",
+          "energy-final-archive-audit_logstash-data",
+          "energy-final-archive-audit_normalized-data",
+          "energy-final-archive-audit_pending-data",
+          "energy-final-archive-audit_verification-data"
+        ],
+        "volumes_after": [
+          "energy-final-archive-audit_elasticsearch-data",
+          "energy-final-archive-audit_kibana-data",
+          "energy-final-archive-audit_logstash-data",
+          "energy-final-archive-audit_normalized-data",
+          "energy-final-archive-audit_pending-data",
+          "energy-final-archive-audit_verification-data"
+        ],
+        "memory_after_init": [
+          "energy-final-archive-audit-elasticsearch-1 2.966GiB / 4GiB",
+          "energy-final-archive-audit-kibana-1 1.192GiB / 1.5GiB",
+          "energy-final-archive-audit-logstash-1 1009MiB / 2GiB"
+        ],
+        "recreated": 8,
+        "swap_limit_warning": true,
+        "services": {
+          "dashboard-init": {
+            "status": "exited",
+            "exit_code": 0,
+            "restarts": 0,
+            "oom_killed": false,
+            "started": "2026-12-30T21:40:05.509093275Z",
+            "finished": "2026-12-30T21:40:06.422531694Z",
+            "health": null,
+            "created": "2026-12-30T21:38:25.808526061Z"
+          },
+          "elasticsearch": {
+            "status": "running",
+            "exit_code": 0,
+            "restarts": 0,
+            "oom_killed": false,
+            "started": "2026-12-30T21:38:26.161918806Z",
+            "finished": "0001-01-01T00:00:00Z",
+            "health": "healthy",
+            "created": "2026-12-30T21:38:20.959772831Z"
+          },
+          "kibana": {
+            "status": "running",
+            "exit_code": 0,
+            "restarts": 0,
+            "oom_killed": false,
+            "started": "2026-12-30T21:39:34.749324012Z",
+            "finished": "0001-01-01T00:00:00Z",
+            "health": "healthy",
+            "created": "2026-12-30T21:38:25.284783007Z"
+          },
+          "logstash": {
+            "status": "running",
+            "exit_code": 0,
+            "restarts": 0,
+            "oom_killed": false,
+            "started": "2026-12-30T21:39:10.156778345Z",
+            "finished": "0001-01-01T00:00:00Z",
+            "health": "healthy",
+            "created": "2026-12-30T21:38:24.04645964Z"
+          },
+          "plan": {
+            "status": "exited",
+            "exit_code": 0,
+            "restarts": 0,
+            "oom_killed": false,
+            "started": "2026-12-30T21:38:58.788366801Z",
+            "finished": "2026-12-30T21:39:09.67371269Z",
+            "health": null,
+            "created": "2026-12-30T21:38:22.480825315Z"
+          },
+          "preprocess": {
+            "status": "exited",
+            "exit_code": 0,
+            "restarts": 0,
+            "oom_killed": false,
+            "started": "2026-12-30T21:38:25.912357953Z",
+            "finished": "2026-12-30T21:38:32.222580671Z",
+            "health": null,
+            "created": "2026-12-30T21:38:21.574305791Z"
+          },
+          "setup": {
+            "status": "exited",
+            "exit_code": 0,
+            "restarts": 0,
+            "oom_killed": false,
+            "started": "2026-12-30T21:38:57.484894288Z",
+            "finished": "2026-12-30T21:38:58.524842547Z",
+            "health": null,
+            "created": "2026-12-30T21:38:21.499319592Z"
+          },
+          "verify": {
+            "status": "exited",
+            "exit_code": 0,
+            "restarts": 0,
+            "oom_killed": false,
+            "started": "2026-12-30T21:39:25.915437227Z",
+            "finished": "2026-12-30T21:39:34.219899409Z",
+            "health": null,
+            "created": "2026-12-30T21:38:25.072503682Z"
+          }
+        },
+        "initialization": {
+          "status": "ready",
+          "version": "9.6.0",
+          "action": "skipped",
+          "imported": 0,
+          "missingBefore": [],
+          "differentBefore": [],
+          "counts": {
+            "dashboard": 1,
+            "lens": 8,
+            "index-pattern": 2
+          },
+          "exportSha256": "ef8de7623bee98d743591873f10923078db555e386394d1fd1f80e5b0d61449c",
+          "timeZone": "Europe/Berlin",
+          "settings": "unchanged",
+          "timeRange": {
+            "from": "2022-12-31T23:00:00.000Z",
+            "to": "2024-12-31T22:59:59.999Z"
+          },
+          "dashboardId": "de-energy-2023-2024",
+          "dashboardUrl": "http://127.0.0.1:5601/s/energy-project/app/dashboards#/view/de-energy-2023-2024",
+          "destinations": {
+            "index-pattern:de-energy-hourly": "de-energy-hourly",
+            "lens:de-energy-v1-renewable-coverage": "de-energy-v1-renewable-coverage",
+            "lens:de-energy-v2-maximum-load": "de-energy-v2-maximum-load",
+            "lens:de-energy-v3-load-and-production": "de-energy-v3-load-and-production",
+            "lens:de-energy-v4-renewable-production": "de-energy-v4-renewable-production",
+            "lens:de-energy-v5-negative-residual": "de-energy-v5-negative-residual",
+            "lens:de-energy-v6-generation-mix": "de-energy-v6-generation-mix",
+            "lens:de-energy-v7-load-heatmap": "de-energy-v7-load-heatmap",
+            "index-pattern:de-energy-weather": "de-energy-weather",
+            "lens:de-energy-v8-local-weather": "de-energy-v8-local-weather",
+            "dashboard:de-energy-2023-2024": "de-energy-2023-2024"
+          },
+          "durationMs": 570
+        }
+      }
+    },
+    "checks": {
+      "clean": {
+        "version": "9.6.0",
+        "cluster_health": "yellow",
+        "node_count": 1,
+        "indexes": {
+          "energy-consumption": 17544,
+          "energy-generation": 17544,
+          "energy-hourly": 17544,
+          "energy-weather": 105264,
+          "energy-weather-daily": 4386
+        },
+        "document_count": 162282,
+        "pipelines": [
+          "consumption-2023",
+          "consumption-2024",
+          "energy-hourly",
+          "generation-2023",
+          "generation-2024",
+          "weather-2023",
+          "weather-2024"
+        ],
+        "planned": 162282,
+        "skipped": 0,
+        "dashboard_action": "imported",
+        "dashboard_objects": {
+          "dashboard": 1,
+          "lens": 8,
+          "index-pattern": 2
+        },
+        "dashboard_destinations": {
+          "index-pattern:de-energy-hourly": "de-energy-hourly",
+          "lens:de-energy-v1-renewable-coverage": "de-energy-v1-renewable-coverage",
+          "lens:de-energy-v2-maximum-load": "de-energy-v2-maximum-load",
+          "lens:de-energy-v3-load-and-production": "de-energy-v3-load-and-production",
+          "lens:de-energy-v4-renewable-production": "de-energy-v4-renewable-production",
+          "lens:de-energy-v5-negative-residual": "de-energy-v5-negative-residual",
+          "lens:de-energy-v6-generation-mix": "de-energy-v6-generation-mix",
+          "lens:de-energy-v7-load-heatmap": "de-energy-v7-load-heatmap",
+          "index-pattern:de-energy-weather": "de-energy-weather",
+          "lens:de-energy-v8-local-weather": "de-energy-v8-local-weather",
+          "dashboard:de-energy-2023-2024": "de-energy-2023-2024"
+        },
+        "reference_count": 16,
+        "timezone": "Europe/Berlin",
+        "period": {
+          "energy-hourly": {
+            "documents": 17544,
+            "months": 24
+          },
+          "energy-weather": {
+            "documents": 105264,
+            "months": 24
+          }
+        },
+        "result_url": "http://127.0.0.1:5601/s/energy-project/app/dashboards#/view/de-energy-2023-2024",
+        "start": "2022-12-31T23:00:00.000Z",
+        "end": "2024-12-31T22:59:59.999Z",
+        "normalized": {
+          "counts": {
+            "consumption-2023": 8760,
+            "generation-2023": 8760,
+            "generation-2024": 8784,
+            "weather-2023": 54750,
+            "weather-2024": 54900,
+            "consumption-2024": 8784,
+            "energy-hourly": 17544
+          },
+          "inputs": {
+            "consumption_2023.csv": "8dc7830ac8bae84bae7aa2998c53c616ebf122769d1a306e4b418da58b05af75",
+            "consumption_2024.csv": "ca773d58710a305d059c6c918be3453e7ecd7c9cd4a756540f6c0d98b6a74a8b",
+            "generation_2023.csv": "8fb88656d48e8b31125862c592e959295e25022dc90dab71f763a783d346e336",
+            "generation_2024.csv": "189a3fb24e889c5d23f9976d0bd0fe534802f214d3b6a239d70eabf9dccb28f4",
+            "weather_2023.csv": "1b07dd8493c87a9e09cd739f5e014081762340f834d6d9b79cc00204e5d6f2b3",
+            "weather_2024.csv": "9c5328785f3eff80f4d13fd362633064483a401bf2715cabac3d8c88f4b8c49d"
+          },
+          "total": 162282
+        },
+        "verified_analytical_responses": 7
+      },
+      "repeat": {
+        "version": "9.6.0",
+        "cluster_health": "yellow",
+        "node_count": 1,
+        "indexes": {
+          "energy-consumption": 17544,
+          "energy-generation": 17544,
+          "energy-hourly": 17544,
+          "energy-weather": 105264,
+          "energy-weather-daily": 4386
+        },
+        "document_count": 162282,
+        "pipelines": [
+          "consumption-2023",
+          "consumption-2024",
+          "energy-hourly",
+          "generation-2023",
+          "generation-2024",
+          "weather-2023",
+          "weather-2024"
+        ],
+        "planned": 0,
+        "skipped": 162282,
+        "dashboard_action": "skipped",
+        "dashboard_objects": {
+          "dashboard": 1,
+          "lens": 8,
+          "index-pattern": 2
+        },
+        "dashboard_destinations": {
+          "index-pattern:de-energy-hourly": "de-energy-hourly",
+          "lens:de-energy-v1-renewable-coverage": "de-energy-v1-renewable-coverage",
+          "lens:de-energy-v2-maximum-load": "de-energy-v2-maximum-load",
+          "lens:de-energy-v3-load-and-production": "de-energy-v3-load-and-production",
+          "lens:de-energy-v4-renewable-production": "de-energy-v4-renewable-production",
+          "lens:de-energy-v5-negative-residual": "de-energy-v5-negative-residual",
+          "lens:de-energy-v6-generation-mix": "de-energy-v6-generation-mix",
+          "lens:de-energy-v7-load-heatmap": "de-energy-v7-load-heatmap",
+          "index-pattern:de-energy-weather": "de-energy-weather",
+          "lens:de-energy-v8-local-weather": "de-energy-v8-local-weather",
+          "dashboard:de-energy-2023-2024": "de-energy-2023-2024"
+        },
+        "reference_count": 16,
+        "timezone": "Europe/Berlin",
+        "period": {
+          "energy-hourly": {
+            "documents": 17544,
+            "months": 24
+          },
+          "energy-weather": {
+            "documents": 105264,
+            "months": 24
+          }
+        },
+        "result_url": "http://127.0.0.1:5601/s/energy-project/app/dashboards#/view/de-energy-2023-2024",
+        "start": "2022-12-31T23:00:00.000Z",
+        "end": "2024-12-31T22:59:59.999Z"
+      },
+      "recreate": {
+        "version": "9.6.0",
+        "cluster_health": "yellow",
+        "node_count": 1,
+        "indexes": {
+          "energy-consumption": 17544,
+          "energy-generation": 17544,
+          "energy-hourly": 17544,
+          "energy-weather": 105264,
+          "energy-weather-daily": 4386
+        },
+        "document_count": 162282,
+        "pipelines": [
+          "consumption-2023",
+          "consumption-2024",
+          "energy-hourly",
+          "generation-2023",
+          "generation-2024",
+          "weather-2023",
+          "weather-2024"
+        ],
+        "planned": 0,
+        "skipped": 162282,
+        "dashboard_action": "skipped",
+        "dashboard_objects": {
+          "dashboard": 1,
+          "lens": 8,
+          "index-pattern": 2
+        },
+        "dashboard_destinations": {
+          "index-pattern:de-energy-hourly": "de-energy-hourly",
+          "lens:de-energy-v1-renewable-coverage": "de-energy-v1-renewable-coverage",
+          "lens:de-energy-v2-maximum-load": "de-energy-v2-maximum-load",
+          "lens:de-energy-v3-load-and-production": "de-energy-v3-load-and-production",
+          "lens:de-energy-v4-renewable-production": "de-energy-v4-renewable-production",
+          "lens:de-energy-v5-negative-residual": "de-energy-v5-negative-residual",
+          "lens:de-energy-v6-generation-mix": "de-energy-v6-generation-mix",
+          "lens:de-energy-v7-load-heatmap": "de-energy-v7-load-heatmap",
+          "index-pattern:de-energy-weather": "de-energy-weather",
+          "lens:de-energy-v8-local-weather": "de-energy-v8-local-weather",
+          "dashboard:de-energy-2023-2024": "de-energy-2023-2024"
+        },
+        "reference_count": 16,
+        "timezone": "Europe/Berlin",
+        "period": {
+          "energy-hourly": {
+            "documents": 17544,
+            "months": 24
+          },
+          "energy-weather": {
+            "documents": 105264,
+            "months": 24
+          }
+        },
+        "result_url": "http://127.0.0.1:5601/s/energy-project/app/dashboards#/view/de-energy-2023-2024",
+        "start": "2022-12-31T23:00:00.000Z",
+        "end": "2024-12-31T22:59:59.999Z"
+      }
+    },
+    "browser": {
+      "browser_brand": "Microsoft Edge",
+      "browser_timezone": "America/Los_Angeles",
+      "chart_months": 24,
+      "panel_searches": [
+        {
+          "index": "energy-hourly",
+          "hits": 17544,
+          "monthly_histogram": true
+        },
+        {
+          "index": "energy-hourly",
+          "hits": 17544,
+          "monthly_histogram": false
+        },
+        {
+          "index": "energy-hourly",
+          "hits": 17544,
+          "monthly_histogram": false
+        },
+        {
+          "index": "energy-hourly",
+          "hits": 17544,
+          "monthly_histogram": false
+        },
+        {
+          "index": "energy-hourly",
+          "hits": 17544,
+          "monthly_histogram": true
+        },
+        {
+          "index": "energy-hourly",
+          "hits": 17544,
+          "monthly_histogram": true
+        },
+        {
+          "index": "energy-hourly",
+          "hits": 17544,
+          "monthly_histogram": false
+        },
+        {
+          "index": "energy-weather",
+          "hits": 105264,
+          "monthly_histogram": false
+        }
+      ],
+      "dashboard_opened": true
+    },
+    "cached_compose_pull": {
+      "seconds": 2.1574437000090256,
+      "exit_code": 0,
+      "images": [
+        "docker.elastic.co/elasticsearch/elasticsearch:9.6.0",
+        "docker.elastic.co/kibana/kibana:9.6.0",
+        "docker.elastic.co/logstash/logstash:9.6.0",
+        "python:3.14.4-slim@sha256:2ca02f32b4d9d893863367ce07ec1972819f476dd38d8612f2a9cb6a41cbb727"
+      ],
+      "already_cached": true,
+      "local_image_ids_unchanged": true
+    },
+    "registry_transfer": {
+      "part": "elk",
+      "platform": "linux/amd64",
+      "image_sizes_bytes": {
+        "docker.elastic.co/elasticsearch/elasticsearch:9.6.0": 787899345,
+        "docker.elastic.co/kibana/kibana:9.6.0": 577000323,
+        "docker.elastic.co/logstash/logstash:9.6.0": 550307537,
+        "registry-1.docker.io/library/python:sha256:2ca02f32b4d9d893863367ce07ec1972819f476dd38d8612f2a9cb6a41cbb727": 43350151
+      },
+      "unique_registry_blobs": 42,
+      "compressed_bytes": 1917892331,
+      "transferred_bytes": 1917892331,
+      "transfer_and_manifest_seconds": 32.85271669999929,
+      "registry_sha256_verified": true,
+      "docker_unpack_measured": false
+    },
+    "estimated_start_seconds_excluding_unpack": 159.93
+  }
+}

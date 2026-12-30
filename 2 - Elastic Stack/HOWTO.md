@@ -2,7 +2,7 @@
 
 ## Postup nasazení
 
-Po klonování nebo rozbalení repozitáře otevřete složku `2 - Elastic Stack`. Při prvním spuštění v PowerShellu proveďte následující příkazy. V Bash použijte `cp .env.example .env`.
+Repozitář získejte příkazem `git clone <URL-repozitáře>` nebo rozbalením odevzdaného archivu. V získané pracovní složce otevřete `2 - Elastic Stack`. Při prvním spuštění v PowerShellu proveďte následující příkazy. V Bash použijte `cp .env.example .env`.
 
 ```powershell
 Copy-Item .env.example .env
@@ -36,6 +36,8 @@ Výchozí hodnoty v `.env.example` odpovídají složkám projektu. Relativní c
 | `DASHBOARD_EXPORT_HOST_FILE` | `./results/energy-dashboard.ndjson` | `/dashboard/energy-dashboard.ndjson` |
 
 Přípojné body jsou pevnou součástí rozhraní mezi kontejnery a skripty. Všechna tato připojení slouží pouze ke čtení a chybějící hostitelská cesta zastaví spuštění příslušného kontejneru. [Docker Compose – proměnné a interpolace](https://docs.docker.com/compose/how-tos/environment-variables/variable-interpolation/).
+
+Předzpracování porovnává šest původních SHA-256 ještě před načtením dat. Čtyři soubory SMARD mají CRLF, oba soubory Open-Meteo mají LF. Při chybě použijte odpovídající archivní soubor z repozitáře. Atribut Git `*.csv -text !eol` zachovává bajty i při klonování nebo exportu. [Git – atribut text](https://git-scm.com/docs/gitattributes#_text).
 
 ## Požadavky
 
@@ -80,6 +82,14 @@ Bezprostředně po finálním čistém nasazení ukázal `docker stats` 3,068 Gi
 Samostatné zopakování jednorázových služeb nad připraveným projektem zaznamenalo pomocí cgroup maximum 39,85 MiB pro `setup` a 40,60 MiB pro `dashboard-init` při přeskočení importu. Obě skončily s kódem 0. Tato měření patří pouze k opakování nad hotovou konfigurací.
 
 Prohlížeč Edge byl nastaven na `America/Los_Angeles`. Všech osm panelů se vykreslilo a měsíční grafy požadovaly `Europe/Berlin`. Plný výběr obsahoval 17 544 energetických hodin a 105 264 meteorologických pozorování ve 24 měsících. [Snímek a výsledky](results/README.md#ověření-automatického-nasazení-v-etapě-b).
+
+## Závěrečný audit z Git archivu
+
+Čistý start z nového Git archivu s připravenými obrazy vrátil `docker compose up -d` za 123,10 s a `dashboard-init` úspěšně skončil za **127,07 s** od vyvolání příkazu. Předzpracování ověřilo všech šest původních SHA-256 a vytvořilo 162 282 záznamů v sedmi mezisouborech. Logstash zapsal 162 282 dokumentů do pěti indexů a dashboard se nasadil automaticky.
+
+Opakovaný start trval **23,16 s** do potvrzení připravenosti. Znovuvytvoření osmi kontejnerů se šesti zachovanými volumes trvalo **106,74 s**. V obou případech se přeskočily všechny existující aplikační dokumenty i uložené objekty dashboardu. Prohlížeč ve zkoušce čistého startu vykreslil osm panelů.
+
+Pro odhad prvního startu byl zvlášť změřen přenos všech čtyř obrazů pro linux/amd64 včetně připnutého Pythonu. Celkem šlo o **1 917 892 331 bajtů** unikátních blobů za **32,85 s**. Orientační součet dává **přibližně 2 min 40 s plus rozbalení vrstev**. Docker se studenou cache se netestoval. `docker compose pull` nad čtyřmi připravenými obrazy trval 2,16 s. [Metoda a společné výsledky auditu](../docs/final-audit.md#měření-spuštění).
 
 ## Kontrolní seznam
 
