@@ -1,0 +1,595 @@
+{
+  "status": "passed",
+  "kibana_version": "9.6.0",
+  "browser": "Microsoft Edge 159.0.4402.78",
+  "browser_timezone": "Europe/Berlin",
+  "source_sha256": {
+    "consumption_2023.csv": "8dc7830ac8bae84bae7aa2998c53c616ebf122769d1a306e4b418da58b05af75",
+    "generation_2023.csv": "8fb88656d48e8b31125862c592e959295e25022dc90dab71f763a783d346e336",
+    "weather_2023.csv": "1b07dd8493c87a9e09cd739f5e014081762340f834d6d9b79cc00204e5d6f2b3",
+    "consumption_2024.csv": "ca773d58710a305d059c6c918be3453e7ecd7c9cd4a756540f6c0d98b6a74a8b",
+    "generation_2024.csv": "189a3fb24e889c5d23f9976d0bd0fe534802f214d3b6a239d70eabf9dccb28f4",
+    "weather_2024.csv": "9c5328785f3eff80f4d13fd362633064483a401bf2715cabac3d8c88f4b8c49d"
+  },
+  "export": {
+    "counts": {
+      "index-pattern": 2,
+      "lens": 8,
+      "dashboard": 1
+    },
+    "imported": 11,
+    "reimported": 11,
+    "export_dashboard_id": "de-energy-2023-2024",
+    "shared_instance_destination_id": "4e42aadf-4483-4e68-9d5d-c2d1069ec1f9",
+    "shared_instance_destinations": {
+      "index-pattern:de-energy-hourly": "9d75676e-b56c-4e0e-ba7e-b03d75927761",
+      "lens:de-energy-v1-renewable-coverage": "ae6a11b7-c33b-4183-bf65-ff5051942a73",
+      "lens:de-energy-v2-maximum-load": "4efcab06-e0e3-45d3-9e7c-29035c4bd19f",
+      "lens:de-energy-v3-load-and-production": "c1222d37-985b-4043-a6b1-b02a526a247a",
+      "lens:de-energy-v4-renewable-production": "e12c01a1-bd34-4536-a4e5-1164e1c7c0cd",
+      "lens:de-energy-v5-negative-residual": "86b127c7-6dc8-45cb-9f57-2dddbeda2dbd",
+      "lens:de-energy-v6-generation-mix": "45130eec-5c38-4eb7-bdeb-4f4c73533e5d",
+      "lens:de-energy-v7-load-heatmap": "3e8bb7bf-6bec-4e1b-a65a-1756a173087a",
+      "index-pattern:de-energy-weather": "b72ccde0-5a58-4453-b6e3-0d76ba608393",
+      "lens:de-energy-v8-local-weather": "05f74648-a5d4-4e8b-a69f-98baf9ccfe6d",
+      "dashboard:de-energy-2023-2024": "4e42aadf-4483-4e68-9d5d-c2d1069ec1f9"
+    },
+    "authoring_space": "energy-stage-a",
+    "verification_space": "energy-stage-a-check",
+    "time_from": "2022-12-31T23:00:00.000Z",
+    "time_to": "2024-12-31T22:59:59.999Z"
+  },
+  "browser_panels": 8,
+  "browser_searches_full_period": 8,
+  "browser_searches_one_hour": 8,
+  "screenshots_px": {
+    "dashboard.png": [
+      1700,
+      2180
+    ],
+    "v1.png": [
+      838,
+      244
+    ],
+    "v2.png": [
+      838,
+      244
+    ],
+    "v3.png": [
+      838,
+      468
+    ],
+    "v4.png": [
+      838,
+      468
+    ],
+    "v5.png": [
+      838,
+      524
+    ],
+    "v6.png": [
+      838,
+      524
+    ],
+    "v7.png": [
+      1683,
+      384
+    ],
+    "v8.png": [
+      1683,
+      328
+    ]
+  },
+  "energy_hours": 17544,
+  "weather_observations": 105264,
+  "V1": {
+    "coverage_pct": 54.96090853550353,
+    "gauge_maximum_pct": 140.0,
+    "max_observed_hour_pct": 133.33830511845278
+  },
+  "V2": {
+    "max_hourly_load_mwh": 75508.25
+  },
+  "V3_V4_V5_monthly": {
+    "2023-01": {
+      "hours": 744,
+      "grid_load_mwh": 42152953.75,
+      "total_generation_mwh": 44562883.75,
+      "renewable_sources_mwh": {
+        "wind_onshore_mwh": 14643045.25,
+        "wind_offshore_mwh": 2730538.0,
+        "photovoltaics_mwh": 824251.5,
+        "biomass_mwh": 3366888.25,
+        "hydropower_mwh": 1039921.5,
+        "other_renewables_mwh": 107191.0
+      },
+      "negative_hours": 0
+    },
+    "2023-02": {
+      "hours": 672,
+      "grid_load_mwh": 38138075.5,
+      "total_generation_mwh": 41591603.5,
+      "renewable_sources_mwh": {
+        "wind_onshore_mwh": 10406607.5,
+        "wind_offshore_mwh": 1639371.0,
+        "photovoltaics_mwh": 2309490.25,
+        "biomass_mwh": 3071768.5,
+        "hydropower_mwh": 822648.0,
+        "other_renewables_mwh": 108608.0
+      },
+      "negative_hours": 0
+    },
+    "2023-03": {
+      "hours": 743,
+      "grid_load_mwh": 40877975.25,
+      "total_generation_mwh": 43533282.0,
+      "renewable_sources_mwh": {
+        "wind_onshore_mwh": 12079635.75,
+        "wind_offshore_mwh": 2434298.5,
+        "photovoltaics_mwh": 3735177.75,
+        "biomass_mwh": 3352666.0,
+        "hydropower_mwh": 984225.25,
+        "other_renewables_mwh": 122594.5
+      },
+      "negative_hours": 0
+    },
+    "2023-04": {
+      "hours": 720,
+      "grid_load_mwh": 36156149.75,
+      "total_generation_mwh": 36337631.75,
+      "renewable_sources_mwh": {
+        "wind_onshore_mwh": 8346806.25,
+        "wind_offshore_mwh": 1734890.75,
+        "photovoltaics_mwh": 5522118.25,
+        "biomass_mwh": 3174927.0,
+        "hydropower_mwh": 1055997.5,
+        "other_renewables_mwh": 107037.5
+      },
+      "negative_hours": 6
+    },
+    "2023-05": {
+      "hours": 744,
+      "grid_load_mwh": 36323273.25,
+      "total_generation_mwh": 33798360.25,
+      "renewable_sources_mwh": {
+        "wind_onshore_mwh": 6741772.75,
+        "wind_offshore_mwh": 1580524.75,
+        "photovoltaics_mwh": 8019121.75,
+        "biomass_mwh": 3172380.25,
+        "hydropower_mwh": 1578014.25,
+        "other_renewables_mwh": 96051.75
+      },
+      "negative_hours": 1
+    },
+    "2023-06": {
+      "hours": 720,
+      "grid_load_mwh": 35475148.75,
+      "total_generation_mwh": 32687061.25,
+      "renewable_sources_mwh": {
+        "wind_onshore_mwh": 4851659.5,
+        "wind_offshore_mwh": 1190448.0,
+        "photovoltaics_mwh": 8904774.5,
+        "biomass_mwh": 2930674.25,
+        "hydropower_mwh": 1515030.75,
+        "other_renewables_mwh": 76534.25
+      },
+      "negative_hours": 4
+    },
+    "2023-07": {
+      "hours": 744,
+      "grid_load_mwh": 36253498.0,
+      "total_generation_mwh": 34304224.25,
+      "renewable_sources_mwh": {
+        "wind_onshore_mwh": 8358710.5,
+        "wind_offshore_mwh": 1794391.5,
+        "photovoltaics_mwh": 7693868.5,
+        "biomass_mwh": 2972075.25,
+        "hydropower_mwh": 1456619.0,
+        "other_renewables_mwh": 76693.75
+      },
+      "negative_hours": 18
+    },
+    "2023-08": {
+      "hours": 744,
+      "grid_load_mwh": 36307265.0,
+      "total_generation_mwh": 31982277.25,
+      "renewable_sources_mwh": {
+        "wind_onshore_mwh": 5752548.25,
+        "wind_offshore_mwh": 1192894.0,
+        "photovoltaics_mwh": 6537509.25,
+        "biomass_mwh": 3026313.25,
+        "hydropower_mwh": 1507786.75,
+        "other_renewables_mwh": 82092.0
+      },
+      "negative_hours": 2
+    },
+    "2023-09": {
+      "hours": 720,
+      "grid_load_mwh": 35812639.25,
+      "total_generation_mwh": 32338160.25,
+      "renewable_sources_mwh": {
+        "wind_onshore_mwh": 5315447.5,
+        "wind_offshore_mwh": 1335142.5,
+        "photovoltaics_mwh": 6558575.0,
+        "biomass_mwh": 2896349.5,
+        "hydropower_mwh": 1331288.0,
+        "other_renewables_mwh": 89687.5
+      },
+      "negative_hours": 0
+    },
+    "2023-10": {
+      "hours": 745,
+      "grid_load_mwh": 38794876.75,
+      "total_generation_mwh": 38018825.0,
+      "renewable_sources_mwh": {
+        "wind_onshore_mwh": 11832075.0,
+        "wind_offshore_mwh": 2577212.75,
+        "photovoltaics_mwh": 3310175.75,
+        "biomass_mwh": 3076700.75,
+        "hydropower_mwh": 1031028.75,
+        "other_renewables_mwh": 104358.0
+      },
+      "negative_hours": 6
+    },
+    "2023-11": {
+      "hours": 720,
+      "grid_load_mwh": 41090774.0,
+      "total_generation_mwh": 41109005.0,
+      "renewable_sources_mwh": {
+        "wind_onshore_mwh": 14411570.5,
+        "wind_offshore_mwh": 2319520.25,
+        "photovoltaics_mwh": 1367921.75,
+        "biomass_mwh": 3088185.75,
+        "hydropower_mwh": 1351629.0,
+        "other_renewables_mwh": 115398.75
+      },
+      "negative_hours": 0
+    },
+    "2023-12": {
+      "hours": 744,
+      "grid_load_mwh": 40999103.0,
+      "total_generation_mwh": 43287025.25,
+      "renewable_sources_mwh": {
+        "wind_onshore_mwh": 16267234.75,
+        "wind_offshore_mwh": 2990697.5,
+        "photovoltaics_mwh": 761045.0,
+        "biomass_mwh": 3166389.25,
+        "hydropower_mwh": 1345611.5,
+        "other_renewables_mwh": 118933.75
+      },
+      "negative_hours": 14
+    },
+    "2024-01": {
+      "hours": 744,
+      "grid_load_mwh": 44095498.25,
+      "total_generation_mwh": 45019775.75,
+      "renewable_sources_mwh": {
+        "wind_onshore_mwh": 15538623.0,
+        "wind_offshore_mwh": 3036663.75,
+        "photovoltaics_mwh": 1433804.0,
+        "biomass_mwh": 3178686.0,
+        "hydropower_mwh": 1527869.75,
+        "other_renewables_mwh": 121548.0
+      },
+      "negative_hours": 0
+    },
+    "2024-02": {
+      "hours": 696,
+      "grid_load_mwh": 39956911.0,
+      "total_generation_mwh": 39611473.5,
+      "renewable_sources_mwh": {
+        "wind_onshore_mwh": 14088422.75,
+        "wind_offshore_mwh": 2780407.5,
+        "photovoltaics_mwh": 2236905.75,
+        "biomass_mwh": 3025250.75,
+        "hydropower_mwh": 1363737.75,
+        "other_renewables_mwh": 100751.5
+      },
+      "negative_hours": 0
+    },
+    "2024-03": {
+      "hours": 743,
+      "grid_load_mwh": 40192601.75,
+      "total_generation_mwh": 38119183.0,
+      "renewable_sources_mwh": {
+        "wind_onshore_mwh": 9347789.0,
+        "wind_offshore_mwh": 2736839.0,
+        "photovoltaics_mwh": 4876757.25,
+        "biomass_mwh": 3270618.5,
+        "hydropower_mwh": 1394855.75,
+        "other_renewables_mwh": 85718.5
+      },
+      "negative_hours": 2
+    },
+    "2024-04": {
+      "hours": 720,
+      "grid_load_mwh": 37730955.5,
+      "total_generation_mwh": 35447379.0,
+      "renewable_sources_mwh": {
+        "wind_onshore_mwh": 9674383.75,
+        "wind_offshore_mwh": 2186038.25,
+        "photovoltaics_mwh": 6624391.25,
+        "biomass_mwh": 3028276.25,
+        "hydropower_mwh": 1402538.0,
+        "other_renewables_mwh": 77726.75
+      },
+      "negative_hours": 8
+    },
+    "2024-05": {
+      "hours": 744,
+      "grid_load_mwh": 35983512.75,
+      "total_generation_mwh": 33083439.25,
+      "renewable_sources_mwh": {
+        "wind_onshore_mwh": 6248813.75,
+        "wind_offshore_mwh": 1528316.0,
+        "photovoltaics_mwh": 8603730.25,
+        "biomass_mwh": 3027532.5,
+        "hydropower_mwh": 1683963.75,
+        "other_renewables_mwh": 82885.25
+      },
+      "negative_hours": 17
+    },
+    "2024-06": {
+      "hours": 720,
+      "grid_load_mwh": 35704641.25,
+      "total_generation_mwh": 32606663.0,
+      "renewable_sources_mwh": {
+        "wind_onshore_mwh": 5670932.75,
+        "wind_offshore_mwh": 1552964.75,
+        "photovoltaics_mwh": 8835624.5,
+        "biomass_mwh": 2861024.25,
+        "hydropower_mwh": 1653953.0,
+        "other_renewables_mwh": 69856.0
+      },
+      "negative_hours": 9
+    },
+    "2024-07": {
+      "hours": 744,
+      "grid_load_mwh": 36973712.75,
+      "total_generation_mwh": 33495823.75,
+      "renewable_sources_mwh": {
+        "wind_onshore_mwh": 5528038.25,
+        "wind_offshore_mwh": 1636014.25,
+        "photovoltaics_mwh": 9306817.75,
+        "biomass_mwh": 2878042.0,
+        "hydropower_mwh": 1795411.75,
+        "other_renewables_mwh": 80859.0
+      },
+      "negative_hours": 9
+    },
+    "2024-08": {
+      "hours": 744,
+      "grid_load_mwh": 36921844.0,
+      "total_generation_mwh": 32766383.75,
+      "renewable_sources_mwh": {
+        "wind_onshore_mwh": 5184448.5,
+        "wind_offshore_mwh": 1426232.0,
+        "photovoltaics_mwh": 8941062.25,
+        "biomass_mwh": 2817887.25,
+        "hydropower_mwh": 1456816.25,
+        "other_renewables_mwh": 81602.75
+      },
+      "negative_hours": 17
+    },
+    "2024-09": {
+      "hours": 720,
+      "grid_load_mwh": 36646160.53,
+      "total_generation_mwh": 33809086.75,
+      "renewable_sources_mwh": {
+        "wind_onshore_mwh": 8943181.25,
+        "wind_offshore_mwh": 1822075.0,
+        "photovoltaics_mwh": 6161317.5,
+        "biomass_mwh": 2747048.0,
+        "hydropower_mwh": 1357653.75,
+        "other_renewables_mwh": 76891.5
+      },
+      "negative_hours": 4
+    },
+    "2024-10": {
+      "hours": 745,
+      "grid_load_mwh": 38537384.0,
+      "total_generation_mwh": 34759714.0,
+      "renewable_sources_mwh": {
+        "wind_onshore_mwh": 8368162.75,
+        "wind_offshore_mwh": 2261530.25,
+        "photovoltaics_mwh": 3561570.5,
+        "biomass_mwh": 3041499.25,
+        "hydropower_mwh": 1564444.75,
+        "other_renewables_mwh": 88776.5
+      },
+      "negative_hours": 9
+    },
+    "2024-11": {
+      "hours": 720,
+      "grid_load_mwh": 41376520.0,
+      "total_generation_mwh": 38701564.75,
+      "renewable_sources_mwh": {
+        "wind_onshore_mwh": 10259467.0,
+        "wind_offshore_mwh": 2233532.75,
+        "photovoltaics_mwh": 1529686.25,
+        "biomass_mwh": 3102041.5,
+        "hydropower_mwh": 1118226.5,
+        "other_renewables_mwh": 91081.25
+      },
+      "negative_hours": 0
+    },
+    "2024-12": {
+      "hours": 744,
+      "grid_load_mwh": 41383116.0,
+      "total_generation_mwh": 40233990.25,
+      "renewable_sources_mwh": {
+        "wind_onshore_mwh": 13708154.25,
+        "wind_offshore_mwh": 2466866.25,
+        "photovoltaics_mwh": 1036765.75,
+        "biomass_mwh": 3219102.0,
+        "hydropower_mwh": 1232445.0,
+        "other_renewables_mwh": 101042.25
+      },
+      "negative_hours": 0
+    }
+  },
+  "V5": {
+    "negative_hours_by_year": {
+      "2023": 51,
+      "2024": 75
+    },
+    "months_with_zero": 9
+  },
+  "V6": {
+    "slices_mwh": {
+      "Vítr": 280754939.75,
+      "Fotovoltaika": 118692462.25,
+      "Ostatní obnovitelné": 108327962.5,
+      "Uhlí": 215916742.0,
+      "Fosilní plyn": 108006322.25,
+      "Jádro": 6740739.25,
+      "Přečerpávací výroba": 20566671.0,
+      "Ostatní konvenční": 32198977.25
+    },
+    "total_generation_mwh": 891204816.25
+  },
+  "V7": {
+    "cells": 168,
+    "ordered_hours": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23
+    ],
+    "ordered_weekdays": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "lowest_cell": {
+      "weekday": 7,
+      "hour": 3,
+      "mean_load_mwh": 37625.05
+    },
+    "highest_cell": {
+      "weekday": 3,
+      "hour": 11,
+      "mean_load_mwh": 63995.528846153844
+    }
+  },
+  "V8": {
+    "Berlin": {
+      "observations": 17544,
+      "avg_temperature_c": 11.468821249430004,
+      "max_temperature_c": 34.5,
+      "avg_wind_100m_kmh": 23.168222754217965,
+      "avg_cloud_pct": 68.91883264933881
+    },
+    "Dresden": {
+      "observations": 17544,
+      "avg_temperature_c": 11.752878476972183,
+      "max_temperature_c": 34.5,
+      "avg_wind_100m_kmh": 19.54949840401277,
+      "avg_cloud_pct": 68.49287505699954
+    },
+    "Frankfurt am Main": {
+      "observations": 17544,
+      "avg_temperature_c": 11.890349977200183,
+      "max_temperature_c": 34.9,
+      "avg_wind_100m_kmh": 19.35955312357501,
+      "avg_cloud_pct": 69.0031919744642
+    },
+    "Hamburg": {
+      "observations": 17544,
+      "avg_temperature_c": 10.977827177382581,
+      "max_temperature_c": 31.1,
+      "avg_wind_100m_kmh": 23.542538759689922,
+      "avg_cloud_pct": 71.7953146374829
+    },
+    "Köln": {
+      "observations": 17544,
+      "avg_temperature_c": 12.039141586867306,
+      "max_temperature_c": 33.4,
+      "avg_wind_100m_kmh": 20.987574099407205,
+      "avg_cloud_pct": 70.11120611035112
+    },
+    "München": {
+      "observations": 17544,
+      "avg_temperature_c": 10.688389192886458,
+      "max_temperature_c": 33.9,
+      "avg_wind_100m_kmh": 18.685704514363884,
+      "avg_cloud_pct": 69.13674190606476
+    }
+  },
+  "one_hour": {
+    "from": "2024-05-01T11:00:00.000Z",
+    "to": "2024-05-01T11:59:59.999Z",
+    "energy_hours": 1,
+    "weather_observations": 6,
+    "coverage_pct": 133.02258917333623,
+    "max_load_mwh": 41513.25,
+    "weather": {
+      "Berlin": {
+        "observations": 1,
+        "avg_temperature_c": 23.7,
+        "max_temperature_c": 23.7,
+        "avg_wind_100m_kmh": 34.1,
+        "avg_cloud_pct": 0.0
+      },
+      "Dresden": {
+        "observations": 1,
+        "avg_temperature_c": 22.6,
+        "max_temperature_c": 22.6,
+        "avg_wind_100m_kmh": 35.9,
+        "avg_cloud_pct": 17.0
+      },
+      "Frankfurt am Main": {
+        "observations": 1,
+        "avg_temperature_c": 22.5,
+        "max_temperature_c": 22.5,
+        "avg_wind_100m_kmh": 14.3,
+        "avg_cloud_pct": 92.0
+      },
+      "Hamburg": {
+        "observations": 1,
+        "avg_temperature_c": 22.6,
+        "max_temperature_c": 22.6,
+        "avg_wind_100m_kmh": 28.4,
+        "avg_cloud_pct": 0.0
+      },
+      "Köln": {
+        "observations": 1,
+        "avg_temperature_c": 21.1,
+        "max_temperature_c": 21.1,
+        "avg_wind_100m_kmh": 5.4,
+        "avg_cloud_pct": 100.0
+      },
+      "München": {
+        "observations": 1,
+        "avg_temperature_c": 23.0,
+        "max_temperature_c": 23.0,
+        "avg_wind_100m_kmh": 18.1,
+        "avg_cloud_pct": 100.0
+      }
+    }
+  }
+}

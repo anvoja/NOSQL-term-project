@@ -121,7 +121,9 @@ Nejvyšší hodinová zátěž vzrostla z 73 747,50 MWh v roce 2023 na 75 508,25
 
 ## Vizualizace
 
-Šest výchozích grafů v notebooku pokrývá každý původní soubor. Ověřené analytické výsledky slouží jako podklad pro další etapu vizualizací v Kibaně.
+Dashboard **Německá elektroenergetika 2023–2024** v Kibaně 9.6.0 obsahuje osm typů vizualizací Lens. Kombinuje výrobu a zátěž z `energy-hourly` s porovnáním šesti meteorologických lokalit z `energy-weather`. Uložený časový rozsah zahrnuje všech 17 544 zdrojových energetických hodin a 105 264 meteorologických pozorování.
+
+V etapě A byl export znovu importován do prázdného prostoru a otevřen v prohlížeči. Pro nasazení do nové instance je aktuálně dostupný ruční import. Automatické spuštění importu v Compose je součástí etapy B. [Dashboard, snímky a interpretace](results/README.md), [tvorba a ruční import](results/HOWTO.md), [export NDJSON](results/energy-dashboard.ndjson), [výsledky ověření](results/dashboard-verification.json).
 
 ## Závěr
 
@@ -139,6 +141,8 @@ Při kontrole souladu jsem Codex využila k porovnání implementace s původní
 
 V analytické etapě jsem Codex využila k formulaci dotazů, přípravě ověřovače a dokumentaci skutečných výsledků. První běh ověřovače odhalil chybný předpoklad o hloubce cesty při připojení skriptů do kontejneru. Výchozí cesty byly upraveny a všech sedm odpovědí následně prošlo nezávislou kontrolou proti zdrojovým CSV.
 
+Při tvorbě dashboardu jsem Codex využila k návrhu konfigurace Lens, ověření podporovaných rozhraní, automatizaci skutečného prohlížeče, porovnání agregací s CSV a dokumentaci exportu. Podle odpovědí Kibany se upřesnily hodnoty schématu pro velikost legendy prstencového grafu a paletu heatmapy. První vykreslení vedlo ke změně ukazatele pokrytí na vodorovnou stupnici s plně viditelnou mezí. Zkouška importu do jiného prostoru na stejné instanci ukázala, že Kibana přiděluje cílové identifikátory a při opakovaném importu je zachová.
+
 ## Zdroje a nástroje
 
 - [Bundesnetzagentur / SMARD – energetická data](https://www.smard.de/en/downloadcenter/download-market-data/)
@@ -151,12 +155,17 @@ V analytické etapě jsem Codex využila k formulaci dotazů, přípravě ověř
 - [Elastic – agregace percentiles](https://www.elastic.co/docs/reference/aggregations/search-aggregations-metrics-percentile-aggregation)
 - [Elastic – agregace range](https://www.elastic.co/docs/reference/aggregations/search-aggregations-bucket-range-aggregation)
 - [Elastic – agregace top_hits](https://www.elastic.co/docs/reference/aggregations/search-aggregations-metrics-top-hits-aggregation)
+- [Elastic – API dashboardů](https://www.elastic.co/docs/api/kibana/group/endpoint-dashboards)
+- [Elastic – API datových pohledů](https://www.elastic.co/docs/api/kibana/group/endpoint-data-views)
+- [Elastic – API vizualizací](https://www.elastic.co/docs/api/kibana/group/endpoint-visualizations)
 - [Elastic – dead letter queue](https://www.elastic.co/docs/reference/logstash/dead-letter-queues)
 - [Elastic – dokumentace mapování](https://www.elastic.co/docs/manage-data/data-store/mapping)
 - [Elastic – Elasticsearch 9.6.0 v registru](https://www.docker.elastic.co/r/elasticsearch/elasticsearch:9.6.0)
 - [Elastic – ES|QL REST API](https://www.elastic.co/docs/reference/query-languages/esql/esql-rest)
+- [Elastic – export uložených objektů](https://www.elastic.co/docs/api/kibana/operation/operation-post-saved-objects-export)
 - [Elastic – Kibana 9.6.0 v registru](https://www.docker.elastic.co/r/kibana/kibana:9.6.0)
 - [Elastic – kompatibilita verzí](https://www.elastic.co/docs/deploy-manage/deploy/self-managed/installing-elasticsearch)
+- [Elastic – Lens](https://www.elastic.co/docs/explore-analyze/visualize/lens)
 - [Elastic – Logstash 9.6.0](https://www.elastic.co/downloads/logstash)
 - [Elastic – Logstash CSV filtr](https://www.elastic.co/docs/reference/logstash/plugins/plugins-filters-csv)
 - [Elastic – Logstash souborový vstup](https://www.elastic.co/docs/reference/logstash/plugins/plugins-inputs-file)
