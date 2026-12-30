@@ -1,0 +1,360 @@
+{
+  "took": 6,
+  "timed_out": false,
+  "_shards": {
+    "total": 1,
+    "successful": 1,
+    "skipped": 0,
+    "failed": 0
+  },
+  "hits": {
+    "total": {
+      "value": 17544,
+      "relation": "eq"
+    },
+    "max_score": null,
+    "hits": []
+  },
+  "aggregations": {
+    "by_month": {
+      "buckets": [
+        {
+          "key_as_string": "2023-01",
+          "key": 1672527600000,
+          "doc_count": 744,
+          "renewables_mwh": {
+            "value": 22711835.5
+          },
+          "load_mwh": {
+            "value": 42152953.75
+          },
+          "coverage_pct": {
+            "value": 53.879582519172814
+          }
+        },
+        {
+          "key_as_string": "2023-02",
+          "key": 1675206000000,
+          "doc_count": 672,
+          "renewables_mwh": {
+            "value": 18358493.25
+          },
+          "load_mwh": {
+            "value": 38138075.5
+          },
+          "coverage_pct": {
+            "value": 48.136915692035906
+          }
+        },
+        {
+          "key_as_string": "2023-03",
+          "key": 1677625200000,
+          "doc_count": 743,
+          "renewables_mwh": {
+            "value": 22708597.75
+          },
+          "load_mwh": {
+            "value": 40877975.25
+          },
+          "coverage_pct": {
+            "value": 55.55215886090151
+          }
+        },
+        {
+          "key_as_string": "2023-04",
+          "key": 1680300000000,
+          "doc_count": 720,
+          "renewables_mwh": {
+            "value": 19941777.25
+          },
+          "load_mwh": {
+            "value": 36156149.75
+          },
+          "coverage_pct": {
+            "value": 55.154593030193986
+          }
+        },
+        {
+          "key_as_string": "2023-05",
+          "key": 1682892000000,
+          "doc_count": 744,
+          "renewables_mwh": {
+            "value": 21187865.5
+          },
+          "load_mwh": {
+            "value": 36323273.25
+          },
+          "coverage_pct": {
+            "value": 58.331377115084194
+          }
+        },
+        {
+          "key_as_string": "2023-06",
+          "key": 1685570400000,
+          "doc_count": 720,
+          "renewables_mwh": {
+            "value": 19469121.25
+          },
+          "load_mwh": {
+            "value": 35475148.75
+          },
+          "coverage_pct": {
+            "value": 54.88101371245131
+          }
+        },
+        {
+          "key_as_string": "2023-07",
+          "key": 1688162400000,
+          "doc_count": 744,
+          "renewables_mwh": {
+            "value": 22352358.5
+          },
+          "load_mwh": {
+            "value": 36253498.0
+          },
+          "coverage_pct": {
+            "value": 61.65572905544177
+          }
+        },
+        {
+          "key_as_string": "2023-08",
+          "key": 1690840800000,
+          "doc_count": 744,
+          "renewables_mwh": {
+            "value": 18099143.5
+          },
+          "load_mwh": {
+            "value": 36307265.0
+          },
+          "coverage_pct": {
+            "value": 49.84992259813566
+          }
+        },
+        {
+          "key_as_string": "2023-09",
+          "key": 1693519200000,
+          "doc_count": 720,
+          "renewables_mwh": {
+            "value": 17526490.0
+          },
+          "load_mwh": {
+            "value": 35812639.25
+          },
+          "coverage_pct": {
+            "value": 48.93939784122445
+          }
+        },
+        {
+          "key_as_string": "2023-10",
+          "key": 1696111200000,
+          "doc_count": 745,
+          "renewables_mwh": {
+            "value": 21931551.0
+          },
+          "load_mwh": {
+            "value": 38794876.75
+          },
+          "coverage_pct": {
+            "value": 56.532080618093474
+          }
+        },
+        {
+          "key_as_string": "2023-11",
+          "key": 1698793200000,
+          "doc_count": 720,
+          "renewables_mwh": {
+            "value": 22654226.0
+          },
+          "load_mwh": {
+            "value": 41090774.0
+          },
+          "coverage_pct": {
+            "value": 55.13214718223609
+          }
+        },
+        {
+          "key_as_string": "2023-12",
+          "key": 1701385200000,
+          "doc_count": 744,
+          "renewables_mwh": {
+            "value": 24649911.75
+          },
+          "load_mwh": {
+            "value": 40999103.0
+          },
+          "coverage_pct": {
+            "value": 60.123051350660035
+          }
+        },
+        {
+          "key_as_string": "2024-01",
+          "key": 1704063600000,
+          "doc_count": 744,
+          "renewables_mwh": {
+            "value": 24837194.5
+          },
+          "load_mwh": {
+            "value": 44095498.25
+          },
+          "coverage_pct": {
+            "value": 56.32591871212159
+          }
+        },
+        {
+          "key_as_string": "2024-02",
+          "key": 1706742000000,
+          "doc_count": 696,
+          "renewables_mwh": {
+            "value": 23595476.0
+          },
+          "load_mwh": {
+            "value": 39956911.0
+          },
+          "coverage_pct": {
+            "value": 59.05230261668626
+          }
+        },
+        {
+          "key_as_string": "2024-03",
+          "key": 1709247600000,
+          "doc_count": 743,
+          "renewables_mwh": {
+            "value": 21712578.0
+          },
+          "load_mwh": {
+            "value": 40192601.75
+          },
+          "coverage_pct": {
+            "value": 54.02132993293971
+          }
+        },
+        {
+          "key_as_string": "2024-04",
+          "key": 1711922400000,
+          "doc_count": 720,
+          "renewables_mwh": {
+            "value": 22993354.25
+          },
+          "load_mwh": {
+            "value": 37730955.5
+          },
+          "coverage_pct": {
+            "value": 60.94029145379051
+          }
+        },
+        {
+          "key_as_string": "2024-05",
+          "key": 1714514400000,
+          "doc_count": 744,
+          "renewables_mwh": {
+            "value": 21175241.5
+          },
+          "load_mwh": {
+            "value": 35983512.75
+          },
+          "coverage_pct": {
+            "value": 58.84706600802891
+          }
+        },
+        {
+          "key_as_string": "2024-06",
+          "key": 1717192800000,
+          "doc_count": 720,
+          "renewables_mwh": {
+            "value": 20644355.25
+          },
+          "load_mwh": {
+            "value": 35704641.25
+          },
+          "coverage_pct": {
+            "value": 57.81980865022695
+          }
+        },
+        {
+          "key_as_string": "2024-07",
+          "key": 1719784800000,
+          "doc_count": 744,
+          "renewables_mwh": {
+            "value": 21225183.0
+          },
+          "load_mwh": {
+            "value": 36973712.75
+          },
+          "coverage_pct": {
+            "value": 57.40614458579089
+          }
+        },
+        {
+          "key_as_string": "2024-08",
+          "key": 1722463200000,
+          "doc_count": 744,
+          "renewables_mwh": {
+            "value": 19908049.0
+          },
+          "load_mwh": {
+            "value": 36921844.0
+          },
+          "coverage_pct": {
+            "value": 53.91943316807254
+          }
+        },
+        {
+          "key_as_string": "2024-09",
+          "key": 1725141600000,
+          "doc_count": 720,
+          "renewables_mwh": {
+            "value": 21108167.0
+          },
+          "load_mwh": {
+            "value": 36646160.53
+          },
+          "coverage_pct": {
+            "value": 57.599941425569035
+          }
+        },
+        {
+          "key_as_string": "2024-10",
+          "key": 1727733600000,
+          "doc_count": 745,
+          "renewables_mwh": {
+            "value": 18885984.0
+          },
+          "load_mwh": {
+            "value": 38537384.0
+          },
+          "coverage_pct": {
+            "value": 49.006917542716444
+          }
+        },
+        {
+          "key_as_string": "2024-11",
+          "key": 1730415600000,
+          "doc_count": 720,
+          "renewables_mwh": {
+            "value": 18334035.25
+          },
+          "load_mwh": {
+            "value": 41376520.0
+          },
+          "coverage_pct": {
+            "value": 44.31023984133997
+          }
+        },
+        {
+          "key_as_string": "2024-12",
+          "key": 1733007600000,
+          "doc_count": 744,
+          "renewables_mwh": {
+            "value": 21764375.5
+          },
+          "load_mwh": {
+            "value": 41383116.0
+          },
+          "coverage_pct": {
+            "value": 52.5924038682829
+          }
+        }
+      ]
+    }
+  }
+}

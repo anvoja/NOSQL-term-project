@@ -1,0 +1,180 @@
+{
+  "status": "passed",
+  "source_sha256": {
+    "consumption_2023.csv": "8dc7830ac8bae84bae7aa2998c53c616ebf122769d1a306e4b418da58b05af75",
+    "generation_2023.csv": "8fb88656d48e8b31125862c592e959295e25022dc90dab71f763a783d346e336",
+    "weather_2023.csv": "1b07dd8493c87a9e09cd739f5e014081762340f834d6d9b79cc00204e5d6f2b3",
+    "consumption_2024.csv": "ca773d58710a305d059c6c918be3453e7ecd7c9cd4a756540f6c0d98b6a74a8b",
+    "generation_2024.csv": "189a3fb24e889c5d23f9976d0bd0fe534802f214d3b6a239d70eabf9dccb28f4",
+    "weather_2024.csv": "9c5328785f3eff80f4d13fd362633064483a401bf2715cabac3d8c88f4b8c49d"
+  },
+  "tolerances": {
+    "relative": 1e-10,
+    "absolute": 1e-08,
+    "percentile_mwh": 200,
+    "percentile_fraction_rank": 0.01
+  },
+  "requests_verified": [
+    "Q1",
+    "Q2",
+    "Q3",
+    "Q4",
+    "Q5",
+    "Q6-ESQL",
+    "Q6-DSL"
+  ],
+  "questions": {
+    "Q1": {
+      "peak_rows": 20,
+      "highest_load_per_year": {
+        "2023": {
+          "photovoltaics_mwh": 7.0,
+          "grid_load_mwh": 73747.5,
+          "mean_temperature_2m_c": -2.1333333333333333,
+          "renewable_generation_mwh": 28721.25,
+          "timestamp_utc": "2023-12-04T16:00:00Z",
+          "wind_generation_mwh": 22030.25,
+          "local_time": "2023-12-04T17:00+01:00"
+        },
+        "2024": {
+          "photovoltaics_mwh": 4731.25,
+          "grid_load_mwh": 75508.25,
+          "mean_temperature_2m_c": 1.05,
+          "renewable_generation_mwh": 40426.75,
+          "timestamp_utc": "2024-01-15T10:00:00Z",
+          "wind_generation_mwh": 29294.25,
+          "local_time": "2024-01-15T11:00+01:00"
+        }
+      }
+    },
+    "Q2": {
+      "local_hours": 24,
+      "percentiles_checked": 96,
+      "max_percentile_error_mwh": {
+        "50.0": 0.0,
+        "95.0": 179.7375000000029
+      }
+    },
+    "Q3": {
+      "year_location_buckets": 12,
+      "observations": 372
+    },
+    "Q4": {
+      "months": 24
+    },
+    "Q5": {
+      "negative_hours_by_year": {
+        "2023": 51,
+        "2024": 75
+      },
+      "excess_mwh_by_year": {
+        "2023": 109526.0,
+        "2024": 182595.25
+      },
+      "minimum": {
+        "residual_load_mwh": -8323.75,
+        "photovoltaics_mwh": 40493.0,
+        "grid_load_mwh": 41513.25,
+        "timestamp_utc": "2024-05-01T11:00:00Z",
+        "wind_generation_mwh": 9344.0
+      },
+      "max_residual_identity_error_mwh": 3.637978807091713e-12,
+      "residual_sign_mismatches": 0
+    },
+    "Q6": {
+      "equivalent": true,
+      "bins": [
+        {
+          "wind_bin": 0,
+          "hours": 1028,
+          "avg_wind_speed_kmh": 8.384225032425421,
+          "avg_wind_generation_mwh": 2774.7867217898834,
+          "avg_onshore_mwh": 1631.5999513618676,
+          "avg_offshore_mwh": 1143.1867704280155,
+          "wind_sum_mwh": 2852480.75,
+          "total_generation_sum_mwh": 48672343.75,
+          "wind_share_pct": 5.860578164576264
+        },
+        {
+          "wind_bin": 10,
+          "hours": 8062,
+          "avg_wind_speed_kmh": 15.53386049780865,
+          "avg_wind_generation_mwh": 8529.129310344828,
+          "avg_onshore_mwh": 6420.893419746961,
+          "avg_offshore_mwh": 2108.2358905978667,
+          "wind_sum_mwh": 68761840.5,
+          "total_generation_sum_mwh": 377128805.25,
+          "wind_share_pct": 18.23298553246749
+        },
+        {
+          "wind_bin": 20,
+          "hours": 6090,
+          "avg_wind_speed_kmh": 24.174972632731254,
+          "avg_wind_generation_mwh": 20474.51855500821,
+          "avg_onshore_mwh": 16929.601395730708,
+          "avg_offshore_mwh": 3544.917159277504,
+          "wind_sum_mwh": 124689818.0,
+          "total_generation_sum_mwh": 317770286.75,
+          "wind_share_pct": 39.238979602299146
+        },
+        {
+          "wind_bin": 30,
+          "hours": 1880,
+          "avg_wind_speed_kmh": 33.99221631205674,
+          "avg_wind_generation_mwh": 33770.6647606383,
+          "avg_onshore_mwh": 29811.019281914894,
+          "avg_offshore_mwh": 3959.6454787234043,
+          "wind_sum_mwh": 63488849.75,
+          "total_generation_sum_mwh": 114459315.0,
+          "wind_share_pct": 55.46848655349719
+        },
+        {
+          "wind_bin": 40,
+          "hours": 447,
+          "avg_wind_speed_kmh": 43.39675615212528,
+          "avg_wind_generation_mwh": 42959.92281879194,
+          "avg_onshore_mwh": 38827.287472035794,
+          "avg_offshore_mwh": 4132.635346756152,
+          "wind_sum_mwh": 19203085.5,
+          "total_generation_sum_mwh": 30504993.5,
+          "wind_share_pct": 62.950629705920115
+        },
+        {
+          "wind_bin": 50,
+          "hours": 37,
+          "avg_wind_speed_kmh": 53.37117117117117,
+          "avg_wind_generation_mwh": 47536.89864864865,
+          "avg_onshore_mwh": 43870.72297297297,
+          "avg_offshore_mwh": 3666.175675675676,
+          "wind_sum_mwh": 1758865.25,
+          "total_generation_sum_mwh": 2669072.0,
+          "wind_share_pct": 65.89800687280074
+        }
+      ],
+      "max_language_difference": {
+        "avg_wind_speed_kmh": 0.0,
+        "avg_wind_generation_mwh": 0.0,
+        "avg_onshore_mwh": 0.0,
+        "avg_offshore_mwh": 0.0,
+        "wind_sum_mwh": 0.0,
+        "total_generation_sum_mwh": 0.0,
+        "wind_share_pct": 0.0
+      },
+      "hours_exactly_on_boundaries": {
+        "0": 0,
+        "10": 5,
+        "20": 9,
+        "30": 4,
+        "40": 3,
+        "50": 0
+      }
+    }
+  },
+  "stack_versions": {
+    "elasticsearch": "9.6.0",
+    "kibana": "9.6.0",
+    "logstash": "9.6.0"
+  },
+  "captured_utc": "2026-12-30T10:57:29.299284+00:00",
+  "request_transport": "Kibana Dev Tools Console proxy"
+}

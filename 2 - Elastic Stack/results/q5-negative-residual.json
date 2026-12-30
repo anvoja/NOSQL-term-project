@@ -1,0 +1,2649 @@
+{
+  "took": 9,
+  "timed_out": false,
+  "_shards": {
+    "total": 1,
+    "successful": 1,
+    "skipped": 0,
+    "failed": 0
+  },
+  "hits": {
+    "total": {
+      "value": 17544,
+      "relation": "eq"
+    },
+    "max_score": null,
+    "hits": []
+  },
+  "aggregations": {
+    "by_month": {
+      "buckets": [
+        {
+          "key_as_string": "2023-01",
+          "key": 1672527600000,
+          "doc_count": 744,
+          "min_residual_mwh": {
+            "value": 2610.0
+          },
+          "negative_hours": {
+            "doc_count": 0,
+            "hours": {
+              "hits": {
+                "total": {
+                  "value": 0,
+                  "relation": "eq"
+                },
+                "max_score": null,
+                "hits": []
+              }
+            },
+            "negative_sum_mwh": {
+              "value": 0.0
+            }
+          },
+          "excess_mwh": {
+            "value": 0.0
+          },
+          "negative_pct": {
+            "value": 0.0
+          }
+        },
+        {
+          "key_as_string": "2023-02",
+          "key": 1675206000000,
+          "doc_count": 672,
+          "min_residual_mwh": {
+            "value": 5815.0
+          },
+          "negative_hours": {
+            "doc_count": 0,
+            "hours": {
+              "hits": {
+                "total": {
+                  "value": 0,
+                  "relation": "eq"
+                },
+                "max_score": null,
+                "hits": []
+              }
+            },
+            "negative_sum_mwh": {
+              "value": 0.0
+            }
+          },
+          "excess_mwh": {
+            "value": 0.0
+          },
+          "negative_pct": {
+            "value": 0.0
+          }
+        },
+        {
+          "key_as_string": "2023-03",
+          "key": 1677625200000,
+          "doc_count": 743,
+          "min_residual_mwh": {
+            "value": 4937.5
+          },
+          "negative_hours": {
+            "doc_count": 0,
+            "hours": {
+              "hits": {
+                "total": {
+                  "value": 0,
+                  "relation": "eq"
+                },
+                "max_score": null,
+                "hits": []
+              }
+            },
+            "negative_sum_mwh": {
+              "value": 0.0
+            }
+          },
+          "excess_mwh": {
+            "value": 0.0
+          },
+          "negative_pct": {
+            "value": 0.0
+          }
+        },
+        {
+          "key_as_string": "2023-04",
+          "key": 1680300000000,
+          "doc_count": 720,
+          "min_residual_mwh": {
+            "value": -5309.5
+          },
+          "negative_hours": {
+            "doc_count": 6,
+            "hours": {
+              "hits": {
+                "total": {
+                  "value": 6,
+                  "relation": "eq"
+                },
+                "max_score": null,
+                "hits": [
+                  {
+                    "_index": "energy-hourly",
+                    "_id": "DE|2023-04-10T08:00:00Z",
+                    "_score": null,
+                    "_source": {
+                      "residual_load_mwh": -991.25,
+                      "photovoltaics_mwh": 28877.75,
+                      "grid_load_mwh": 42715.5,
+                      "timestamp_utc": "2023-04-10T08:00:00Z",
+                      "wind_generation_mwh": 14829.0
+                    },
+                    "sort": [
+                      1681113600000
+                    ]
+                  },
+                  {
+                    "_index": "energy-hourly",
+                    "_id": "DE|2023-04-10T09:00:00Z",
+                    "_score": null,
+                    "_source": {
+                      "residual_load_mwh": -4651.75,
+                      "photovoltaics_mwh": 33367.25,
+                      "grid_load_mwh": 43872.0,
+                      "timestamp_utc": "2023-04-10T09:00:00Z",
+                      "wind_generation_mwh": 15156.5
+                    },
+                    "sort": [
+                      1681117200000
+                    ]
+                  },
+                  {
+                    "_index": "energy-hourly",
+                    "_id": "DE|2023-04-10T10:00:00Z",
+                    "_score": null,
+                    "_source": {
+                      "residual_load_mwh": -5309.5,
+                      "photovoltaics_mwh": 34387.25,
+                      "grid_load_mwh": 44053.25,
+                      "timestamp_utc": "2023-04-10T10:00:00Z",
+                      "wind_generation_mwh": 14975.5
+                    },
+                    "sort": [
+                      1681120800000
+                    ]
+                  },
+                  {
+                    "_index": "energy-hourly",
+                    "_id": "DE|2023-04-10T11:00:00Z",
+                    "_score": null,
+                    "_source": {
+                      "residual_load_mwh": -5073.25,
+                      "photovoltaics_mwh": 32840.5,
+                      "grid_load_mwh": 42076.75,
+                      "timestamp_utc": "2023-04-10T11:00:00Z",
+                      "wind_generation_mwh": 14309.5
+                    },
+                    "sort": [
+                      1681124400000
+                    ]
+                  },
+                  {
+                    "_index": "energy-hourly",
+                    "_id": "DE|2023-04-10T12:00:00Z",
+                    "_score": null,
+                    "_source": {
+                      "residual_load_mwh": -4891.25,
+                      "photovoltaics_mwh": 30313.5,
+                      "grid_load_mwh": 40900.75,
+                      "timestamp_utc": "2023-04-10T12:00:00Z",
+                      "wind_generation_mwh": 15478.5
+                    },
+                    "sort": [
+                      1681128000000
+                    ]
+                  },
+                  {
+                    "_index": "energy-hourly",
+                    "_id": "DE|2023-04-10T13:00:00Z",
+                    "_score": null,
+                    "_source": {
+                      "residual_load_mwh": -3305.75,
+                      "photovoltaics_mwh": 25993.25,
+                      "grid_load_mwh": 41486.25,
+                      "timestamp_utc": "2023-04-10T13:00:00Z",
+                      "wind_generation_mwh": 18798.75
+                    },
+                    "sort": [
+                      1681131600000
+                    ]
+                  }
+                ]
+              }
+            },
+            "negative_sum_mwh": {
+              "value": -24222.75
+            }
+          },
+          "excess_mwh": {
+            "value": 24222.75
+          },
+          "negative_pct": {
+            "value": 0.8333333333333334
+          }
+        },
+        {
+          "key_as_string": "2023-05",
+          "key": 1682892000000,
+          "doc_count": 744,
+          "min_residual_mwh": {
+            "value": -974.75
+          },
+          "negative_hours": {
+            "doc_count": 1,
+            "hours": {
+              "hits": {
+                "total": {
+                  "value": 1,
+                  "relation": "eq"
+                },
+                "max_score": null,
+                "hits": [
+                  {
+                    "_index": "energy-hourly",
+                    "_id": "DE|2023-05-29T11:00:00Z",
+                    "_score": null,
+                    "_source": {
+                      "residual_load_mwh": -974.75,
+                      "photovoltaics_mwh": 37765.0,
+                      "grid_load_mwh": 41488.0,
+                      "timestamp_utc": "2023-05-29T11:00:00Z",
+                      "wind_generation_mwh": 4697.75
+                    },
+                    "sort": [
+                      1685358000000
+                    ]
+                  }
+                ]
+              }
+            },
+            "negative_sum_mwh": {
+              "value": -974.75
+            }
+          },
+          "excess_mwh": {
+            "value": 974.75
+          },
+          "negative_pct": {
+            "value": 0.13440860215053763
+          }
+        },
+        {
+          "key_as_string": "2023-06",
+          "key": 1685570400000,
+          "doc_count": 720,
+          "min_residual_mwh": {
+            "value": -3055.25
+          },
+          "negative_hours": {
+            "doc_count": 4,
+            "hours": {
+              "hits": {
+                "total": {
+                  "value": 4,
+                  "relation": "eq"
+                },
+                "max_score": null,
+                "hits": [
+                  {
+                    "_index": "energy-hourly",
+                    "_id": "DE|2023-06-11T10:00:00Z",
+                    "_score": null,
+                    "_source": {
+                      "residual_load_mwh": -1817.0,
+                      "photovoltaics_mwh": 38258.25,
+                      "grid_load_mwh": 45025.5,
+                      "timestamp_utc": "2023-06-11T10:00:00Z",
+                      "wind_generation_mwh": 8584.25
+                    },
+                    "sort": [
+                      1686477600000
+                    ]
+                  },
+                  {
+                    "_index": "energy-hourly",
+                    "_id": "DE|2023-06-11T11:00:00Z",
+                    "_score": null,
+                    "_source": {
+                      "residual_load_mwh": -3055.25,
+                      "photovoltaics_mwh": 37769.5,
+                      "grid_load_mwh": 43627.75,
+                      "timestamp_utc": "2023-06-11T11:00:00Z",
+                      "wind_generation_mwh": 8913.5
+                    },
+                    "sort": [
+                      1686481200000
+                    ]
+                  },
+                  {
+                    "_index": "energy-hourly",
+                    "_id": "DE|2023-06-11T12:00:00Z",
+                    "_score": null,
+                    "_source": {
+                      "residual_load_mwh": -2323.0,
+                      "photovoltaics_mwh": 36153.75,
+                      "grid_load_mwh": 42822.75,
+                      "timestamp_utc": "2023-06-11T12:00:00Z",
+                      "wind_generation_mwh": 8992.0
+                    },
+                    "sort": [
+                      1686484800000
+                    ]
+                  },
+                  {
+                    "_index": "energy-hourly",
+                    "_id": "DE|2023-06-11T13:00:00Z",
+                    "_score": null,
+                    "_source": {
+                      "residual_load_mwh": -1888.5,
+                      "photovoltaics_mwh": 33667.75,
+                      "grid_load_mwh": 42508.25,
+                      "timestamp_utc": "2023-06-11T13:00:00Z",
+                      "wind_generation_mwh": 10729.0
+                    },
+                    "sort": [
+                      1686488400000
+                    ]
+                  }
+                ]
+              }
+            },
+            "negative_sum_mwh": {
+              "value": -9083.75
+            }
+          },
+          "excess_mwh": {
+            "value": 9083.75
+          },
+          "negative_pct": {
+            "value": 0.5555555555555556
+          }
+        },
+        {
+          "key_as_string": "2023-07",
+          "key": 1688162400000,
+          "doc_count": 744,
+          "min_residual_mwh": {
+            "value": -5647.0
+          },
+          "negative_hours": {
+            "doc_count": 18,
+            "hours": {
+              "hits": {
+                "total": {
+                  "value": 18,
+                  "relation": "eq"
+                },
+                "max_score": null,
+                "hits": [
+                  {
+                    "_index": "energy-hourly",
+                    "_id": "DE|2023-07-02T09:00:00Z",
+                    "_score": null,
+                    "_source": {
+                      "residual_load_mwh": -687.5,
+                      "photovoltaics_mwh": 24361.5,
+                      "grid_load_mwh": 47605.5,
+                      "timestamp_utc": "2023-07-02T09:00:00Z",
+                      "wind_generation_mwh": 23931.5
+                    },
+                    "sort": [
+                      1688288400000
+                    ]
+                  },
+                  {
+                    "_index": "energy-hourly",
+                    "_id": "DE|2023-07-02T10:00:00Z",
+                    "_score": null,
+                    "_source": {
+                      "residual_load_mwh": -1629.5,
+                      "photovoltaics_mwh": 26232.5,
+                      "grid_load_mwh": 46959.75,
+                      "timestamp_utc": "2023-07-02T10:00:00Z",
+                      "wind_generation_mwh": 22356.75
+                    },
+                    "sort": [
+                      1688292000000
+                    ]
+                  },
+                  {
+                    "_index": "energy-hourly",
+                    "_id": "DE|2023-07-02T11:00:00Z",
+                    "_score": null,
+                    "_source": {
+                      "residual_load_mwh": -404.25,
+                      "photovoltaics_mwh": 27745.75,
+                      "grid_load_mwh": 45618.75,
+                      "timestamp_utc": "2023-07-02T11:00:00Z",
+                      "wind_generation_mwh": 18277.25
+                    },
+                    "sort": [
+                      1688295600000
+                    ]
+                  },
+                  {
+                    "_index": "energy-hourly",
+                    "_id": "DE|2023-07-02T12:00:00Z",
+                    "_score": null,
+                    "_source": {
+                      "residual_load_mwh": -1184.5,
+                      "photovoltaics_mwh": 28213.75,
+                      "grid_load_mwh": 43526.25,
+                      "timestamp_utc": "2023-07-02T12:00:00Z",
+                      "wind_generation_mwh": 16497.0
+                    },
+                    "sort": [
+                      1688299200000
+                    ]
+                  },
+                  {
+                    "_index": "energy-hourly",
+                    "_id": "DE|2023-07-02T13:00:00Z",
+                    "_score": null,
+                    "_source": {
+                      "residual_load_mwh": -2519.25,
+                      "photovoltaics_mwh": 26537.0,
+                      "grid_load_mwh": 42839.25,
+                      "timestamp_utc": "2023-07-02T13:00:00Z",
+                      "wind_generation_mwh": 18821.5
+                    },
+                    "sort": [
+                      1688302800000
+                    ]
+                  },
+                  {
+                    "_index": "energy-hourly",
+                    "_id": "DE|2023-07-02T14:00:00Z",
+                    "_score": null,
+                    "_source": {
+                      "residual_load_mwh": -1521.75,
+                      "photovoltaics_mwh": 23572.25,
+                      "grid_load_mwh": 43253.0,
+                      "timestamp_utc": "2023-07-02T14:00:00Z",
+                      "wind_generation_mwh": 21202.5
+                    },
+                    "sort": [
+                      1688306400000
+                    ]
+                  },
+                  {
+                    "_index": "energy-hourly",
+                    "_id": "DE|2023-07-16T08:00:00Z",
+                    "_score": null,
+                    "_source": {
+                      "residual_load_mwh": -2164.25,
+                      "photovoltaics_mwh": 24754.75,
+                      "grid_load_mwh": 44305.0,
+                      "timestamp_utc": "2023-07-16T08:00:00Z",
+                      "wind_generation_mwh": 21714.5
+                    },
+                    "sort": [
+                      1689494400000
+                    ]
+                  },
+                  {
+                    "_index": "energy-hourly",
+                    "_id": "DE|2023-07-16T09:00:00Z",
+                    "_score": null,
+                    "_source": {
+                      "residual_load_mwh": -4384.25,
+                      "photovoltaics_mwh": 29097.75,
+                      "grid_load_mwh": 45765.75,
+                      "timestamp_utc": "2023-07-16T09:00:00Z",
+                      "wind_generation_mwh": 21052.25
+                    },
+                    "sort": [
+                      1689498000000
+                    ]
+                  },
+                  {
+                    "_index": "energy-hourly",
+                    "_id": "DE|2023-07-16T10:00:00Z",
+                    "_score": null,
+                    "_source": {
+                      "residual_load_mwh": -5647.0,
+                      "photovoltaics_mwh": 31088.0,
+                      "grid_load_mwh": 45733.75,
+                      "timestamp_utc": "2023-07-16T10:00:00Z",
+                      "wind_generation_mwh": 20292.75
+                    },
+                    "sort": [
+                      1689501600000
+                    ]
+                  },
+                  {
+                    "_index": "energy-hourly",
+                    "_id": "DE|2023-07-16T11:00:00Z",
+                    "_score": null,
+                    "_source": {
+                      "residual_load_mwh": -5347.75,
+                      "photovoltaics_mwh": 31389.5,
+                      "grid_load_mwh": 44302.75,
+                      "timestamp_utc": "2023-07-16T11:00:00Z",
+                      "wind_generation_mwh": 18261.0
+                    },
+                    "sort": [
+                      1689505200000
+                    ]
+                  },
+                  {
+                    "_index": "energy-hourly",
+                    "_id": "DE|2023-07-16T12:00:00Z",
+                    "_score": null,
+                    "_source": {
+                      "residual_load_mwh": -3615.0,
+                      "photovoltaics_mwh": 30640.75,
+                      "grid_load_mwh": 43122.75,
+                      "timestamp_utc": "2023-07-16T12:00:00Z",
+                      "wind_generation_mwh": 16097.0
+                    },
+                    "sort": [
+                      1689508800000
+                    ]
+                  },
+                  {
+                    "_index": "energy-hourly",
+                    "_id": "DE|2023-07-16T13:00:00Z",
+                    "_score": null,
+                    "_source": {
+                      "residual_load_mwh": -2829.5,
+                      "photovoltaics_mwh": 28334.0,
+                      "grid_load_mwh": 42360.0,
+                      "timestamp_utc": "2023-07-16T13:00:00Z",
+                      "wind_generation_mwh": 16855.5
+                    },
+                    "sort": [
+                      1689512400000
+                    ]
+                  },
+                  {
+                    "_index": "energy-hourly",
+                    "_id": "DE|2023-07-16T14:00:00Z",
+                    "_score": null,
+                    "_source": {
+                      "residual_load_mwh": -725.0,
+                      "photovoltaics_mwh": 24379.0,
+                      "grid_load_mwh": 42125.25,
+                      "timestamp_utc": "2023-07-16T14:00:00Z",
+                      "wind_generation_mwh": 18471.25
+                    },
+                    "sort": [
+                      1689516000000
+                    ]
+                  },
+                  {
+                    "_index": "energy-hourly",
+                    "_id": "DE|2023-07-23T09:00:00Z",
+                    "_score": null,
+                    "_source": {
+                      "residual_load_mwh": -1832.25,
+                      "photovoltaics_mwh": 24303.25,
+                      "grid_load_mwh": 45397.25,
+                      "timestamp_utc": "2023-07-23T09:00:00Z",
+                      "wind_generation_mwh": 22926.25
+                    },
+                    "sort": [
+                      1690102800000
+                    ]
+                  },
+                  {
+                    "_index": "energy-hourly",
+                    "_id": "DE|2023-07-23T10:00:00Z",
+                    "_score": null,
+                    "_source": {
+                      "residual_load_mwh": -3395.0,
+                      "photovoltaics_mwh": 24770.0,
+                      "grid_load_mwh": 45608.5,
+                      "timestamp_utc": "2023-07-23T10:00:00Z",
+                      "wind_generation_mwh": 24233.5
+                    },
+                    "sort": [
+                      1690106400000
+                    ]
+                  },
+                  {
+                    "_index": "energy-hourly",
+                    "_id": "DE|2023-07-23T11:00:00Z",
+                    "_score": null,
+                    "_source": {
+                      "residual_load_mwh": -1746.25,
+                      "photovoltaics_mwh": 22817.5,
+                      "grid_load_mwh": 44584.5,
+                      "timestamp_utc": "2023-07-23T11:00:00Z",
+                      "wind_generation_mwh": 23513.25
+                    },
+                    "sort": [
+                      1690110000000
+                    ]
+                  },
+                  {
+                    "_index": "energy-hourly",
+                    "_id": "DE|2023-07-30T13:00:00Z",
+                    "_score": null,
+                    "_source": {
+                      "residual_load_mwh": -193.5,
+                      "photovoltaics_mwh": 22925.5,
+                      "grid_load_mwh": 41271.5,
+                      "timestamp_utc": "2023-07-30T13:00:00Z",
+                      "wind_generation_mwh": 18539.5
+                    },
+                    "sort": [
+                      1690722000000
+                    ]
+                  },
+                  {
+                    "_index": "energy-hourly",
+                    "_id": "DE|2023-07-30T14:00:00Z",
+                    "_score": null,
+                    "_source": {
+                      "residual_load_mwh": -2033.0,
+                      "photovoltaics_mwh": 20597.5,
+                      "grid_load_mwh": 40748.0,
+                      "timestamp_utc": "2023-07-30T14:00:00Z",
+                      "wind_generation_mwh": 22183.5
+                    },
+                    "sort": [
+                      1690725600000
+                    ]
+                  }
+                ]
+              }
+            },
+            "negative_sum_mwh": {
+              "value": -41859.5
+            }
+          },
+          "excess_mwh": {
+            "value": 41859.5
+          },
+          "negative_pct": {
+            "value": 2.4193548387096775
+          }
+        },
+        {
+          "key_as_string": "2023-08",
+          "key": 1690840800000,
+          "doc_count": 744,
+          "min_residual_mwh": {
+            "value": -523.5
+          },
+          "negative_hours": {
+            "doc_count": 2,
+            "hours": {
+              "hits": {
+                "total": {
+                  "value": 2,
+                  "relation": "eq"
+                },
+                "max_score": null,
+                "hits": [
+                  {
+                    "_index": "energy-hourly",
+                    "_id": "DE|2023-08-03T12:00:00Z",
+                    "_score": null,
+                    "_source": {
+                      "residual_load_mwh": -460.75,
+                      "photovoltaics_mwh": 23407.0,
+                      "grid_load_mwh": 56915.0,
+                      "timestamp_utc": "2023-08-03T12:00:00Z",
+                      "wind_generation_mwh": 33968.75
+                    },
+                    "sort": [
+                      1691064000000
+                    ]
+                  },
+                  {
+                    "_index": "energy-hourly",
+                    "_id": "DE|2023-08-03T13:00:00Z",
+                    "_score": null,
+                    "_source": {
+                      "residual_load_mwh": -523.5,
+                      "photovoltaics_mwh": 22178.25,
+                      "grid_load_mwh": 55472.0,
+                      "timestamp_utc": "2023-08-03T13:00:00Z",
+                      "wind_generation_mwh": 33817.25
+                    },
+                    "sort": [
+                      1691067600000
+                    ]
+                  }
+                ]
+              }
+            },
+            "negative_sum_mwh": {
+              "value": -984.25
+            }
+          },
+          "excess_mwh": {
+            "value": 984.25
+          },
+          "negative_pct": {
+            "value": 0.26881720430107525
+          }
+        },
+        {
+          "key_as_string": "2023-09",
+          "key": 1693519200000,
+          "doc_count": 720,
+          "min_residual_mwh": {
+            "value": 5368.5
+          },
+          "negative_hours": {
+            "doc_count": 0,
+            "hours": {
+              "hits": {
+                "total": {
+                  "value": 0,
+                  "relation": "eq"
+                },
+                "max_score": null,
+                "hits": []
+              }
+            },
+            "negative_sum_mwh": {
+              "value": 0.0
+            }
+          },
+          "excess_mwh": {
+            "value": 0.0
+          },
+          "negative_pct": {
+            "value": 0.0
+          }
+        },
+        {
+          "key_as_string": "2023-10",
+          "key": 1696111200000,
+          "doc_count": 745,
+          "min_residual_mwh": {
+            "value": -4233.75
+          },
+          "negative_hours": {
+            "doc_count": 6,
+            "hours": {
+              "hits": {
+                "total": {
+                  "value": 6,
+                  "relation": "eq"
+                },
+                "max_score": null,
+                "hits": [
+                  {
+                    "_index": "energy-hourly",
+                    "_id": "DE|2023-10-03T08:00:00Z",
+                    "_score": null,
+                    "_source": {
+                      "residual_load_mwh": -639.25,
+                      "photovoltaics_mwh": 15523.0,
+                      "grid_load_mwh": 50457.75,
+                      "timestamp_utc": "2023-10-03T08:00:00Z",
+                      "wind_generation_mwh": 35574.0
+                    },
+                    "sort": [
+                      1696320000000
+                    ]
+                  },
+                  {
+                    "_index": "energy-hourly",
+                    "_id": "DE|2023-10-03T09:00:00Z",
+                    "_score": null,
+                    "_source": {
+                      "residual_load_mwh": -2833.0,
+                      "photovoltaics_mwh": 18705.5,
+                      "grid_load_mwh": 52283.5,
+                      "timestamp_utc": "2023-10-03T09:00:00Z",
+                      "wind_generation_mwh": 36411.0
+                    },
+                    "sort": [
+                      1696323600000
+                    ]
+                  },
+                  {
+                    "_index": "energy-hourly",
+                    "_id": "DE|2023-10-03T10:00:00Z",
+                    "_score": null,
+                    "_source": {
+                      "residual_load_mwh": -4233.75,
+                      "photovoltaics_mwh": 19420.5,
+                      "grid_load_mwh": 51612.0,
+                      "timestamp_utc": "2023-10-03T10:00:00Z",
+                      "wind_generation_mwh": 36425.25
+                    },
+                    "sort": [
+                      1696327200000
+                    ]
+                  },
+                  {
+                    "_index": "energy-hourly",
+                    "_id": "DE|2023-10-03T11:00:00Z",
+                    "_score": null,
+                    "_source": {
+                      "residual_load_mwh": -4107.0,
+                      "photovoltaics_mwh": 17607.5,
+                      "grid_load_mwh": 49910.5,
+                      "timestamp_utc": "2023-10-03T11:00:00Z",
+                      "wind_generation_mwh": 36410.0
+                    },
+                    "sort": [
+                      1696330800000
+                    ]
+                  },
+                  {
+                    "_index": "energy-hourly",
+                    "_id": "DE|2023-10-03T12:00:00Z",
+                    "_score": null,
+                    "_source": {
+                      "residual_load_mwh": -4124.0,
+                      "photovoltaics_mwh": 14366.25,
+                      "grid_load_mwh": 48167.75,
+                      "timestamp_utc": "2023-10-03T12:00:00Z",
+                      "wind_generation_mwh": 37925.5
+                    },
+                    "sort": [
+                      1696334400000
+                    ]
+                  },
+                  {
+                    "_index": "energy-hourly",
+                    "_id": "DE|2023-10-03T13:00:00Z",
+                    "_score": null,
+                    "_source": {
+                      "residual_load_mwh": -1354.0,
+                      "photovoltaics_mwh": 10995.75,
+                      "grid_load_mwh": 46939.25,
+                      "timestamp_utc": "2023-10-03T13:00:00Z",
+                      "wind_generation_mwh": 37297.5
+                    },
+                    "sort": [
+                      1696338000000
+                    ]
+                  }
+                ]
+              }
+            },
+            "negative_sum_mwh": {
+              "value": -17291.0
+            }
+          },
+          "excess_mwh": {
+            "value": 17291.0
+          },
+          "negative_pct": {
+            "value": 0.8053691275167785
+          }
+        },
+        {
+          "key_as_string": "2023-11",
+          "key": 1698793200000,
+          "doc_count": 720,
+          "min_residual_mwh": {
+            "value": 1515.25
+          },
+          "negative_hours": {
+            "doc_count": 0,
+            "hours": {
+              "hits": {
+                "total": {
+                  "value": 0,
+                  "relation": "eq"
+                },
+                "max_score": null,
+                "hits": []
+              }
+            },
+            "negative_sum_mwh": {
+              "value": 0.0
+            }
+          },
+          "excess_mwh": {
+            "value": 0.0
+          },
+          "negative_pct": {
+            "value": 0.0
+          }
+        },
+        {
+          "key_as_string": "2023-12",
+          "key": 1701385200000,
+          "doc_count": 744,
+          "min_residual_mwh": {
+            "value": -3639.75
+          },
+          "negative_hours": {
+            "doc_count": 14,
+            "hours": {
+              "hits": {
+                "total": {
+                  "value": 14,
+                  "relation": "eq"
+                },
+                "max_score": null,
+                "hits": [
+                  {
+                    "_index": "energy-hourly",
+                    "_id": "DE|2023-12-22T23:00:00Z",
+                    "_score": null,
+                    "_source": {
+                      "residual_load_mwh": -662.5,
+                      "photovoltaics_mwh": 3.0,
+                      "grid_load_mwh": 45611.0,
+                      "timestamp_utc": "2023-12-22T23:00:00Z",
+                      "wind_generation_mwh": 46270.5
+                    },
+                    "sort": [
+                      1703286000000
+                    ]
+                  },
+                  {
+                    "_index": "energy-hourly",
+                    "_id": "DE|2023-12-23T00:00:00Z",
+                    "_score": null,
+                    "_source": {
+                      "residual_load_mwh": -17.75,
+                      "photovoltaics_mwh": 3.0,
+                      "grid_load_mwh": 43948.25,
+                      "timestamp_utc": "2023-12-23T00:00:00Z",
+                      "wind_generation_mwh": 43963.0
+                    },
+                    "sort": [
+                      1703289600000
+                    ]
+                  },
+                  {
+                    "_index": "energy-hourly",
+                    "_id": "DE|2023-12-23T01:00:00Z",
+                    "_score": null,
+                    "_source": {
+                      "residual_load_mwh": -439.0,
+                      "photovoltaics_mwh": 2.25,
+                      "grid_load_mwh": 42538.25,
+                      "timestamp_utc": "2023-12-23T01:00:00Z",
+                      "wind_generation_mwh": 42975.0
+                    },
+                    "sort": [
+                      1703293200000
+                    ]
+                  },
+                  {
+                    "_index": "energy-hourly",
+                    "_id": "DE|2023-12-25T01:00:00Z",
+                    "_score": null,
+                    "_source": {
+                      "residual_load_mwh": -806.25,
+                      "photovoltaics_mwh": 3.0,
+                      "grid_load_mwh": 36941.0,
+                      "timestamp_utc": "2023-12-25T01:00:00Z",
+                      "wind_generation_mwh": 37744.25
+                    },
+                    "sort": [
+                      1703466000000
+                    ]
+                  },
+                  {
+                    "_index": "energy-hourly",
+                    "_id": "DE|2023-12-28T22:00:00Z",
+                    "_score": null,
+                    "_source": {
+                      "residual_load_mwh": -747.5,
+                      "photovoltaics_mwh": 3.75,
+                      "grid_load_mwh": 45643.5,
+                      "timestamp_utc": "2023-12-28T22:00:00Z",
+                      "wind_generation_mwh": 46387.25
+                    },
+                    "sort": [
+                      1703800800000
+                    ]
+                  },
+                  {
+                    "_index": "energy-hourly",
+                    "_id": "DE|2023-12-29T00:00:00Z",
+                    "_score": null,
+                    "_source": {
+                      "residual_load_mwh": -240.75,
+                      "photovoltaics_mwh": 3.25,
+                      "grid_load_mwh": 40167.75,
+                      "timestamp_utc": "2023-12-29T00:00:00Z",
+                      "wind_generation_mwh": 40405.25
+                    },
+                    "sort": [
+                      1703808000000
+                    ]
+                  },
+                  {
+                    "_index": "energy-hourly",
+                    "_id": "DE|2023-12-29T01:00:00Z",
+                    "_score": null,
+                    "_source": {
+                      "residual_load_mwh": -405.75,
+                      "photovoltaics_mwh": 3.25,
+                      "grid_load_mwh": 38922.75,
+                      "timestamp_utc": "2023-12-29T01:00:00Z",
+                      "wind_generation_mwh": 39325.25
+                    },
+                    "sort": [
+                      1703811600000
+                    ]
+                  },
+                  {
+                    "_index": "energy-hourly",
+                    "_id": "DE|2023-12-29T23:00:00Z",
+                    "_score": null,
+                    "_source": {
+                      "residual_load_mwh": -432.0,
+                      "photovoltaics_mwh": 3.0,
+                      "grid_load_mwh": 41464.0,
+                      "timestamp_utc": "2023-12-29T23:00:00Z",
+                      "wind_generation_mwh": 41893.0
+                    },
+                    "sort": [
+                      1703890800000
+                    ]
+                  },
+                  {
+                    "_index": "energy-hourly",
+                    "_id": "DE|2023-12-30T00:00:00Z",
+                    "_score": null,
+                    "_source": {
+                      "residual_load_mwh": -2227.25,
+                      "photovoltaics_mwh": 3.25,
+                      "grid_load_mwh": 39584.0,
+                      "timestamp_utc": "2023-12-30T00:00:00Z",
+                      "wind_generation_mwh": 41808.0
+                    },
+                    "sort": [
+                      1703894400000
+                    ]
+                  },
+                  {
+                    "_index": "energy-hourly",
+                    "_id": "DE|2023-12-30T01:00:00Z",
+                    "_score": null,
+                    "_source": {
+                      "residual_load_mwh": -3639.75,
+                      "photovoltaics_mwh": 3.75,
+                      "grid_load_mwh": 39320.0,
+                      "timestamp_utc": "2023-12-30T01:00:00Z",
+                      "wind_generation_mwh": 42956.0
+                    },
+                    "sort": [
+                      1703898000000
+                    ]
+                  },
+                  {
+                    "_index": "energy-hourly",
+                    "_id": "DE|2023-12-30T02:00:00Z",
+                    "_score": null,
+                    "_source": {
+                      "residual_load_mwh": -2530.25,
+                      "photovoltaics_mwh": 3.0,
+                      "grid_load_mwh": 39693.0,
+                      "timestamp_utc": "2023-12-30T02:00:00Z",
+                      "wind_generation_mwh": 42220.25
+                    },
+                    "sort": [
+                      1703901600000
+                    ]
+                  },
+                  {
+                    "_index": "energy-hourly",
+                    "_id": "DE|2023-12-30T03:00:00Z",
+                    "_score": null,
+                    "_source": {
+                      "residual_load_mwh": -1573.5,
+                      "photovoltaics_mwh": 3.25,
+                      "grid_load_mwh": 40183.5,
+                      "timestamp_utc": "2023-12-30T03:00:00Z",
+                      "wind_generation_mwh": 41753.75
+                    },
+                    "sort": [
+                      1703905200000
+                    ]
+                  },
+                  {
+                    "_index": "energy-hourly",
+                    "_id": "DE|2023-12-30T04:00:00Z",
+                    "_score": null,
+                    "_source": {
+                      "residual_load_mwh": -1033.25,
+                      "photovoltaics_mwh": 3.25,
+                      "grid_load_mwh": 40412.25,
+                      "timestamp_utc": "2023-12-30T04:00:00Z",
+                      "wind_generation_mwh": 41442.25
+                    },
+                    "sort": [
+                      1703908800000
+                    ]
+                  },
+                  {
+                    "_index": "energy-hourly",
+                    "_id": "DE|2023-12-30T05:00:00Z",
+                    "_score": null,
+                    "_source": {
+                      "residual_load_mwh": -354.5,
+                      "photovoltaics_mwh": 3.25,
+                      "grid_load_mwh": 40711.0,
+                      "timestamp_utc": "2023-12-30T05:00:00Z",
+                      "wind_generation_mwh": 41062.25
+                    },
+                    "sort": [
+                      1703912400000
+                    ]
+                  }
+                ]
+              }
+            },
+            "negative_sum_mwh": {
+              "value": -15110.0
+            }
+          },
+          "excess_mwh": {
+            "value": 15110.0
+          },
+          "negative_pct": {
+            "value": 1.881720430107527
+          }
+        },
+        {
+          "key_as_string": "2024-01",
+          "key": 1704063600000,
+          "doc_count": 744,
+          "min_residual_mwh": {
+            "value": 2181.5
+          },
+          "negative_hours": {
+            "doc_count": 0,
+            "hours": {
+              "hits": {
+                "total": {
+                  "value": 0,
+                  "relation": "eq"
+                },
+                "max_score": null,
+                "hits": []
+              }
+            },
+            "negative_sum_mwh": {
+              "value": 0.0
+            }
+          },
+          "excess_mwh": {
+            "value": 0.0
+          },
+          "negative_pct": {
+            "value": 0.0
+          }
+        },
+        {
+          "key_as_string": "2024-02",
+          "key": 1706742000000,
+          "doc_count": 696,
+          "min_residual_mwh": {
+            "value": 1669.5
+          },
+          "negative_hours": {
+            "doc_count": 0,
+            "hours": {
+              "hits": {
+                "total": {
+                  "value": 0,
+                  "relation": "eq"
+                },
+                "max_score": null,
+                "hits": []
+              }
+            },
+            "negative_sum_mwh": {
+              "value": 0.0
+            }
+          },
+          "excess_mwh": {
+            "value": 0.0
+          },
+          "negative_pct": {
+            "value": 0.0
+          }
+        },
+        {
+          "key_as_string": "2024-03",
+          "key": 1709247600000,
+          "doc_count": 743,
+          "min_residual_mwh": {
+            "value": -806.5
+          },
+          "negative_hours": {
+            "doc_count": 2,
+            "hours": {
+              "hits": {
+                "total": {
+                  "value": 2,
+                  "relation": "eq"
+                },
+                "max_score": null,
+                "hits": [
+                  {
+                    "_index": "energy-hourly",
+                    "_id": "DE|2024-03-09T11:00:00Z",
+                    "_score": null,
+                    "_source": {
+                      "residual_load_mwh": -806.5,
+                      "photovoltaics_mwh": 35071.5,
+                      "grid_load_mwh": 54543.75,
+                      "timestamp_utc": "2024-03-09T11:00:00Z",
+                      "wind_generation_mwh": 20278.75
+                    },
+                    "sort": [
+                      1709982000000
+                    ]
+                  },
+                  {
+                    "_index": "energy-hourly",
+                    "_id": "DE|2024-03-09T12:00:00Z",
+                    "_score": null,
+                    "_source": {
+                      "residual_load_mwh": -550.25,
+                      "photovoltaics_mwh": 32298.75,
+                      "grid_load_mwh": 52573.0,
+                      "timestamp_utc": "2024-03-09T12:00:00Z",
+                      "wind_generation_mwh": 20824.5
+                    },
+                    "sort": [
+                      1709985600000
+                    ]
+                  }
+                ]
+              }
+            },
+            "negative_sum_mwh": {
+              "value": -1356.75
+            }
+          },
+          "excess_mwh": {
+            "value": 1356.75
+          },
+          "negative_pct": {
+            "value": 0.2691790040376851
+          }
+        },
+        {
+          "key_as_string": "2024-04",
+          "key": 1711922400000,
+          "doc_count": 720,
+          "min_residual_mwh": {
+            "value": -2742.0
+          },
+          "negative_hours": {
+            "doc_count": 8,
+            "hours": {
+              "hits": {
+                "total": {
+                  "value": 8,
+                  "relation": "eq"
+                },
+                "max_score": null,
+                "hits": [
+                  {
+                    "_index": "energy-hourly",
+                    "_id": "DE|2024-04-02T12:00:00Z",
+                    "_score": null,
+                    "_source": {
+                      "residual_load_mwh": -701.5,
+                      "photovoltaics_mwh": 23238.5,
+                      "grid_load_mwh": 61327.0,
+                      "timestamp_utc": "2024-04-02T12:00:00Z",
+                      "wind_generation_mwh": 38790.0
+                    },
+                    "sort": [
+                      1712059200000
+                    ]
+                  },
+                  {
+                    "_index": "energy-hourly",
+                    "_id": "DE|2024-04-14T09:00:00Z",
+                    "_score": null,
+                    "_source": {
+                      "residual_load_mwh": -1768.5,
+                      "photovoltaics_mwh": 32106.75,
+                      "grid_load_mwh": 48688.5,
+                      "timestamp_utc": "2024-04-14T09:00:00Z",
+                      "wind_generation_mwh": 18350.25
+                    },
+                    "sort": [
+                      1713085200000
+                    ]
+                  },
+                  {
+                    "_index": "energy-hourly",
+                    "_id": "DE|2024-04-14T10:00:00Z",
+                    "_score": null,
+                    "_source": {
+                      "residual_load_mwh": -2115.25,
+                      "photovoltaics_mwh": 34336.25,
+                      "grid_load_mwh": 47411.0,
+                      "timestamp_utc": "2024-04-14T10:00:00Z",
+                      "wind_generation_mwh": 15190.0
+                    },
+                    "sort": [
+                      1713088800000
+                    ]
+                  },
+                  {
+                    "_index": "energy-hourly",
+                    "_id": "DE|2024-04-14T11:00:00Z",
+                    "_score": null,
+                    "_source": {
+                      "residual_load_mwh": -1638.75,
+                      "photovoltaics_mwh": 34487.0,
+                      "grid_load_mwh": 45406.25,
+                      "timestamp_utc": "2024-04-14T11:00:00Z",
+                      "wind_generation_mwh": 12558.0
+                    },
+                    "sort": [
+                      1713092400000
+                    ]
+                  },
+                  {
+                    "_index": "energy-hourly",
+                    "_id": "DE|2024-04-14T12:00:00Z",
+                    "_score": null,
+                    "_source": {
+                      "residual_load_mwh": -1154.5,
+                      "photovoltaics_mwh": 33028.25,
+                      "grid_load_mwh": 43647.75,
+                      "timestamp_utc": "2024-04-14T12:00:00Z",
+                      "wind_generation_mwh": 11774.0
+                    },
+                    "sort": [
+                      1713096000000
+                    ]
+                  },
+                  {
+                    "_index": "energy-hourly",
+                    "_id": "DE|2024-04-14T13:00:00Z",
+                    "_score": null,
+                    "_source": {
+                      "residual_load_mwh": -588.0,
+                      "photovoltaics_mwh": 29676.0,
+                      "grid_load_mwh": 42902.25,
+                      "timestamp_utc": "2024-04-14T13:00:00Z",
+                      "wind_generation_mwh": 13814.25
+                    },
+                    "sort": [
+                      1713099600000
+                    ]
+                  },
+                  {
+                    "_index": "energy-hourly",
+                    "_id": "DE|2024-04-27T11:00:00Z",
+                    "_score": null,
+                    "_source": {
+                      "residual_load_mwh": -1693.25,
+                      "photovoltaics_mwh": 39624.5,
+                      "grid_load_mwh": 48908.25,
+                      "timestamp_utc": "2024-04-27T11:00:00Z",
+                      "wind_generation_mwh": 10977.0
+                    },
+                    "sort": [
+                      1714215600000
+                    ]
+                  },
+                  {
+                    "_index": "energy-hourly",
+                    "_id": "DE|2024-04-27T12:00:00Z",
+                    "_score": null,
+                    "_source": {
+                      "residual_load_mwh": -2742.0,
+                      "photovoltaics_mwh": 36979.5,
+                      "grid_load_mwh": 46793.0,
+                      "timestamp_utc": "2024-04-27T12:00:00Z",
+                      "wind_generation_mwh": 12555.5
+                    },
+                    "sort": [
+                      1714219200000
+                    ]
+                  }
+                ]
+              }
+            },
+            "negative_sum_mwh": {
+              "value": -12401.75
+            }
+          },
+          "excess_mwh": {
+            "value": 12401.75
+          },
+          "negative_pct": {
+            "value": 1.1111111111111112
+          }
+        },
+        {
+          "key_as_string": "2024-05",
+          "key": 1714514400000,
+          "doc_count": 744,
+          "min_residual_mwh": {
+            "value": -8323.75
+          },
+          "negative_hours": {
+            "doc_count": 17,
+            "hours": {
+              "hits": {
+                "total": {
+                  "value": 17,
+                  "relation": "eq"
+                },
+                "max_score": null,
+                "hits": [
+                  {
+                    "_index": "energy-hourly",
+                    "_id": "DE|2024-05-01T08:00:00Z",
+                    "_score": null,
+                    "_source": {
+                      "residual_load_mwh": -236.5,
+                      "photovoltaics_mwh": 34942.0,
+                      "grid_load_mwh": 44408.75,
+                      "timestamp_utc": "2024-05-01T08:00:00Z",
+                      "wind_generation_mwh": 9703.25
+                    },
+                    "sort": [
+                      1714550400000
+                    ]
+                  },
+                  {
+                    "_index": "energy-hourly",
+                    "_id": "DE|2024-05-01T09:00:00Z",
+                    "_score": null,
+                    "_source": {
+                      "residual_load_mwh": -3660.0,
+                      "photovoltaics_mwh": 38741.75,
+                      "grid_load_mwh": 44784.75,
+                      "timestamp_utc": "2024-05-01T09:00:00Z",
+                      "wind_generation_mwh": 9703.0
+                    },
+                    "sort": [
+                      1714554000000
+                    ]
+                  },
+                  {
+                    "_index": "energy-hourly",
+                    "_id": "DE|2024-05-01T10:00:00Z",
+                    "_score": null,
+                    "_source": {
+                      "residual_load_mwh": -6016.75,
+                      "photovoltaics_mwh": 40521.25,
+                      "grid_load_mwh": 43362.0,
+                      "timestamp_utc": "2024-05-01T10:00:00Z",
+                      "wind_generation_mwh": 8857.5
+                    },
+                    "sort": [
+                      1714557600000
+                    ]
+                  },
+                  {
+                    "_index": "energy-hourly",
+                    "_id": "DE|2024-05-01T11:00:00Z",
+                    "_score": null,
+                    "_source": {
+                      "residual_load_mwh": -8323.75,
+                      "photovoltaics_mwh": 40493.0,
+                      "grid_load_mwh": 41513.25,
+                      "timestamp_utc": "2024-05-01T11:00:00Z",
+                      "wind_generation_mwh": 9344.0
+                    },
+                    "sort": [
+                      1714561200000
+                    ]
+                  },
+                  {
+                    "_index": "energy-hourly",
+                    "_id": "DE|2024-05-01T12:00:00Z",
+                    "_score": null,
+                    "_source": {
+                      "residual_load_mwh": -8095.25,
+                      "photovoltaics_mwh": 38427.0,
+                      "grid_load_mwh": 40227.0,
+                      "timestamp_utc": "2024-05-01T12:00:00Z",
+                      "wind_generation_mwh": 9895.25
+                    },
+                    "sort": [
+                      1714564800000
+                    ]
+                  },
+                  {
+                    "_index": "energy-hourly",
+                    "_id": "DE|2024-05-01T13:00:00Z",
+                    "_score": null,
+                    "_source": {
+                      "residual_load_mwh": -6645.0,
+                      "photovoltaics_mwh": 34404.5,
+                      "grid_load_mwh": 40074.0,
+                      "timestamp_utc": "2024-05-01T13:00:00Z",
+                      "wind_generation_mwh": 12314.5
+                    },
+                    "sort": [
+                      1714568400000
+                    ]
+                  },
+                  {
+                    "_index": "energy-hourly",
+                    "_id": "DE|2024-05-01T14:00:00Z",
+                    "_score": null,
+                    "_source": {
+                      "residual_load_mwh": -6052.75,
+                      "photovoltaics_mwh": 28399.5,
+                      "grid_load_mwh": 40875.75,
+                      "timestamp_utc": "2024-05-01T14:00:00Z",
+                      "wind_generation_mwh": 18529.0
+                    },
+                    "sort": [
+                      1714572000000
+                    ]
+                  },
+                  {
+                    "_index": "energy-hourly",
+                    "_id": "DE|2024-05-01T15:00:00Z",
+                    "_score": null,
+                    "_source": {
+                      "residual_load_mwh": -744.0,
+                      "photovoltaics_mwh": 19913.75,
+                      "grid_load_mwh": 42945.25,
+                      "timestamp_utc": "2024-05-01T15:00:00Z",
+                      "wind_generation_mwh": 23775.5
+                    },
+                    "sort": [
+                      1714575600000
+                    ]
+                  },
+                  {
+                    "_index": "energy-hourly",
+                    "_id": "DE|2024-05-02T11:00:00Z",
+                    "_score": null,
+                    "_source": {
+                      "residual_load_mwh": -792.5,
+                      "photovoltaics_mwh": 37391.25,
+                      "grid_load_mwh": 57840.25,
+                      "timestamp_utc": "2024-05-02T11:00:00Z",
+                      "wind_generation_mwh": 21241.5
+                    },
+                    "sort": [
+                      1714647600000
+                    ]
+                  },
+                  {
+                    "_index": "energy-hourly",
+                    "_id": "DE|2024-05-05T12:00:00Z",
+                    "_score": null,
+                    "_source": {
+                      "residual_load_mwh": -369.0,
+                      "photovoltaics_mwh": 26512.25,
+                      "grid_load_mwh": 44963.25,
+                      "timestamp_utc": "2024-05-05T12:00:00Z",
+                      "wind_generation_mwh": 18820.0
+                    },
+                    "sort": [
+                      1714910400000
+                    ]
+                  },
+                  {
+                    "_index": "energy-hourly",
+                    "_id": "DE|2024-05-12T10:00:00Z",
+                    "_score": null,
+                    "_source": {
+                      "residual_load_mwh": -83.0,
+                      "photovoltaics_mwh": 41447.5,
+                      "grid_load_mwh": 44317.0,
+                      "timestamp_utc": "2024-05-12T10:00:00Z",
+                      "wind_generation_mwh": 2952.5
+                    },
+                    "sort": [
+                      1715508000000
+                    ]
+                  },
+                  {
+                    "_index": "energy-hourly",
+                    "_id": "DE|2024-05-12T11:00:00Z",
+                    "_score": null,
+                    "_source": {
+                      "residual_load_mwh": -1414.25,
+                      "photovoltaics_mwh": 40957.5,
+                      "grid_load_mwh": 42343.0,
+                      "timestamp_utc": "2024-05-12T11:00:00Z",
+                      "wind_generation_mwh": 2799.75
+                    },
+                    "sort": [
+                      1715511600000
+                    ]
+                  },
+                  {
+                    "_index": "energy-hourly",
+                    "_id": "DE|2024-05-12T12:00:00Z",
+                    "_score": null,
+                    "_source": {
+                      "residual_load_mwh": -423.75,
+                      "photovoltaics_mwh": 38678.5,
+                      "grid_load_mwh": 41101.0,
+                      "timestamp_utc": "2024-05-12T12:00:00Z",
+                      "wind_generation_mwh": 2846.25
+                    },
+                    "sort": [
+                      1715515200000
+                    ]
+                  },
+                  {
+                    "_index": "energy-hourly",
+                    "_id": "DE|2024-05-14T10:00:00Z",
+                    "_score": null,
+                    "_source": {
+                      "residual_load_mwh": -962.0,
+                      "photovoltaics_mwh": 44084.75,
+                      "grid_load_mwh": 59618.5,
+                      "timestamp_utc": "2024-05-14T10:00:00Z",
+                      "wind_generation_mwh": 16495.75
+                    },
+                    "sort": [
+                      1715680800000
+                    ]
+                  },
+                  {
+                    "_index": "energy-hourly",
+                    "_id": "DE|2024-05-14T11:00:00Z",
+                    "_score": null,
+                    "_source": {
+                      "residual_load_mwh": -1784.75,
+                      "photovoltaics_mwh": 43719.0,
+                      "grid_load_mwh": 58791.25,
+                      "timestamp_utc": "2024-05-14T11:00:00Z",
+                      "wind_generation_mwh": 16857.0
+                    },
+                    "sort": [
+                      1715684400000
+                    ]
+                  },
+                  {
+                    "_index": "energy-hourly",
+                    "_id": "DE|2024-05-14T12:00:00Z",
+                    "_score": null,
+                    "_source": {
+                      "residual_load_mwh": -1510.5,
+                      "photovoltaics_mwh": 41493.25,
+                      "grid_load_mwh": 57458.75,
+                      "timestamp_utc": "2024-05-14T12:00:00Z",
+                      "wind_generation_mwh": 17476.0
+                    },
+                    "sort": [
+                      1715688000000
+                    ]
+                  },
+                  {
+                    "_index": "energy-hourly",
+                    "_id": "DE|2024-05-14T13:00:00Z",
+                    "_score": null,
+                    "_source": {
+                      "residual_load_mwh": -342.25,
+                      "photovoltaics_mwh": 37782.5,
+                      "grid_load_mwh": 57130.75,
+                      "timestamp_utc": "2024-05-14T13:00:00Z",
+                      "wind_generation_mwh": 19690.5
+                    },
+                    "sort": [
+                      1715691600000
+                    ]
+                  }
+                ]
+              }
+            },
+            "negative_sum_mwh": {
+              "value": -47456.0
+            }
+          },
+          "excess_mwh": {
+            "value": 47456.0
+          },
+          "negative_pct": {
+            "value": 2.28494623655914
+          }
+        },
+        {
+          "key_as_string": "2024-06",
+          "key": 1717192800000,
+          "doc_count": 720,
+          "min_residual_mwh": {
+            "value": -5150.25
+          },
+          "negative_hours": {
+            "doc_count": 9,
+            "hours": {
+              "hits": {
+                "total": {
+                  "value": 9,
+                  "relation": "eq"
+                },
+                "max_score": null,
+                "hits": [
+                  {
+                    "_index": "energy-hourly",
+                    "_id": "DE|2024-06-08T09:00:00Z",
+                    "_score": null,
+                    "_source": {
+                      "residual_load_mwh": -3497.75,
+                      "photovoltaics_mwh": 40566.0,
+                      "grid_load_mwh": 48404.25,
+                      "timestamp_utc": "2024-06-08T09:00:00Z",
+                      "wind_generation_mwh": 11336.0
+                    },
+                    "sort": [
+                      1717837200000
+                    ]
+                  },
+                  {
+                    "_index": "energy-hourly",
+                    "_id": "DE|2024-06-08T10:00:00Z",
+                    "_score": null,
+                    "_source": {
+                      "residual_load_mwh": -5115.25,
+                      "photovoltaics_mwh": 40285.0,
+                      "grid_load_mwh": 47961.75,
+                      "timestamp_utc": "2024-06-08T10:00:00Z",
+                      "wind_generation_mwh": 12792.0
+                    },
+                    "sort": [
+                      1717840800000
+                    ]
+                  },
+                  {
+                    "_index": "energy-hourly",
+                    "_id": "DE|2024-06-08T11:00:00Z",
+                    "_score": null,
+                    "_source": {
+                      "residual_load_mwh": -5150.25,
+                      "photovoltaics_mwh": 38433.5,
+                      "grid_load_mwh": 46793.5,
+                      "timestamp_utc": "2024-06-08T11:00:00Z",
+                      "wind_generation_mwh": 13510.25
+                    },
+                    "sort": [
+                      1717844400000
+                    ]
+                  },
+                  {
+                    "_index": "energy-hourly",
+                    "_id": "DE|2024-06-08T12:00:00Z",
+                    "_score": null,
+                    "_source": {
+                      "residual_load_mwh": -1834.0,
+                      "photovoltaics_mwh": 34464.0,
+                      "grid_load_mwh": 45403.0,
+                      "timestamp_utc": "2024-06-08T12:00:00Z",
+                      "wind_generation_mwh": 12773.0
+                    },
+                    "sort": [
+                      1717848000000
+                    ]
+                  },
+                  {
+                    "_index": "energy-hourly",
+                    "_id": "DE|2024-06-15T13:00:00Z",
+                    "_score": null,
+                    "_source": {
+                      "residual_load_mwh": -1767.75,
+                      "photovoltaics_mwh": 30011.25,
+                      "grid_load_mwh": 44921.25,
+                      "timestamp_utc": "2024-06-15T13:00:00Z",
+                      "wind_generation_mwh": 16677.75
+                    },
+                    "sort": [
+                      1718456400000
+                    ]
+                  },
+                  {
+                    "_index": "energy-hourly",
+                    "_id": "DE|2024-06-15T14:00:00Z",
+                    "_score": null,
+                    "_source": {
+                      "residual_load_mwh": -1100.0,
+                      "photovoltaics_mwh": 26526.5,
+                      "grid_load_mwh": 45191.0,
+                      "timestamp_utc": "2024-06-15T14:00:00Z",
+                      "wind_generation_mwh": 19764.5
+                    },
+                    "sort": [
+                      1718460000000
+                    ]
+                  },
+                  {
+                    "_index": "energy-hourly",
+                    "_id": "DE|2024-06-16T10:00:00Z",
+                    "_score": null,
+                    "_source": {
+                      "residual_load_mwh": -635.5,
+                      "photovoltaics_mwh": 33384.0,
+                      "grid_load_mwh": 46819.25,
+                      "timestamp_utc": "2024-06-16T10:00:00Z",
+                      "wind_generation_mwh": 14070.75
+                    },
+                    "sort": [
+                      1718532000000
+                    ]
+                  },
+                  {
+                    "_index": "energy-hourly",
+                    "_id": "DE|2024-06-16T11:00:00Z",
+                    "_score": null,
+                    "_source": {
+                      "residual_load_mwh": -825.0,
+                      "photovoltaics_mwh": 32848.0,
+                      "grid_load_mwh": 45477.5,
+                      "timestamp_utc": "2024-06-16T11:00:00Z",
+                      "wind_generation_mwh": 13454.5
+                    },
+                    "sort": [
+                      1718535600000
+                    ]
+                  },
+                  {
+                    "_index": "energy-hourly",
+                    "_id": "DE|2024-06-22T11:00:00Z",
+                    "_score": null,
+                    "_source": {
+                      "residual_load_mwh": -339.25,
+                      "photovoltaics_mwh": 35024.75,
+                      "grid_load_mwh": 48717.25,
+                      "timestamp_utc": "2024-06-22T11:00:00Z",
+                      "wind_generation_mwh": 14031.75
+                    },
+                    "sort": [
+                      1719054000000
+                    ]
+                  }
+                ]
+              }
+            },
+            "negative_sum_mwh": {
+              "value": -20264.75
+            }
+          },
+          "excess_mwh": {
+            "value": 20264.75
+          },
+          "negative_pct": {
+            "value": 1.25
+          }
+        },
+        {
+          "key_as_string": "2024-07",
+          "key": 1719784800000,
+          "doc_count": 744,
+          "min_residual_mwh": {
+            "value": -1577.25
+          },
+          "negative_hours": {
+            "doc_count": 9,
+            "hours": {
+              "hits": {
+                "total": {
+                  "value": 9,
+                  "relation": "eq"
+                },
+                "max_score": null,
+                "hits": [
+                  {
+                    "_index": "energy-hourly",
+                    "_id": "DE|2024-07-06T09:00:00Z",
+                    "_score": null,
+                    "_source": {
+                      "residual_load_mwh": -1496.5,
+                      "photovoltaics_mwh": 33919.25,
+                      "grid_load_mwh": 50332.5,
+                      "timestamp_utc": "2024-07-06T09:00:00Z",
+                      "wind_generation_mwh": 17909.75
+                    },
+                    "sort": [
+                      1720256400000
+                    ]
+                  },
+                  {
+                    "_index": "energy-hourly",
+                    "_id": "DE|2024-07-06T10:00:00Z",
+                    "_score": null,
+                    "_source": {
+                      "residual_load_mwh": -381.25,
+                      "photovoltaics_mwh": 32384.75,
+                      "grid_load_mwh": 51635.75,
+                      "timestamp_utc": "2024-07-06T10:00:00Z",
+                      "wind_generation_mwh": 19632.25
+                    },
+                    "sort": [
+                      1720260000000
+                    ]
+                  },
+                  {
+                    "_index": "energy-hourly",
+                    "_id": "DE|2024-07-14T09:00:00Z",
+                    "_score": null,
+                    "_source": {
+                      "residual_load_mwh": -164.5,
+                      "photovoltaics_mwh": 37002.0,
+                      "grid_load_mwh": 44700.25,
+                      "timestamp_utc": "2024-07-14T09:00:00Z",
+                      "wind_generation_mwh": 7862.75
+                    },
+                    "sort": [
+                      1720947600000
+                    ]
+                  },
+                  {
+                    "_index": "energy-hourly",
+                    "_id": "DE|2024-07-14T10:00:00Z",
+                    "_score": null,
+                    "_source": {
+                      "residual_load_mwh": -1344.75,
+                      "photovoltaics_mwh": 37940.5,
+                      "grid_load_mwh": 44989.5,
+                      "timestamp_utc": "2024-07-14T10:00:00Z",
+                      "wind_generation_mwh": 8393.75
+                    },
+                    "sort": [
+                      1720951200000
+                    ]
+                  },
+                  {
+                    "_index": "energy-hourly",
+                    "_id": "DE|2024-07-14T11:00:00Z",
+                    "_score": null,
+                    "_source": {
+                      "residual_load_mwh": -1370.75,
+                      "photovoltaics_mwh": 37652.5,
+                      "grid_load_mwh": 43502.0,
+                      "timestamp_utc": "2024-07-14T11:00:00Z",
+                      "wind_generation_mwh": 7220.25
+                    },
+                    "sort": [
+                      1720954800000
+                    ]
+                  },
+                  {
+                    "_index": "energy-hourly",
+                    "_id": "DE|2024-07-14T12:00:00Z",
+                    "_score": null,
+                    "_source": {
+                      "residual_load_mwh": -105.25,
+                      "photovoltaics_mwh": 35444.5,
+                      "grid_load_mwh": 42543.5,
+                      "timestamp_utc": "2024-07-14T12:00:00Z",
+                      "wind_generation_mwh": 7204.25
+                    },
+                    "sort": [
+                      1720958400000
+                    ]
+                  },
+                  {
+                    "_index": "energy-hourly",
+                    "_id": "DE|2024-07-28T11:00:00Z",
+                    "_score": null,
+                    "_source": {
+                      "residual_load_mwh": -1002.5,
+                      "photovoltaics_mwh": 38130.5,
+                      "grid_load_mwh": 43006.5,
+                      "timestamp_utc": "2024-07-28T11:00:00Z",
+                      "wind_generation_mwh": 5878.5
+                    },
+                    "sort": [
+                      1722164400000
+                    ]
+                  },
+                  {
+                    "_index": "energy-hourly",
+                    "_id": "DE|2024-07-28T12:00:00Z",
+                    "_score": null,
+                    "_source": {
+                      "residual_load_mwh": -940.5,
+                      "photovoltaics_mwh": 36669.75,
+                      "grid_load_mwh": 41268.5,
+                      "timestamp_utc": "2024-07-28T12:00:00Z",
+                      "wind_generation_mwh": 5539.25
+                    },
+                    "sort": [
+                      1722168000000
+                    ]
+                  },
+                  {
+                    "_index": "energy-hourly",
+                    "_id": "DE|2024-07-28T13:00:00Z",
+                    "_score": null,
+                    "_source": {
+                      "residual_load_mwh": -1577.25,
+                      "photovoltaics_mwh": 34830.0,
+                      "grid_load_mwh": 40928.75,
+                      "timestamp_utc": "2024-07-28T13:00:00Z",
+                      "wind_generation_mwh": 7676.0
+                    },
+                    "sort": [
+                      1722171600000
+                    ]
+                  }
+                ]
+              }
+            },
+            "negative_sum_mwh": {
+              "value": -8383.25
+            }
+          },
+          "excess_mwh": {
+            "value": 8383.25
+          },
+          "negative_pct": {
+            "value": 1.2096774193548387
+          }
+        },
+        {
+          "key_as_string": "2024-08",
+          "key": 1722463200000,
+          "doc_count": 744,
+          "min_residual_mwh": {
+            "value": -6772.0
+          },
+          "negative_hours": {
+            "doc_count": 17,
+            "hours": {
+              "hits": {
+                "total": {
+                  "value": 17,
+                  "relation": "eq"
+                },
+                "max_score": null,
+                "hits": [
+                  {
+                    "_index": "energy-hourly",
+                    "_id": "DE|2024-08-10T10:00:00Z",
+                    "_score": null,
+                    "_source": {
+                      "residual_load_mwh": -770.25,
+                      "photovoltaics_mwh": 38204.0,
+                      "grid_load_mwh": 47821.25,
+                      "timestamp_utc": "2024-08-10T10:00:00Z",
+                      "wind_generation_mwh": 10387.5
+                    },
+                    "sort": [
+                      1723284000000
+                    ]
+                  },
+                  {
+                    "_index": "energy-hourly",
+                    "_id": "DE|2024-08-10T11:00:00Z",
+                    "_score": null,
+                    "_source": {
+                      "residual_load_mwh": -1002.25,
+                      "photovoltaics_mwh": 38408.25,
+                      "grid_load_mwh": 46186.75,
+                      "timestamp_utc": "2024-08-10T11:00:00Z",
+                      "wind_generation_mwh": 8780.75
+                    },
+                    "sort": [
+                      1723287600000
+                    ]
+                  },
+                  {
+                    "_index": "energy-hourly",
+                    "_id": "DE|2024-08-10T12:00:00Z",
+                    "_score": null,
+                    "_source": {
+                      "residual_load_mwh": -1042.25,
+                      "photovoltaics_mwh": 37470.0,
+                      "grid_load_mwh": 44584.25,
+                      "timestamp_utc": "2024-08-10T12:00:00Z",
+                      "wind_generation_mwh": 8156.5
+                    },
+                    "sort": [
+                      1723291200000
+                    ]
+                  },
+                  {
+                    "_index": "energy-hourly",
+                    "_id": "DE|2024-08-11T10:00:00Z",
+                    "_score": null,
+                    "_source": {
+                      "residual_load_mwh": -1148.0,
+                      "photovoltaics_mwh": 41704.5,
+                      "grid_load_mwh": 44236.75,
+                      "timestamp_utc": "2024-08-11T10:00:00Z",
+                      "wind_generation_mwh": 3680.25
+                    },
+                    "sort": [
+                      1723370400000
+                    ]
+                  },
+                  {
+                    "_index": "energy-hourly",
+                    "_id": "DE|2024-08-11T11:00:00Z",
+                    "_score": null,
+                    "_source": {
+                      "residual_load_mwh": -1713.75,
+                      "photovoltaics_mwh": 41169.75,
+                      "grid_load_mwh": 42263.0,
+                      "timestamp_utc": "2024-08-11T11:00:00Z",
+                      "wind_generation_mwh": 2807.0
+                    },
+                    "sort": [
+                      1723374000000
+                    ]
+                  },
+                  {
+                    "_index": "energy-hourly",
+                    "_id": "DE|2024-08-11T12:00:00Z",
+                    "_score": null,
+                    "_source": {
+                      "residual_load_mwh": -1552.75,
+                      "photovoltaics_mwh": 39679.0,
+                      "grid_load_mwh": 41043.75,
+                      "timestamp_utc": "2024-08-11T12:00:00Z",
+                      "wind_generation_mwh": 2917.5
+                    },
+                    "sort": [
+                      1723377600000
+                    ]
+                  },
+                  {
+                    "_index": "energy-hourly",
+                    "_id": "DE|2024-08-23T09:00:00Z",
+                    "_score": null,
+                    "_source": {
+                      "residual_load_mwh": -1339.75,
+                      "photovoltaics_mwh": 35444.75,
+                      "grid_load_mwh": 60164.5,
+                      "timestamp_utc": "2024-08-23T09:00:00Z",
+                      "wind_generation_mwh": 26059.5
+                    },
+                    "sort": [
+                      1724403600000
+                    ]
+                  },
+                  {
+                    "_index": "energy-hourly",
+                    "_id": "DE|2024-08-23T10:00:00Z",
+                    "_score": null,
+                    "_source": {
+                      "residual_load_mwh": -5919.25,
+                      "photovoltaics_mwh": 37987.25,
+                      "grid_load_mwh": 60387.0,
+                      "timestamp_utc": "2024-08-23T10:00:00Z",
+                      "wind_generation_mwh": 28319.0
+                    },
+                    "sort": [
+                      1724407200000
+                    ]
+                  },
+                  {
+                    "_index": "energy-hourly",
+                    "_id": "DE|2024-08-23T11:00:00Z",
+                    "_score": null,
+                    "_source": {
+                      "residual_load_mwh": -6772.0,
+                      "photovoltaics_mwh": 36868.5,
+                      "grid_load_mwh": 59051.5,
+                      "timestamp_utc": "2024-08-23T11:00:00Z",
+                      "wind_generation_mwh": 28955.0
+                    },
+                    "sort": [
+                      1724410800000
+                    ]
+                  },
+                  {
+                    "_index": "energy-hourly",
+                    "_id": "DE|2024-08-23T12:00:00Z",
+                    "_score": null,
+                    "_source": {
+                      "residual_load_mwh": -5756.25,
+                      "photovoltaics_mwh": 34117.75,
+                      "grid_load_mwh": 58119.75,
+                      "timestamp_utc": "2024-08-23T12:00:00Z",
+                      "wind_generation_mwh": 29758.25
+                    },
+                    "sort": [
+                      1724414400000
+                    ]
+                  },
+                  {
+                    "_index": "energy-hourly",
+                    "_id": "DE|2024-08-23T13:00:00Z",
+                    "_score": null,
+                    "_source": {
+                      "residual_load_mwh": -4161.75,
+                      "photovoltaics_mwh": 29783.25,
+                      "grid_load_mwh": 56678.0,
+                      "timestamp_utc": "2024-08-23T13:00:00Z",
+                      "wind_generation_mwh": 31056.5
+                    },
+                    "sort": [
+                      1724418000000
+                    ]
+                  },
+                  {
+                    "_index": "energy-hourly",
+                    "_id": "DE|2024-08-24T09:00:00Z",
+                    "_score": null,
+                    "_source": {
+                      "residual_load_mwh": -485.5,
+                      "photovoltaics_mwh": 37896.0,
+                      "grid_load_mwh": 51106.5,
+                      "timestamp_utc": "2024-08-24T09:00:00Z",
+                      "wind_generation_mwh": 13696.0
+                    },
+                    "sort": [
+                      1724490000000
+                    ]
+                  },
+                  {
+                    "_index": "energy-hourly",
+                    "_id": "DE|2024-08-24T10:00:00Z",
+                    "_score": null,
+                    "_source": {
+                      "residual_load_mwh": -3423.5,
+                      "photovoltaics_mwh": 40928.5,
+                      "grid_load_mwh": 49681.0,
+                      "timestamp_utc": "2024-08-24T10:00:00Z",
+                      "wind_generation_mwh": 12176.0
+                    },
+                    "sort": [
+                      1724493600000
+                    ]
+                  },
+                  {
+                    "_index": "energy-hourly",
+                    "_id": "DE|2024-08-24T11:00:00Z",
+                    "_score": null,
+                    "_source": {
+                      "residual_load_mwh": -4929.0,
+                      "photovoltaics_mwh": 40943.75,
+                      "grid_load_mwh": 47412.25,
+                      "timestamp_utc": "2024-08-24T11:00:00Z",
+                      "wind_generation_mwh": 11397.5
+                    },
+                    "sort": [
+                      1724497200000
+                    ]
+                  },
+                  {
+                    "_index": "energy-hourly",
+                    "_id": "DE|2024-08-24T12:00:00Z",
+                    "_score": null,
+                    "_source": {
+                      "residual_load_mwh": -5035.25,
+                      "photovoltaics_mwh": 39153.5,
+                      "grid_load_mwh": 45905.0,
+                      "timestamp_utc": "2024-08-24T12:00:00Z",
+                      "wind_generation_mwh": 11786.75
+                    },
+                    "sort": [
+                      1724500800000
+                    ]
+                  },
+                  {
+                    "_index": "energy-hourly",
+                    "_id": "DE|2024-08-24T13:00:00Z",
+                    "_score": null,
+                    "_source": {
+                      "residual_load_mwh": -5574.5,
+                      "photovoltaics_mwh": 35904.75,
+                      "grid_load_mwh": 46222.75,
+                      "timestamp_utc": "2024-08-24T13:00:00Z",
+                      "wind_generation_mwh": 15892.5
+                    },
+                    "sort": [
+                      1724504400000
+                    ]
+                  },
+                  {
+                    "_index": "energy-hourly",
+                    "_id": "DE|2024-08-24T14:00:00Z",
+                    "_score": null,
+                    "_source": {
+                      "residual_load_mwh": -2569.0,
+                      "photovoltaics_mwh": 29266.5,
+                      "grid_load_mwh": 47059.25,
+                      "timestamp_utc": "2024-08-24T14:00:00Z",
+                      "wind_generation_mwh": 20361.75
+                    },
+                    "sort": [
+                      1724508000000
+                    ]
+                  }
+                ]
+              }
+            },
+            "negative_sum_mwh": {
+              "value": -53195.0
+            }
+          },
+          "excess_mwh": {
+            "value": 53195.0
+          },
+          "negative_pct": {
+            "value": 2.28494623655914
+          }
+        },
+        {
+          "key_as_string": "2024-09",
+          "key": 1725141600000,
+          "doc_count": 720,
+          "min_residual_mwh": {
+            "value": -3550.0
+          },
+          "negative_hours": {
+            "doc_count": 4,
+            "hours": {
+              "hits": {
+                "total": {
+                  "value": 4,
+                  "relation": "eq"
+                },
+                "max_score": null,
+                "hits": [
+                  {
+                    "_index": "energy-hourly",
+                    "_id": "DE|2024-09-01T09:00:00Z",
+                    "_score": null,
+                    "_source": {
+                      "residual_load_mwh": -1309.0,
+                      "photovoltaics_mwh": 38676.75,
+                      "grid_load_mwh": 47050.25,
+                      "timestamp_utc": "2024-09-01T09:00:00Z",
+                      "wind_generation_mwh": 9682.5
+                    },
+                    "sort": [
+                      1725181200000
+                    ]
+                  },
+                  {
+                    "_index": "energy-hourly",
+                    "_id": "DE|2024-09-01T10:00:00Z",
+                    "_score": null,
+                    "_source": {
+                      "residual_load_mwh": -3199.0,
+                      "photovoltaics_mwh": 40916.25,
+                      "grid_load_mwh": 46135.0,
+                      "timestamp_utc": "2024-09-01T10:00:00Z",
+                      "wind_generation_mwh": 8417.75
+                    },
+                    "sort": [
+                      1725184800000
+                    ]
+                  },
+                  {
+                    "_index": "energy-hourly",
+                    "_id": "DE|2024-09-01T11:00:00Z",
+                    "_score": null,
+                    "_source": {
+                      "residual_load_mwh": -3550.0,
+                      "photovoltaics_mwh": 40710.5,
+                      "grid_load_mwh": 44271.0,
+                      "timestamp_utc": "2024-09-01T11:00:00Z",
+                      "wind_generation_mwh": 7110.5
+                    },
+                    "sort": [
+                      1725188400000
+                    ]
+                  },
+                  {
+                    "_index": "energy-hourly",
+                    "_id": "DE|2024-09-01T12:00:00Z",
+                    "_score": null,
+                    "_source": {
+                      "residual_load_mwh": -2587.0,
+                      "photovoltaics_mwh": 38243.0,
+                      "grid_load_mwh": 42876.0,
+                      "timestamp_utc": "2024-09-01T12:00:00Z",
+                      "wind_generation_mwh": 7220.0
+                    },
+                    "sort": [
+                      1725192000000
+                    ]
+                  }
+                ]
+              }
+            },
+            "negative_sum_mwh": {
+              "value": -10645.0
+            }
+          },
+          "excess_mwh": {
+            "value": 10645.0
+          },
+          "negative_pct": {
+            "value": 0.5555555555555556
+          }
+        },
+        {
+          "key_as_string": "2024-10",
+          "key": 1727733600000,
+          "doc_count": 745,
+          "min_residual_mwh": {
+            "value": -6187.0
+          },
+          "negative_hours": {
+            "doc_count": 9,
+            "hours": {
+              "hits": {
+                "total": {
+                  "value": 9,
+                  "relation": "eq"
+                },
+                "max_score": null,
+                "hits": [
+                  {
+                    "_index": "energy-hourly",
+                    "_id": "DE|2024-10-13T04:00:00Z",
+                    "_score": null,
+                    "_source": {
+                      "residual_load_mwh": -6.5,
+                      "photovoltaics_mwh": 21.0,
+                      "grid_load_mwh": 38676.25,
+                      "timestamp_utc": "2024-10-13T04:00:00Z",
+                      "wind_generation_mwh": 38661.75
+                    },
+                    "sort": [
+                      1728792000000
+                    ]
+                  },
+                  {
+                    "_index": "energy-hourly",
+                    "_id": "DE|2024-10-13T05:00:00Z",
+                    "_score": null,
+                    "_source": {
+                      "residual_load_mwh": -1625.0,
+                      "photovoltaics_mwh": 89.75,
+                      "grid_load_mwh": 40598.25,
+                      "timestamp_utc": "2024-10-13T05:00:00Z",
+                      "wind_generation_mwh": 42133.5
+                    },
+                    "sort": [
+                      1728795600000
+                    ]
+                  },
+                  {
+                    "_index": "energy-hourly",
+                    "_id": "DE|2024-10-13T07:00:00Z",
+                    "_score": null,
+                    "_source": {
+                      "residual_load_mwh": -957.0,
+                      "photovoltaics_mwh": 6513.25,
+                      "grid_load_mwh": 46248.5,
+                      "timestamp_utc": "2024-10-13T07:00:00Z",
+                      "wind_generation_mwh": 40692.25
+                    },
+                    "sort": [
+                      1728802800000
+                    ]
+                  },
+                  {
+                    "_index": "energy-hourly",
+                    "_id": "DE|2024-10-13T08:00:00Z",
+                    "_score": null,
+                    "_source": {
+                      "residual_load_mwh": -3147.5,
+                      "photovoltaics_mwh": 12728.5,
+                      "grid_load_mwh": 49538.0,
+                      "timestamp_utc": "2024-10-13T08:00:00Z",
+                      "wind_generation_mwh": 39957.0
+                    },
+                    "sort": [
+                      1728806400000
+                    ]
+                  },
+                  {
+                    "_index": "energy-hourly",
+                    "_id": "DE|2024-10-13T09:00:00Z",
+                    "_score": null,
+                    "_source": {
+                      "residual_load_mwh": -3734.5,
+                      "photovoltaics_mwh": 16898.0,
+                      "grid_load_mwh": 51493.5,
+                      "timestamp_utc": "2024-10-13T09:00:00Z",
+                      "wind_generation_mwh": 38330.0
+                    },
+                    "sort": [
+                      1728810000000
+                    ]
+                  },
+                  {
+                    "_index": "energy-hourly",
+                    "_id": "DE|2024-10-13T10:00:00Z",
+                    "_score": null,
+                    "_source": {
+                      "residual_load_mwh": -5342.0,
+                      "photovoltaics_mwh": 18732.25,
+                      "grid_load_mwh": 51361.75,
+                      "timestamp_utc": "2024-10-13T10:00:00Z",
+                      "wind_generation_mwh": 37971.5
+                    },
+                    "sort": [
+                      1728813600000
+                    ]
+                  },
+                  {
+                    "_index": "energy-hourly",
+                    "_id": "DE|2024-10-13T11:00:00Z",
+                    "_score": null,
+                    "_source": {
+                      "residual_load_mwh": -6187.0,
+                      "photovoltaics_mwh": 19368.75,
+                      "grid_load_mwh": 49420.25,
+                      "timestamp_utc": "2024-10-13T11:00:00Z",
+                      "wind_generation_mwh": 36238.5
+                    },
+                    "sort": [
+                      1728817200000
+                    ]
+                  },
+                  {
+                    "_index": "energy-hourly",
+                    "_id": "DE|2024-10-13T12:00:00Z",
+                    "_score": null,
+                    "_source": {
+                      "residual_load_mwh": -4967.0,
+                      "photovoltaics_mwh": 17938.0,
+                      "grid_load_mwh": 47684.75,
+                      "timestamp_utc": "2024-10-13T12:00:00Z",
+                      "wind_generation_mwh": 34713.75
+                    },
+                    "sort": [
+                      1728820800000
+                    ]
+                  },
+                  {
+                    "_index": "energy-hourly",
+                    "_id": "DE|2024-10-13T13:00:00Z",
+                    "_score": null,
+                    "_source": {
+                      "residual_load_mwh": -2926.25,
+                      "photovoltaics_mwh": 14117.25,
+                      "grid_load_mwh": 46997.5,
+                      "timestamp_utc": "2024-10-13T13:00:00Z",
+                      "wind_generation_mwh": 35806.5
+                    },
+                    "sort": [
+                      1728824400000
+                    ]
+                  }
+                ]
+              }
+            },
+            "negative_sum_mwh": {
+              "value": -28892.75
+            }
+          },
+          "excess_mwh": {
+            "value": 28892.75
+          },
+          "negative_pct": {
+            "value": 1.2080536912751678
+          }
+        },
+        {
+          "key_as_string": "2024-11",
+          "key": 1730415600000,
+          "doc_count": 720,
+          "min_residual_mwh": {
+            "value": 3663.5
+          },
+          "negative_hours": {
+            "doc_count": 0,
+            "hours": {
+              "hits": {
+                "total": {
+                  "value": 0,
+                  "relation": "eq"
+                },
+                "max_score": null,
+                "hits": []
+              }
+            },
+            "negative_sum_mwh": {
+              "value": 0.0
+            }
+          },
+          "excess_mwh": {
+            "value": 0.0
+          },
+          "negative_pct": {
+            "value": 0.0
+          }
+        },
+        {
+          "key_as_string": "2024-12",
+          "key": 1733007600000,
+          "doc_count": 744,
+          "min_residual_mwh": {
+            "value": 855.5
+          },
+          "negative_hours": {
+            "doc_count": 0,
+            "hours": {
+              "hits": {
+                "total": {
+                  "value": 0,
+                  "relation": "eq"
+                },
+                "max_score": null,
+                "hits": []
+              }
+            },
+            "negative_sum_mwh": {
+              "value": 0.0
+            }
+          },
+          "excess_mwh": {
+            "value": 0.0
+          },
+          "negative_pct": {
+            "value": 0.0
+          }
+        }
+      ]
+    }
+  }
+}

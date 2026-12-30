@@ -115,11 +115,13 @@ Na uzlu bylo 61 přidělených shardů včetně systémových a 46,5 MB v indexe
 
 ## Dotazy
 
-Přehledy v notebooku slouží k průzkumu dat. Dotazy nad Elasticsearch budou vycházet z ověřených klíčů a jednotek.
+Šest analytických otázek pokrývá roční špičky, hodinový profil zátěže, červencové počasí, měsíční obnovitelné pokrytí, zápornou zbytkovou zátěž a vztah větru k výrobě. Soubor pro Dev Tools obsahuje pět primárních dotazů v Query DSL a dvě ekvivalentní varianty Q6 v ES|QL a Query DSL. Všech sedm požadavků prošlo na Elastic Stacku 9.6.0 a jejich výsledky byly ověřeny z původních CSV. [Spustitelné požadavky](elk/queries/queries.txt), [výřezy, výklad mapování a interpretace](../docs/elk-queries.md), [strojově čitelný protokol](results/analytical-verification.json).
+
+Nejvyšší hodinová zátěž vzrostla z 73 747,50 MWh v roce 2023 na 75 508,25 MWh v roce 2024. Záporná zbytková zátěž nastala v 51 a 75 hodinách. Obě varianty Q6 vrátily stejných šest rychlostních skupin i shodné metriky. Souvislost větrné výroby s rychlostí v šesti vybraných lokalitách má popisný charakter.
 
 ## Vizualizace
 
-Šest výchozích grafů v notebooku pokrývá každý původní soubor. Vizualizace pro dashboard budou zpracovány po indexování.
+Šest výchozích grafů v notebooku pokrývá každý původní soubor. Ověřené analytické výsledky slouží jako podklad pro další etapu vizualizací v Kibaně.
 
 ## Závěr
 
@@ -135,6 +137,8 @@ V etapě importu jsem Codex využila k přípravě reprodukovatelného předzpra
 
 Při kontrole souladu jsem Codex využila k porovnání implementace s původním zadáním, doplnění předběžného porovnání dokumentů a přesunu hostitelských cest do `.env.example`. První izolovaný běh odhalil chybu při zpracování nedostupného API před startem Logstashe. Po opravě se název metody požadavku získává funkcí `get_method()`.
 
+V analytické etapě jsem Codex využila k formulaci dotazů, přípravě ověřovače a dokumentaci skutečných výsledků. První běh ověřovače odhalil chybný předpoklad o hloubce cesty při připojení skriptů do kontejneru. Výchozí cesty byly upraveny a všech sedm odpovědí následně prošlo nezávislou kontrolou proti zdrojovým CSV.
+
 ## Zdroje a nástroje
 
 - [Bundesnetzagentur / SMARD – energetická data](https://www.smard.de/en/downloadcenter/download-market-data/)
@@ -143,9 +147,14 @@ Při kontrole souladu jsem Codex využila k porovnání implementace s původní
 - [Creative Commons – CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
 - [Docker – named volumes](https://docs.docker.com/engine/storage/volumes/)
 - [Docker – pořadí při spuštění](https://docs.docker.com/compose/how-tos/startup-order/)
+- [Elastic – agregace date_histogram](https://www.elastic.co/docs/reference/aggregations/search-aggregations-bucket-datehistogram-aggregation)
+- [Elastic – agregace percentiles](https://www.elastic.co/docs/reference/aggregations/search-aggregations-metrics-percentile-aggregation)
+- [Elastic – agregace range](https://www.elastic.co/docs/reference/aggregations/search-aggregations-bucket-range-aggregation)
+- [Elastic – agregace top_hits](https://www.elastic.co/docs/reference/aggregations/search-aggregations-metrics-top-hits-aggregation)
 - [Elastic – dead letter queue](https://www.elastic.co/docs/reference/logstash/dead-letter-queues)
 - [Elastic – dokumentace mapování](https://www.elastic.co/docs/manage-data/data-store/mapping)
 - [Elastic – Elasticsearch 9.6.0 v registru](https://www.docker.elastic.co/r/elasticsearch/elasticsearch:9.6.0)
+- [Elastic – ES|QL REST API](https://www.elastic.co/docs/reference/query-languages/esql/esql-rest)
 - [Elastic – Kibana 9.6.0 v registru](https://www.docker.elastic.co/r/kibana/kibana:9.6.0)
 - [Elastic – kompatibilita verzí](https://www.elastic.co/docs/deploy-manage/deploy/self-managed/installing-elasticsearch)
 - [Elastic – Logstash 9.6.0](https://www.elastic.co/downloads/logstash)
@@ -154,6 +163,7 @@ Při kontrole souladu jsem Codex využila k porovnání implementace s původní
 - [Elastic – oprávnění](https://www.elastic.co/docs/reference/elasticsearch/security-privileges)
 - [Elastic – simulace indexové šablony](https://www.elastic.co/docs/api/elasticsearch/operation/operation-indices-simulate-index-template)
 - [Elastic – výstupní plugin Logstashe](https://www.elastic.co/docs/reference/logstash/plugins/plugins-outputs-elasticsearch)
+- [Elastic – wildcard dotaz](https://www.elastic.co/docs/reference/query-languages/query-dsl/query-dsl-wildcard-query)
 - [IPython](https://ipython.org/)
 - [Jupyter – nbconvert](https://nbconvert.readthedocs.io/)
 - [Matplotlib](https://matplotlib.org/)

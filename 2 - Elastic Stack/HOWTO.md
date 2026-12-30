@@ -172,3 +172,21 @@ Zkoušky 29. 12. 2026 proběhly v oddělených projektech s již staženými obr
 Při znovuvytvoření mělo všech sedm kontejnerů nová ID. Všech šest pojmenovaných volumes zůstalo stejných. Při zkoušce konfliktu zůstal počet dokumentů v indexech stejný. Změnu našla kontrola hodnoty v `_source` před předáním dávky Logstashi.
 
 Při testu obnovy skončil pouze Logstash izolovaného projektu po `docker compose kill -s SIGKILL logstash` s kódem 137 a `OOMKilled=false`. Před obnovou bylo v pěti indexech ověřeno 11 750 již uložených dokumentů, po obnově všech 162 282. Při této zkoušce byla také vyzkoušena absolutní hostitelská cesta k CSV se složkou obsahující mezery. Po zkouškách se izolované projekty zastavily se zachovanými volumes. [Strojově čitelné výsledky kontroly souladu](results/ingestion-compliance.json).
+
+## Spuštění a ověření analytických dotazů
+
+Po importu otevřete Kibanu v prohlížeči a zvolte **Dev Tools → Console**. Do editoru vložte [sedm požadavků](elk/queries/queries.txt) a spusťte každý blok zvlášť. Q1 až Q5 jsou v Query DSL. Q6 má jednu variantu ES|QL a jeden ekvivalent v Query DSL. [Interpretace a odkazy na úplné odpovědi](../docs/elk-queries.md).
+
+Stejné požadavky lze ověřit ze složky `2 - Elastic Stack` pomocí obrazu Pythonu služby `verify`. Přepínač `--capture` odešle přes Kibana Console obsah souboru `queries.txt`, porovná odpovědi s nezávislým výpočtem ze šesti CSV a po úspěchu uloží sedm úplných odpovědí a protokol do `results/`. Skript používá přihlašovací údaje služby nastavené z lokálního `.env`.
+
+```powershell
+$queries = (Resolve-Path -LiteralPath 'elk/queries').Path
+$data = (Resolve-Path -LiteralPath 'data').Path
+$resultsDir = (Resolve-Path -LiteralPath 'results').Path
+docker compose run --rm --no-deps -T `
+  --volume "${queries}:/queries:ro" --volume "${data}:/raw:ro" `
+  --volume "${resultsDir}:/analytics" verify `
+  python -B /queries/verify_queries.py --data-dir /raw --results-dir /analytics --capture
+```
+
+Bez `--capture` skript kontroluje již uložené odpovědi proti zdrojovým CSV bez připojení ke službám. Při ověřování izolovaného projektu použijte u `docker compose run` stejný název projektu a konfigurační soubor jako při spuštění. Úspěch hlásí `"status": "passed"` pro Q1 až Q5 a obě varianty Q6. [Protokol s verzemi, otisky vstupů a tolerancemi](results/analytical-verification.json).

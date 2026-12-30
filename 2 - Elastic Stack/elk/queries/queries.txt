@@ -1,18 +1,268 @@
-# Dotazy ve formátu konzole Dev Tools (Query DSL a ES|QL).
-# Každý dotaz obsahuje: číslo a zadání v přirozeném jazyce, přesný dotaz,
-# výstup z konzole, vysvětlení a interpretaci výsledku.
+# Analytické dotazy pro Kibana Dev Tools Console.
+# Výřezy, mechanismy, mapování a interpretace jsou v docs/elk-queries.md.
+# Úplné odpovědi Elasticsearch jsou v adresáři results.
 
-# ==================================================================
-# Dotaz 1
-# ==================================================================
-# Zadání:
-#
-# Vysvětlení:
-#
-# Interpretace:
-
-GET /<index>/_search
+# Q1 — Kterých deset hodin mělo v každém roce nejvyšší síťovou zátěž?
+# Výstup: results/q1-peak-demand.json
+GET /energy-hourly/_search
 {
+  "size": 0,
+  "track_total_hits": true,
+  "query": {"bool": {"filter": [
+    {"term": {"region_code": "DE"}},
+    {"terms": {"source_year": [2023, 2024]}}
+  ]}},
+  "aggs": {
+    "by_year": {
+      "terms": {"field": "source_year", "size": 2, "order": {"_key": "asc"}},
+      "aggs": {
+        "peak_hours": {
+          "top_hits": {
+            "size": 10,
+            "sort": [{"grid_load_mwh": "desc"}, {"timestamp_utc": "asc"}],
+            "_source": [
+              "timestamp_utc", "grid_load_mwh", "mean_temperature_2m_c",
+              "wind_generation_mwh", "photovoltaics_mwh", "renewable_generation_mwh"
+            ],
+            "script_fields": {
+              "local_time": {
+                "script": {
+                  "source": "doc['timestamp_utc'].value.withZoneSameInstant(ZoneId.of(params.tz)).toOffsetDateTime().toString()",
+                  "params": {"tz": "Europe/Berlin"}
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
 }
 
-# Výstup:
+# Q2 — Jak se po místních hodinách liší zatížení v pondělí až pátek a o víkendu?
+# Výstup: results/q2-demand-profiles.json
+GET /energy-hourly/_search
+{
+  "size": 0,
+  "track_total_hits": true,
+  "query": {"bool": {"filter": [
+    {"term": {"region_code": "DE"}},
+    {"terms": {"source_year": [2023, 2024]}}
+  ]}},
+  "aggs": {
+    "by_hour": {
+      "terms": {"field": "local_hour", "size": 24, "order": {"_key": "asc"}},
+      "aggs": {
+        "weekday": {
+          "filter": {"term": {"is_weekend": false}},
+          "aggs": {
+            "avg_load": {"avg": {"field": "grid_load_mwh"}},
+            "percentiles_load": {"percentiles": {
+              "field": "grid_load_mwh", "percents": [50, 95],
+              "tdigest": {"compression": 300, "execution_hint": "high_accuracy"}
+            }}
+          }
+        },
+        "weekend": {
+          "filter": {"term": {"is_weekend": true}},
+          "aggs": {
+            "avg_load": {"avg": {"field": "grid_load_mwh"}},
+            "percentiles_load": {"percentiles": {
+              "field": "grid_load_mwh", "percents": [50, 95],
+              "tdigest": {"compression": 300, "execution_hint": "high_accuracy"}
+            }}
+          }
+        },
+        "weekday_minus_weekend": {
+          "bucket_script": {
+            "buckets_path": {"weekday": "weekday>avg_load", "weekend": "weekend>avg_load"},
+            "script": "params.weekday - params.weekend"
+          }
+        }
+      }
+    }
+  }
+}
+
+# Q3 — Jak se lišila červencová polední pozorování mezi šesti body a oběma roky?
+# Výstup: results/q3-july-weather.json
+GET /energy-weather/_search
+{
+  "size": 0,
+  "track_total_hits": true,
+  "query": {"bool": {"filter": [
+    {"term": {"region_code": "DE"}},
+    {"terms": {"source_year": [2023, 2024]}},
+    {"wildcard": {"source_time": {"value": "202?-07-??T12:00"}}}
+  ]}},
+  "aggs": {
+    "by_year": {
+      "terms": {"field": "source_year", "size": 2, "order": {"_key": "asc"}},
+      "aggs": {
+        "by_location": {
+          "terms": {"field": "location_id", "size": 6, "order": {"_key": "asc"}},
+          "aggs": {
+            "location_name": {"terms": {"field": "location_name", "size": 1}},
+            "avg_temperature": {"avg": {"field": "temperature_2m_c"}},
+            "max_temperature": {"max": {"field": "temperature_2m_c"}},
+            "avg_cloud_cover": {"avg": {"field": "cloud_cover_pct"}},
+            "avg_wind_speed": {"avg": {"field": "wind_speed_100m_kmh"}}
+          }
+        }
+      }
+    }
+  }
+}
+
+# Q4 — Jakou část měsíční síťové zátěže pokryl objem obnovitelné výroby?
+# Výstup: results/q4-monthly-renewables.json
+GET /energy-hourly/_search
+{
+  "size": 0,
+  "track_total_hits": true,
+  "query": {"bool": {"filter": [
+    {"term": {"region_code": "DE"}},
+    {"terms": {"source_year": [2023, 2024]}}
+  ]}},
+  "aggs": {
+    "by_month": {
+      "date_histogram": {
+        "field": "timestamp_utc", "calendar_interval": "month",
+        "time_zone": "Europe/Berlin", "format": "yyyy-MM", "min_doc_count": 1
+      },
+      "aggs": {
+        "load_mwh": {"sum": {"field": "grid_load_mwh"}},
+        "renewables_mwh": {"sum": {"field": "renewable_generation_mwh"}},
+        "coverage_pct": {
+          "bucket_script": {
+            "buckets_path": {"load": "load_mwh", "renewables": "renewables_mwh"},
+            "script": "params.load > 0 ? 100.0 * params.renewables / params.load : null"
+          }
+        }
+      }
+    }
+  }
+}
+
+# Q5 — Kdy výroba z větru a fotovoltaiky překročila síťovou zátěž a v jakém objemu?
+# Výstup: results/q5-negative-residual.json
+GET /energy-hourly/_search
+{
+  "size": 0,
+  "track_total_hits": true,
+  "query": {"bool": {"filter": [
+    {"term": {"region_code": "DE"}},
+    {"terms": {"source_year": [2023, 2024]}}
+  ]}},
+  "aggs": {
+    "by_month": {
+      "date_histogram": {
+        "field": "timestamp_utc", "calendar_interval": "month",
+        "time_zone": "Europe/Berlin", "format": "yyyy-MM", "min_doc_count": 1
+      },
+      "aggs": {
+        "min_residual_mwh": {"min": {"field": "residual_load_mwh"}},
+        "negative_hours": {
+          "filter": {"range": {"residual_load_mwh": {"lt": 0}}},
+          "aggs": {
+            "negative_sum_mwh": {"sum": {"field": "residual_load_mwh"}},
+            "hours": {"top_hits": {
+              "size": 100,
+              "sort": [{"timestamp_utc": "asc"}],
+              "_source": [
+                "timestamp_utc", "residual_load_mwh", "grid_load_mwh",
+                "wind_generation_mwh", "photovoltaics_mwh"
+              ]
+            }}
+          }
+        },
+        "excess_mwh": {
+          "bucket_script": {
+            "buckets_path": {"negative_sum": "negative_hours>negative_sum_mwh"},
+            "script": "params.negative_sum == 0 ? 0.0 : -params.negative_sum"
+          }
+        },
+        "negative_pct": {
+          "bucket_script": {
+            "buckets_path": {"negative": "negative_hours>_count", "all_hours": "_count"},
+            "script": "100.0 * params.negative / params.all_hours"
+          }
+        }
+      }
+    }
+  }
+}
+
+# Q6-ESQL — Jak se liší větrná výroba a její podíl mezi rychlostními intervaly?
+# Výstup: results/q6-wind-esql.json
+POST /_query
+{
+  "query": """
+    FROM energy-hourly
+    | WHERE region_code == "DE" AND source_year IN (2023, 2024)
+        AND mean_wind_speed_100m_kmh IS NOT NULL AND mean_wind_speed_100m_kmh >= 0
+        AND wind_generation_mwh IS NOT NULL AND wind_onshore_mwh IS NOT NULL
+        AND wind_offshore_mwh IS NOT NULL AND total_generation_mwh IS NOT NULL
+    | EVAL wind_bin = CASE(mean_wind_speed_100m_kmh < 10, 0,
+        mean_wind_speed_100m_kmh < 20, 10, mean_wind_speed_100m_kmh < 30, 20,
+        mean_wind_speed_100m_kmh < 40, 30, mean_wind_speed_100m_kmh < 50, 40, 50)
+    | STATS hours = COUNT(*), avg_wind_speed_kmh = AVG(mean_wind_speed_100m_kmh),
+        avg_wind_generation_mwh = AVG(wind_generation_mwh), avg_onshore_mwh = AVG(wind_onshore_mwh),
+        avg_offshore_mwh = AVG(wind_offshore_mwh), wind_sum_mwh = SUM(wind_generation_mwh),
+        total_generation_sum_mwh = SUM(total_generation_mwh) BY wind_bin
+    | EVAL wind_share_pct = CASE(total_generation_sum_mwh > 0,
+        100.0 * wind_sum_mwh / total_generation_sum_mwh, null)
+    | KEEP wind_bin, hours, avg_wind_speed_kmh, avg_wind_generation_mwh,
+        avg_onshore_mwh, avg_offshore_mwh, wind_sum_mwh, total_generation_sum_mwh, wind_share_pct
+    | SORT wind_bin ASC
+  """
+}
+
+# Q6-DSL — Ekvivalent Q6 pomocí intervalů range a pipeline agregací.
+# Výstup: results/q6-wind-dsl.json
+GET /energy-hourly/_search
+{
+  "size": 0,
+  "track_total_hits": true,
+  "query": {"bool": {"filter": [
+    {"term": {"region_code": "DE"}},
+    {"terms": {"source_year": [2023, 2024]}},
+    {"range": {"mean_wind_speed_100m_kmh": {"gte": 0}}},
+    {"exists": {"field": "wind_generation_mwh"}},
+    {"exists": {"field": "wind_onshore_mwh"}},
+    {"exists": {"field": "wind_offshore_mwh"}},
+    {"exists": {"field": "total_generation_mwh"}}
+  ]}},
+  "aggs": {
+    "by_speed": {
+      "range": {
+        "field": "mean_wind_speed_100m_kmh",
+        "ranges": [
+          {"key": "0", "from": 0, "to": 10},
+          {"key": "10", "from": 10, "to": 20},
+          {"key": "20", "from": 20, "to": 30},
+          {"key": "30", "from": 30, "to": 40},
+          {"key": "40", "from": 40, "to": 50},
+          {"key": "50", "from": 50}
+        ]
+      },
+      "aggs": {
+        "avg_wind_speed_kmh": {"avg": {"field": "mean_wind_speed_100m_kmh"}},
+        "avg_wind_generation_mwh": {"avg": {"field": "wind_generation_mwh"}},
+        "avg_onshore_mwh": {"avg": {"field": "wind_onshore_mwh"}},
+        "avg_offshore_mwh": {"avg": {"field": "wind_offshore_mwh"}},
+        "wind_sum_mwh": {"sum": {"field": "wind_generation_mwh"}},
+        "total_generation_sum_mwh": {"sum": {"field": "total_generation_mwh"}},
+        "wind_share_pct": {
+          "bucket_script": {
+            "buckets_path": {"wind": "wind_sum_mwh", "total": "total_generation_sum_mwh"},
+            "script": "params.total > 0 ? 100.0 * params.wind / params.total : null"
+          }
+        },
+        "nonempty": {
+          "bucket_selector": {"buckets_path": {"hours": "_count"}, "script": "params.hours > 0"}
+        }
+      }
+    }
+  }
+}

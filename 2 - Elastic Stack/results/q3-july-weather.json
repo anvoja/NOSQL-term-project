@@ -1,0 +1,358 @@
+{
+  "took": 2,
+  "timed_out": false,
+  "_shards": {
+    "total": 1,
+    "successful": 1,
+    "skipped": 0,
+    "failed": 0
+  },
+  "hits": {
+    "total": {
+      "value": 372,
+      "relation": "eq"
+    },
+    "max_score": null,
+    "hits": []
+  },
+  "aggregations": {
+    "by_year": {
+      "doc_count_error_upper_bound": 0,
+      "sum_other_doc_count": 0,
+      "buckets": [
+        {
+          "key": 2023,
+          "doc_count": 186,
+          "by_location": {
+            "doc_count_error_upper_bound": 0,
+            "sum_other_doc_count": 0,
+            "buckets": [
+              {
+                "key": "0",
+                "doc_count": 31,
+                "location_name": {
+                  "doc_count_error_upper_bound": 0,
+                  "sum_other_doc_count": 0,
+                  "buckets": [
+                    {
+                      "key": "Hamburg",
+                      "doc_count": 31
+                    }
+                  ]
+                },
+                "avg_temperature": {
+                  "value": 20.580645161290324
+                },
+                "max_temperature": {
+                  "value": 29.4
+                },
+                "avg_cloud_cover": {
+                  "value": 60.516129032258064
+                },
+                "avg_wind_speed": {
+                  "value": 24.635483870967743
+                }
+              },
+              {
+                "key": "1",
+                "doc_count": 31,
+                "location_name": {
+                  "doc_count_error_upper_bound": 0,
+                  "sum_other_doc_count": 0,
+                  "buckets": [
+                    {
+                      "key": "Berlin",
+                      "doc_count": 31
+                    }
+                  ]
+                },
+                "avg_temperature": {
+                  "value": 23.81935483870968
+                },
+                "max_temperature": {
+                  "value": 32.8
+                },
+                "avg_cloud_cover": {
+                  "value": 55.70967741935484
+                },
+                "avg_wind_speed": {
+                  "value": 23.403225806451612
+                }
+              },
+              {
+                "key": "2",
+                "doc_count": 31,
+                "location_name": {
+                  "doc_count_error_upper_bound": 0,
+                  "sum_other_doc_count": 0,
+                  "buckets": [
+                    {
+                      "key": "Köln",
+                      "doc_count": 31
+                    }
+                  ]
+                },
+                "avg_temperature": {
+                  "value": 22.351612903225806
+                },
+                "max_temperature": {
+                  "value": 33.4
+                },
+                "avg_cloud_cover": {
+                  "value": 73.64516129032258
+                },
+                "avg_wind_speed": {
+                  "value": 23.148387096774194
+                }
+              },
+              {
+                "key": "3",
+                "doc_count": 31,
+                "location_name": {
+                  "doc_count_error_upper_bound": 0,
+                  "sum_other_doc_count": 0,
+                  "buckets": [
+                    {
+                      "key": "Frankfurt am Main",
+                      "doc_count": 31
+                    }
+                  ]
+                },
+                "avg_temperature": {
+                  "value": 23.903225806451612
+                },
+                "max_temperature": {
+                  "value": 33.2
+                },
+                "avg_cloud_cover": {
+                  "value": 73.25806451612904
+                },
+                "avg_wind_speed": {
+                  "value": 22.629032258064516
+                }
+              },
+              {
+                "key": "4",
+                "doc_count": 31,
+                "location_name": {
+                  "doc_count_error_upper_bound": 0,
+                  "sum_other_doc_count": 0,
+                  "buckets": [
+                    {
+                      "key": "München",
+                      "doc_count": 31
+                    }
+                  ]
+                },
+                "avg_temperature": {
+                  "value": 23.761290322580646
+                },
+                "max_temperature": {
+                  "value": 32.2
+                },
+                "avg_cloud_cover": {
+                  "value": 65.6774193548387
+                },
+                "avg_wind_speed": {
+                  "value": 16.92258064516129
+                }
+              },
+              {
+                "key": "5",
+                "doc_count": 31,
+                "location_name": {
+                  "doc_count_error_upper_bound": 0,
+                  "sum_other_doc_count": 0,
+                  "buckets": [
+                    {
+                      "key": "Dresden",
+                      "doc_count": 31
+                    }
+                  ]
+                },
+                "avg_temperature": {
+                  "value": 24.851612903225806
+                },
+                "max_temperature": {
+                  "value": 32.0
+                },
+                "avg_cloud_cover": {
+                  "value": 68.12903225806451
+                },
+                "avg_wind_speed": {
+                  "value": 19.983870967741936
+                }
+              }
+            ]
+          }
+        },
+        {
+          "key": 2024,
+          "doc_count": 186,
+          "by_location": {
+            "doc_count_error_upper_bound": 0,
+            "sum_other_doc_count": 0,
+            "buckets": [
+              {
+                "key": "0",
+                "doc_count": 31,
+                "location_name": {
+                  "doc_count_error_upper_bound": 0,
+                  "sum_other_doc_count": 0,
+                  "buckets": [
+                    {
+                      "key": "Hamburg",
+                      "doc_count": 31
+                    }
+                  ]
+                },
+                "avg_temperature": {
+                  "value": 21.33225806451613
+                },
+                "max_temperature": {
+                  "value": 28.5
+                },
+                "avg_cloud_cover": {
+                  "value": 72.58064516129032
+                },
+                "avg_wind_speed": {
+                  "value": 20.725806451612904
+                }
+              },
+              {
+                "key": "1",
+                "doc_count": 31,
+                "location_name": {
+                  "doc_count_error_upper_bound": 0,
+                  "sum_other_doc_count": 0,
+                  "buckets": [
+                    {
+                      "key": "Berlin",
+                      "doc_count": 31
+                    }
+                  ]
+                },
+                "avg_temperature": {
+                  "value": 24.219354838709677
+                },
+                "max_temperature": {
+                  "value": 31.4
+                },
+                "avg_cloud_cover": {
+                  "value": 65.06451612903226
+                },
+                "avg_wind_speed": {
+                  "value": 19.54516129032258
+                }
+              },
+              {
+                "key": "2",
+                "doc_count": 31,
+                "location_name": {
+                  "doc_count_error_upper_bound": 0,
+                  "sum_other_doc_count": 0,
+                  "buckets": [
+                    {
+                      "key": "Köln",
+                      "doc_count": 31
+                    }
+                  ]
+                },
+                "avg_temperature": {
+                  "value": 22.0258064516129
+                },
+                "max_temperature": {
+                  "value": 28.9
+                },
+                "avg_cloud_cover": {
+                  "value": 68.03225806451613
+                },
+                "avg_wind_speed": {
+                  "value": 15.14516129032258
+                }
+              },
+              {
+                "key": "3",
+                "doc_count": 31,
+                "location_name": {
+                  "doc_count_error_upper_bound": 0,
+                  "sum_other_doc_count": 0,
+                  "buckets": [
+                    {
+                      "key": "Frankfurt am Main",
+                      "doc_count": 31
+                    }
+                  ]
+                },
+                "avg_temperature": {
+                  "value": 23.438709677419357
+                },
+                "max_temperature": {
+                  "value": 29.8
+                },
+                "avg_cloud_cover": {
+                  "value": 61.54838709677419
+                },
+                "avg_wind_speed": {
+                  "value": 16.596774193548388
+                }
+              },
+              {
+                "key": "4",
+                "doc_count": 31,
+                "location_name": {
+                  "doc_count_error_upper_bound": 0,
+                  "sum_other_doc_count": 0,
+                  "buckets": [
+                    {
+                      "key": "München",
+                      "doc_count": 31
+                    }
+                  ]
+                },
+                "avg_temperature": {
+                  "value": 23.177419354838708
+                },
+                "max_temperature": {
+                  "value": 29.6
+                },
+                "avg_cloud_cover": {
+                  "value": 69.19354838709677
+                },
+                "avg_wind_speed": {
+                  "value": 11.474193548387097
+                }
+              },
+              {
+                "key": "5",
+                "doc_count": 31,
+                "location_name": {
+                  "doc_count_error_upper_bound": 0,
+                  "sum_other_doc_count": 0,
+                  "buckets": [
+                    {
+                      "key": "Dresden",
+                      "doc_count": 31
+                    }
+                  ]
+                },
+                "avg_temperature": {
+                  "value": 25.154838709677417
+                },
+                "max_temperature": {
+                  "value": 31.9
+                },
+                "avg_cloud_cover": {
+                  "value": 62.41935483870968
+                },
+                "avg_wind_speed": {
+                  "value": 16.822580645161292
+                }
+              }
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

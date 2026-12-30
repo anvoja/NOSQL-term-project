@@ -1,0 +1,770 @@
+{
+  "took": 35,
+  "timed_out": false,
+  "_shards": {
+    "total": 1,
+    "successful": 1,
+    "skipped": 0,
+    "failed": 0
+  },
+  "hits": {
+    "total": {
+      "value": 17544,
+      "relation": "eq"
+    },
+    "max_score": null,
+    "hits": []
+  },
+  "aggregations": {
+    "by_hour": {
+      "doc_count_error_upper_bound": 0,
+      "sum_other_doc_count": 0,
+      "buckets": [
+        {
+          "key": 0,
+          "doc_count": 731,
+          "weekday": {
+            "doc_count": 522,
+            "avg_load": {
+              "value": 45206.28630268199
+            },
+            "percentiles_load": {
+              "values": {
+                "50.0": 44753.875,
+                "95.0": 52515.49999999999
+              }
+            }
+          },
+          "weekend": {
+            "doc_count": 209,
+            "avg_load": {
+              "value": 42510.327942583725
+            },
+            "percentiles_load": {
+              "values": {
+                "50.0": 42020.5,
+                "95.0": 49919.625
+              }
+            }
+          },
+          "weekday_minus_weekend": {
+            "value": 2695.958360098266
+          }
+        },
+        {
+          "key": 1,
+          "doc_count": 731,
+          "weekday": {
+            "doc_count": 522,
+            "avg_load": {
+              "value": 43693.46068965517
+            },
+            "percentiles_load": {
+              "values": {
+                "50.0": 43168.5,
+                "95.0": 50822.25
+              }
+            }
+          },
+          "weekend": {
+            "doc_count": 209,
+            "avg_load": {
+              "value": 40688.80698564593
+            },
+            "percentiles_load": {
+              "values": {
+                "50.0": 39991.75,
+                "95.0": 48294.7125
+              }
+            }
+          },
+          "weekday_minus_weekend": {
+            "value": 3004.653704009237
+          }
+        },
+        {
+          "key": 2,
+          "doc_count": 731,
+          "weekday": {
+            "doc_count": 522,
+            "avg_load": {
+              "value": 42975.43584291188
+            },
+            "percentiles_load": {
+              "values": {
+                "50.0": 42445.625,
+                "95.0": 49874.7
+              }
+            }
+          },
+          "weekend": {
+            "doc_count": 209,
+            "avg_load": {
+              "value": 39605.064354066984
+            },
+            "percentiles_load": {
+              "values": {
+                "50.0": 38920.75,
+                "95.0": 47345.399999999994
+              }
+            }
+          },
+          "weekday_minus_weekend": {
+            "value": 3370.371488844896
+          }
+        },
+        {
+          "key": 3,
+          "doc_count": 731,
+          "weekday": {
+            "doc_count": 522,
+            "avg_load": {
+              "value": 43182.82151340996
+            },
+            "percentiles_load": {
+              "values": {
+                "50.0": 42646.125,
+                "95.0": 50149.3
+              }
+            }
+          },
+          "weekend": {
+            "doc_count": 209,
+            "avg_load": {
+              "value": 39221.33205741627
+            },
+            "percentiles_load": {
+              "values": {
+                "50.0": 38567.0,
+                "95.0": 47200.450000000004
+              }
+            }
+          },
+          "weekday_minus_weekend": {
+            "value": 3961.4894559936874
+          }
+        },
+        {
+          "key": 4,
+          "doc_count": 731,
+          "weekday": {
+            "doc_count": 522,
+            "avg_load": {
+              "value": 44291.483927203066
+            },
+            "percentiles_load": {
+              "values": {
+                "50.0": 43674.0,
+                "95.0": 51542.7
+              }
+            }
+          },
+          "weekend": {
+            "doc_count": 209,
+            "avg_load": {
+              "value": 39272.228995215315
+            },
+            "percentiles_load": {
+              "values": {
+                "50.0": 38630.75,
+                "95.0": 46806.2
+              }
+            }
+          },
+          "weekday_minus_weekend": {
+            "value": 5019.254931987751
+          }
+        },
+        {
+          "key": 5,
+          "doc_count": 731,
+          "weekday": {
+            "doc_count": 522,
+            "avg_load": {
+              "value": 47274.654846743295
+            },
+            "percentiles_load": {
+              "values": {
+                "50.0": 46773.875,
+                "95.0": 54522.5
+              }
+            }
+          },
+          "weekend": {
+            "doc_count": 209,
+            "avg_load": {
+              "value": 39613.5356937799
+            },
+            "percentiles_load": {
+              "values": {
+                "50.0": 39162.0,
+                "95.0": 46878.274999999994
+              }
+            }
+          },
+          "weekday_minus_weekend": {
+            "value": 7661.119152963394
+          }
+        },
+        {
+          "key": 6,
+          "doc_count": 731,
+          "weekday": {
+            "doc_count": 522,
+            "avg_load": {
+              "value": 53794.75116858238
+            },
+            "percentiles_load": {
+              "values": {
+                "50.0": 53750.625,
+                "95.0": 61573.0
+              }
+            }
+          },
+          "weekend": {
+            "doc_count": 209,
+            "avg_load": {
+              "value": 40592.98980861244
+            },
+            "percentiles_load": {
+              "values": {
+                "50.0": 40330.5,
+                "95.0": 48086.212499999994
+              }
+            }
+          },
+          "weekday_minus_weekend": {
+            "value": 13201.76135996994
+          }
+        },
+        {
+          "key": 7,
+          "doc_count": 731,
+          "weekday": {
+            "doc_count": 522,
+            "avg_load": {
+              "value": 58702.94978927203
+            },
+            "percentiles_load": {
+              "values": {
+                "50.0": 58644.375,
+                "95.0": 67152.45
+              }
+            }
+          },
+          "weekend": {
+            "doc_count": 209,
+            "avg_load": {
+              "value": 42792.90985645933
+            },
+            "percentiles_load": {
+              "values": {
+                "50.0": 42469.0,
+                "95.0": 50830.8625
+              }
+            }
+          },
+          "weekday_minus_weekend": {
+            "value": 15910.039932812702
+          }
+        },
+        {
+          "key": 8,
+          "doc_count": 731,
+          "weekday": {
+            "doc_count": 522,
+            "avg_load": {
+              "value": 61516.399348659004
+            },
+            "percentiles_load": {
+              "values": {
+                "50.0": 61390.875,
+                "95.0": 69837.0
+              }
+            }
+          },
+          "weekend": {
+            "doc_count": 209,
+            "avg_load": {
+              "value": 45993.811913875594
+            },
+            "percentiles_load": {
+              "values": {
+                "50.0": 45740.0,
+                "95.0": 54428.225
+              }
+            }
+          },
+          "weekday_minus_weekend": {
+            "value": 15522.58743478341
+          }
+        },
+        {
+          "key": 9,
+          "doc_count": 731,
+          "weekday": {
+            "doc_count": 522,
+            "avg_load": {
+              "value": 62322.14482758621
+            },
+            "percentiles_load": {
+              "values": {
+                "50.0": 62067.875,
+                "95.0": 70197.6
+              }
+            }
+          },
+          "weekend": {
+            "doc_count": 209,
+            "avg_load": {
+              "value": 48768.96870813397
+            },
+            "percentiles_load": {
+              "values": {
+                "50.0": 48485.0,
+                "95.0": 57288.8875
+              }
+            }
+          },
+          "weekday_minus_weekend": {
+            "value": 13553.17611945224
+          }
+        },
+        {
+          "key": 10,
+          "doc_count": 731,
+          "weekday": {
+            "doc_count": 522,
+            "avg_load": {
+              "value": 62892.907681992336
+            },
+            "percentiles_load": {
+              "values": {
+                "50.0": 62671.125,
+                "95.0": 70705.5
+              }
+            }
+          },
+          "weekend": {
+            "doc_count": 209,
+            "avg_load": {
+              "value": 50496.17617224881
+            },
+            "percentiles_load": {
+              "values": {
+                "50.0": 50263.5,
+                "95.0": 59008.06249999999
+              }
+            }
+          },
+          "weekday_minus_weekend": {
+            "value": 12396.731509743528
+          }
+        },
+        {
+          "key": 11,
+          "doc_count": 731,
+          "weekday": {
+            "doc_count": 522,
+            "avg_load": {
+              "value": 63357.67459770115
+            },
+            "percentiles_load": {
+              "values": {
+                "50.0": 63183.625,
+                "95.0": 71001.05
+              }
+            }
+          },
+          "weekend": {
+            "doc_count": 209,
+            "avg_load": {
+              "value": 51724.86454545454
+            },
+            "percentiles_load": {
+              "values": {
+                "50.0": 51276.5,
+                "95.0": 59889.8375
+              }
+            }
+          },
+          "weekday_minus_weekend": {
+            "value": 11632.810052246612
+          }
+        },
+        {
+          "key": 12,
+          "doc_count": 731,
+          "weekday": {
+            "doc_count": 522,
+            "avg_load": {
+              "value": 62814.560172413796
+            },
+            "percentiles_load": {
+              "values": {
+                "50.0": 62525.25,
+                "95.0": 70549.15
+              }
+            }
+          },
+          "weekend": {
+            "doc_count": 209,
+            "avg_load": {
+              "value": 51367.93071770335
+            },
+            "percentiles_load": {
+              "values": {
+                "50.0": 50856.0,
+                "95.0": 59534.41249999999
+              }
+            }
+          },
+          "weekday_minus_weekend": {
+            "value": 11446.629454710448
+          }
+        },
+        {
+          "key": 13,
+          "doc_count": 731,
+          "weekday": {
+            "doc_count": 522,
+            "avg_load": {
+              "value": 61724.794597701155
+            },
+            "percentiles_load": {
+              "values": {
+                "50.0": 61465.5,
+                "95.0": 69796.6
+              }
+            }
+          },
+          "weekend": {
+            "doc_count": 209,
+            "avg_load": {
+              "value": 49752.67066985646
+            },
+            "percentiles_load": {
+              "values": {
+                "50.0": 49045.25,
+                "95.0": 58130.38749999999
+              }
+            }
+          },
+          "weekday_minus_weekend": {
+            "value": 11972.123927844696
+          }
+        },
+        {
+          "key": 14,
+          "doc_count": 731,
+          "weekday": {
+            "doc_count": 522,
+            "avg_load": {
+              "value": 60336.31488505747
+            },
+            "percentiles_load": {
+              "values": {
+                "50.0": 59947.375,
+                "95.0": 68513.95
+              }
+            }
+          },
+          "weekend": {
+            "doc_count": 209,
+            "avg_load": {
+              "value": 48379.47119617225
+            },
+            "percentiles_load": {
+              "values": {
+                "50.0": 47745.75,
+                "95.0": 56739.45
+              }
+            }
+          },
+          "weekday_minus_weekend": {
+            "value": 11956.843688885223
+          }
+        },
+        {
+          "key": 15,
+          "doc_count": 731,
+          "weekday": {
+            "doc_count": 522,
+            "avg_load": {
+              "value": 59589.75254789272
+            },
+            "percentiles_load": {
+              "values": {
+                "50.0": 59038.125,
+                "95.0": 68305.9
+              }
+            }
+          },
+          "weekend": {
+            "doc_count": 209,
+            "avg_load": {
+              "value": 47911.47923444976
+            },
+            "percentiles_load": {
+              "values": {
+                "50.0": 46997.5,
+                "95.0": 56779.7875
+              }
+            }
+          },
+          "weekday_minus_weekend": {
+            "value": 11678.273313442958
+          }
+        },
+        {
+          "key": 16,
+          "doc_count": 731,
+          "weekday": {
+            "doc_count": 522,
+            "avg_load": {
+              "value": 59303.10883141762
+            },
+            "percentiles_load": {
+              "values": {
+                "50.0": 58480.375,
+                "95.0": 69050.9
+              }
+            }
+          },
+          "weekend": {
+            "doc_count": 209,
+            "avg_load": {
+              "value": 48278.74645933014
+            },
+            "percentiles_load": {
+              "values": {
+                "50.0": 46789.75,
+                "95.0": 58275.362499999996
+              }
+            }
+          },
+          "weekday_minus_weekend": {
+            "value": 11024.362372087482
+          }
+        },
+        {
+          "key": 17,
+          "doc_count": 731,
+          "weekday": {
+            "doc_count": 522,
+            "avg_load": {
+              "value": 60296.067931034486
+            },
+            "percentiles_load": {
+              "values": {
+                "50.0": 58900.75,
+                "95.0": 70844.79999999999
+              }
+            }
+          },
+          "weekend": {
+            "doc_count": 209,
+            "avg_load": {
+              "value": 50093.04483253588
+            },
+            "percentiles_load": {
+              "values": {
+                "50.0": 48274.5,
+                "95.0": 61096.7875
+              }
+            }
+          },
+          "weekday_minus_weekend": {
+            "value": 10203.023098498605
+          }
+        },
+        {
+          "key": 18,
+          "doc_count": 731,
+          "weekday": {
+            "doc_count": 522,
+            "avg_load": {
+              "value": 60785.91473180076
+            },
+            "percentiles_load": {
+              "values": {
+                "50.0": 59502.375,
+                "95.0": 70601.75
+              }
+            }
+          },
+          "weekend": {
+            "doc_count": 209,
+            "avg_load": {
+              "value": 51429.651961722484
+            },
+            "percentiles_load": {
+              "values": {
+                "50.0": 49624.5,
+                "95.0": 60946.3
+              }
+            }
+          },
+          "weekday_minus_weekend": {
+            "value": 9356.262770078276
+          }
+        },
+        {
+          "key": 19,
+          "doc_count": 731,
+          "weekday": {
+            "doc_count": 522,
+            "avg_load": {
+              "value": 60143.49120689655
+            },
+            "percentiles_load": {
+              "values": {
+                "50.0": 59680.0,
+                "95.0": 68769.5
+              }
+            }
+          },
+          "weekend": {
+            "doc_count": 209,
+            "avg_load": {
+              "value": 51016.44708133971
+            },
+            "percentiles_load": {
+              "values": {
+                "50.0": 49734.5,
+                "95.0": 59169.612499999996
+              }
+            }
+          },
+          "weekday_minus_weekend": {
+            "value": 9127.044125556837
+          }
+        },
+        {
+          "key": 20,
+          "doc_count": 731,
+          "weekday": {
+            "doc_count": 522,
+            "avg_load": {
+              "value": 57657.95189655173
+            },
+            "percentiles_load": {
+              "values": {
+                "50.0": 57621.5,
+                "95.0": 65149.55
+              }
+            }
+          },
+          "weekend": {
+            "doc_count": 209,
+            "avg_load": {
+              "value": 49267.01334928229
+            },
+            "percentiles_load": {
+              "values": {
+                "50.0": 48646.5,
+                "95.0": 56312.7375
+              }
+            }
+          },
+          "weekday_minus_weekend": {
+            "value": 8390.938547269434
+          }
+        },
+        {
+          "key": 21,
+          "doc_count": 731,
+          "weekday": {
+            "doc_count": 522,
+            "avg_load": {
+              "value": 54864.40649425288
+            },
+            "percentiles_load": {
+              "values": {
+                "50.0": 54563.75,
+                "95.0": 61641.55
+              }
+            }
+          },
+          "weekend": {
+            "doc_count": 209,
+            "avg_load": {
+              "value": 47638.51062200957
+            },
+            "percentiles_load": {
+              "values": {
+                "50.0": 46805.5,
+                "95.0": 54248.675
+              }
+            }
+          },
+          "weekday_minus_weekend": {
+            "value": 7225.895872243309
+          }
+        },
+        {
+          "key": 22,
+          "doc_count": 731,
+          "weekday": {
+            "doc_count": 522,
+            "avg_load": {
+              "value": 51829.428409961685
+            },
+            "percentiles_load": {
+              "values": {
+                "50.0": 51322.375,
+                "95.0": 58550.850000000006
+              }
+            }
+          },
+          "weekend": {
+            "doc_count": 209,
+            "avg_load": {
+              "value": 46313.921674641155
+            },
+            "percentiles_load": {
+              "values": {
+                "50.0": 45543.5,
+                "95.0": 52829.224999999984
+              }
+            }
+          },
+          "weekday_minus_weekend": {
+            "value": 5515.50673532053
+          }
+        },
+        {
+          "key": 23,
+          "doc_count": 731,
+          "weekday": {
+            "doc_count": 522,
+            "avg_load": {
+              "value": 48351.272452107274
+            },
+            "percentiles_load": {
+              "values": {
+                "50.0": 47723.125,
+                "95.0": 55199.899999999994
+              }
+            }
+          },
+          "weekend": {
+            "doc_count": 209,
+            "avg_load": {
+              "value": 43674.860334928235
+            },
+            "percentiles_load": {
+              "values": {
+                "50.0": 42853.75,
+                "95.0": 50497.937499999985
+              }
+            }
+          },
+          "weekday_minus_weekend": {
+            "value": 4676.412117179039
+          }
+        }
+      ]
+    }
+  }
+}

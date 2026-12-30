@@ -1,0 +1,185 @@
+{
+  "took": 2,
+  "timed_out": false,
+  "_shards": {
+    "total": 1,
+    "successful": 1,
+    "skipped": 0,
+    "failed": 0
+  },
+  "hits": {
+    "total": {
+      "value": 17544,
+      "relation": "eq"
+    },
+    "max_score": null,
+    "hits": []
+  },
+  "aggregations": {
+    "by_speed": {
+      "buckets": [
+        {
+          "key": "0",
+          "from": 0.0,
+          "to": 10.0,
+          "doc_count": 1028,
+          "total_generation_sum_mwh": {
+            "value": 48672343.75
+          },
+          "wind_sum_mwh": {
+            "value": 2852480.75
+          },
+          "avg_wind_generation_mwh": {
+            "value": 2774.7867217898834
+          },
+          "avg_onshore_mwh": {
+            "value": 1631.5999513618676
+          },
+          "avg_wind_speed_kmh": {
+            "value": 8.384225032425421
+          },
+          "avg_offshore_mwh": {
+            "value": 1143.1867704280155
+          },
+          "wind_share_pct": {
+            "value": 5.860578164576264
+          }
+        },
+        {
+          "key": "10",
+          "from": 10.0,
+          "to": 20.0,
+          "doc_count": 8062,
+          "total_generation_sum_mwh": {
+            "value": 377128805.25
+          },
+          "wind_sum_mwh": {
+            "value": 68761840.5
+          },
+          "avg_wind_generation_mwh": {
+            "value": 8529.129310344828
+          },
+          "avg_onshore_mwh": {
+            "value": 6420.893419746961
+          },
+          "avg_wind_speed_kmh": {
+            "value": 15.53386049780865
+          },
+          "avg_offshore_mwh": {
+            "value": 2108.2358905978667
+          },
+          "wind_share_pct": {
+            "value": 18.23298553246749
+          }
+        },
+        {
+          "key": "20",
+          "from": 20.0,
+          "to": 30.0,
+          "doc_count": 6090,
+          "total_generation_sum_mwh": {
+            "value": 317770286.75
+          },
+          "wind_sum_mwh": {
+            "value": 124689818.0
+          },
+          "avg_wind_generation_mwh": {
+            "value": 20474.51855500821
+          },
+          "avg_onshore_mwh": {
+            "value": 16929.601395730708
+          },
+          "avg_wind_speed_kmh": {
+            "value": 24.174972632731254
+          },
+          "avg_offshore_mwh": {
+            "value": 3544.917159277504
+          },
+          "wind_share_pct": {
+            "value": 39.238979602299146
+          }
+        },
+        {
+          "key": "30",
+          "from": 30.0,
+          "to": 40.0,
+          "doc_count": 1880,
+          "total_generation_sum_mwh": {
+            "value": 114459315.0
+          },
+          "wind_sum_mwh": {
+            "value": 63488849.75
+          },
+          "avg_wind_generation_mwh": {
+            "value": 33770.6647606383
+          },
+          "avg_onshore_mwh": {
+            "value": 29811.019281914894
+          },
+          "avg_wind_speed_kmh": {
+            "value": 33.99221631205674
+          },
+          "avg_offshore_mwh": {
+            "value": 3959.6454787234043
+          },
+          "wind_share_pct": {
+            "value": 55.46848655349719
+          }
+        },
+        {
+          "key": "40",
+          "from": 40.0,
+          "to": 50.0,
+          "doc_count": 447,
+          "total_generation_sum_mwh": {
+            "value": 30504993.5
+          },
+          "wind_sum_mwh": {
+            "value": 19203085.5
+          },
+          "avg_wind_generation_mwh": {
+            "value": 42959.92281879194
+          },
+          "avg_onshore_mwh": {
+            "value": 38827.287472035794
+          },
+          "avg_wind_speed_kmh": {
+            "value": 43.39675615212528
+          },
+          "avg_offshore_mwh": {
+            "value": 4132.635346756152
+          },
+          "wind_share_pct": {
+            "value": 62.950629705920115
+          }
+        },
+        {
+          "key": "50",
+          "from": 50.0,
+          "doc_count": 37,
+          "total_generation_sum_mwh": {
+            "value": 2669072.0
+          },
+          "wind_sum_mwh": {
+            "value": 1758865.25
+          },
+          "avg_wind_generation_mwh": {
+            "value": 47536.89864864865
+          },
+          "avg_onshore_mwh": {
+            "value": 43870.72297297297
+          },
+          "avg_wind_speed_kmh": {
+            "value": 53.37117117117117
+          },
+          "avg_offshore_mwh": {
+            "value": 3666.175675675676
+          },
+          "wind_share_pct": {
+            "value": 65.89800687280074
+          }
+        }
+      ]
+    }
+  }
+}
