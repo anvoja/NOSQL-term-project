@@ -1,4 +1,30 @@
 services:
+  preprocess:
+    image: "python:${PYTHON_VERSION:?Copy .env.example to .env}"
+    command: ["python", "-B", "/ingest/prepare.py"]
+    environment:
+      PYTHONUNBUFFERED: "1"
+    mem_limit: "${PREPROCESS_MEMORY:-512m}"
+    volumes:
+      - type: bind
+        source: "${CSV_HOST_DIR:-./data}"
+        target: /raw
+        read_only: true
+        bind: {create_host_path: false}
+      - &ingest-scripts
+        type: bind
+        source: "${PREPROCESS_HOST_DIR:-./elk/preprocess}"
+        target: /ingest
+        read_only: true
+        bind: {create_host_path: false}
+      - &index-templates
+        type: bind
+        source: "${LOGSTASH_TEMPLATE_HOST_DIR:-./elk/logstash/template}"
+        target: /templates
+        read_only: true
+        bind: {create_host_path: false}
+      - normalized-data:/normalized
+
   elasticsearch:
     image: "docker.elastic.co/elasticsearch/elasticsearch:${STACK_VERSION:?Copy .env.example to .env}"
     environment:
@@ -38,10 +64,34 @@ services:
       LOGSTASH_PASSWORD: "${LOGSTASH_PASSWORD:?Set LOGSTASH_PASSWORD in .env}"
     mem_limit: "${SETUP_MEMORY:-192m}"
     volumes:
-      - ./elk/setup/security.mjs:/setup/security.mjs:ro
+      - type: bind
+        source: "${SETUP_HOST_DIR:-./elk/setup}"
+        target: /setup
+        read_only: true
+        bind: {create_host_path: false}
+      - *index-templates
     depends_on:
       elasticsearch:
         condition: service_healthy
+
+  plan:
+    image: "python:${PYTHON_VERSION:?Copy .env.example to .env}"
+    command: ["python", "-B", "/ingest/plan.py"]
+    environment:
+      ELASTIC_PASSWORD: "${ELASTIC_PASSWORD:?Set ELASTIC_PASSWORD in .env}"
+      PYTHONUNBUFFERED: "1"
+    mem_limit: "${VERIFY_MEMORY:-768m}"
+    volumes:
+      - *ingest-scripts
+      - *index-templates
+      - normalized-data:/normalized:ro
+      - pending-data:/pending
+      - verification-data:/verification
+    depends_on:
+      setup:
+        condition: service_completed_successfully
+      preprocess:
+        condition: service_completed_successfully
 
   kibana:
     image: "docker.elastic.co/kibana/kibana:${STACK_VERSION:?Copy .env.example to .env}"
@@ -58,7 +108,7 @@ services:
     volumes:
       - kibana-data:/usr/share/kibana/data
     depends_on:
-      setup:
+      verify:
         condition: service_completed_successfully
     healthcheck:
       test:
@@ -76,32 +126,68 @@ services:
 
   logstash:
     image: "docker.elastic.co/logstash/logstash:${STACK_VERSION:?Copy .env.example to .env}"
+    entrypoint: ["/bin/sh", "/ingest-bin/start.sh"]
     environment:
       LS_JAVA_OPTS: "-Xms${LOGSTASH_HEAP:-1g} -Xmx${LOGSTASH_HEAP:-1g}"
       LOGSTASH_PASSWORD: "${LOGSTASH_PASSWORD:?Set LOGSTASH_PASSWORD in .env}"
     mem_limit: "${LOGSTASH_MEMORY:-2g}"
     volumes:
-      - ./elk/logstash/config/logstash.yml:/usr/share/logstash/config/logstash.yml:ro
-      - ./elk/logstash/config/pipelines.yml:/usr/share/logstash/config/pipelines.yml:ro
-      - ./elk/logstash/pipeline:/usr/share/logstash/pipeline:ro
+      - type: bind
+        source: "${LOGSTASH_CONFIG_HOST_DIR:-./elk/logstash/config}/logstash.yml"
+        target: /usr/share/logstash/config/logstash.yml
+        read_only: true
+        bind: {create_host_path: false}
+      - type: bind
+        source: "${LOGSTASH_CONFIG_HOST_DIR:-./elk/logstash/config}/pipelines.yml"
+        target: /usr/share/logstash/config/pipelines.yml
+        read_only: true
+        bind: {create_host_path: false}
+      - type: bind
+        source: "${LOGSTASH_PIPELINE_HOST_DIR:-./elk/logstash/pipeline}"
+        target: /usr/share/logstash/pipeline
+        read_only: true
+        bind: {create_host_path: false}
+      - type: bind
+        source: "${LOGSTASH_SCRIPT_HOST_DIR:-./elk/logstash/bin}"
+        target: /ingest-bin
+        read_only: true
+        bind: {create_host_path: false}
+      - *index-templates
+      - pending-data:/pending:ro
       - logstash-data:/usr/share/logstash/data
     depends_on:
-      setup:
+      plan:
         condition: service_completed_successfully
     healthcheck:
-      test:
-        - CMD-SHELL
-        - >-
-          curl --fail --silent --max-time 4 http://127.0.0.1:9600/_health_report
-          | grep -oE '"status"[[:space:]]*:[[:space:]]*"[^"]+"'
-          | head -n 1
-          | grep -Eq '"status"[[:space:]]*:[[:space:]]*"green"'
+      test: ["CMD", "/bin/sh", "/ingest-bin/healthy.sh"]
       interval: 8s
       timeout: 6s
       start_period: 75s
       retries: 20
 
+  verify:
+    image: "python:${PYTHON_VERSION:?Copy .env.example to .env}"
+    command: ["python", "-B", "/ingest/verify.py"]
+    environment:
+      ELASTIC_PASSWORD: "${ELASTIC_PASSWORD:?Set ELASTIC_PASSWORD in .env}"
+      VERIFY_TIMEOUT_SECONDS: "${VERIFY_TIMEOUT_SECONDS:-900}"
+      PYTHONUNBUFFERED: "1"
+    mem_limit: "${VERIFY_MEMORY:-768m}"
+    volumes:
+      - *ingest-scripts
+      - *index-templates
+      - normalized-data:/normalized:ro
+      - pending-data:/pending
+      - logstash-data:/logstash-data:ro
+      - verification-data:/verification
+    depends_on:
+      logstash:
+        condition: service_healthy
+
 volumes:
   elasticsearch-data:
   kibana-data:
   logstash-data:
+  normalized-data:
+  pending-data:
+  verification-data:

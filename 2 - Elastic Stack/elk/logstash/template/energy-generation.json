@@ -1,0 +1,85 @@
+{
+  "index_patterns": [
+    "energy-generation"
+  ],
+  "priority": 200,
+  "template": {
+    "settings": {
+      "number_of_shards": 1,
+      "number_of_replicas": 0
+    },
+    "mappings": {
+      "dynamic": "strict",
+      "properties": {
+        "region_code": {
+          "type": "keyword"
+        },
+        "source_year": {
+          "type": "short"
+        },
+        "timestamp_utc": {
+          "type": "date",
+          "format": "strict_date_time_no_millis"
+        },
+        "interval_end_utc": {
+          "type": "date",
+          "format": "strict_date_time_no_millis"
+        },
+        "source_file": {
+          "type": "keyword"
+        },
+        "source_start": {
+          "type": "keyword"
+        },
+        "source_end": {
+          "type": "keyword"
+        },
+        "biomass_mwh": {
+          "type": "double"
+        },
+        "hydropower_mwh": {
+          "type": "double"
+        },
+        "wind_offshore_mwh": {
+          "type": "double"
+        },
+        "wind_onshore_mwh": {
+          "type": "double"
+        },
+        "photovoltaics_mwh": {
+          "type": "double"
+        },
+        "other_renewables_mwh": {
+          "type": "double"
+        },
+        "nuclear_generation_mwh": {
+          "type": "double"
+        },
+        "lignite_mwh": {
+          "type": "double"
+        },
+        "hard_coal_mwh": {
+          "type": "double"
+        },
+        "fossil_gas_mwh": {
+          "type": "double"
+        },
+        "pumped_storage_generation_mwh": {
+          "type": "double"
+        },
+        "other_conventional_mwh": {
+          "type": "double"
+        },
+        "nuclear_generation_analytical_mwh": {
+          "type": "double"
+        },
+        "nuclear_missing_in_source": {
+          "type": "boolean"
+        },
+        "nuclear_source_token": {
+          "type": "keyword"
+        }
+      }
+    }
+  }
+}

@@ -1,3 +1,5 @@
+import {provisionIndexes} from "./indexes.mjs";
+
 const url = "http://elasticsearch:9200";
 const writer = "energy_logstash";
 const role = "energy_logstash_writer";
@@ -102,6 +104,7 @@ async function configure() {
         console.log("Configured the Logstash writer account.");
     }
     console.log("Elastic Stack security is ready.");
+    await provisionIndexes(admin, indexes);
 }
 
 try {

@@ -1,2 +1,5 @@
-api.http.host: "127.0.0.1"
+api.http.host: "0.0.0.0"
 api.http.port: 9600
+dead_letter_queue.enable: true
+config.reload.automatic: false
+pipeline.ordered: false

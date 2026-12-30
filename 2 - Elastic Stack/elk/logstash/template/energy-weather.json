@@ -1,0 +1,79 @@
+{
+  "index_patterns": [
+    "energy-weather"
+  ],
+  "priority": 200,
+  "template": {
+    "settings": {
+      "number_of_shards": 1,
+      "number_of_replicas": 0
+    },
+    "mappings": {
+      "dynamic": "strict",
+      "properties": {
+        "region_code": {
+          "type": "keyword"
+        },
+        "source_file": {
+          "type": "keyword"
+        },
+        "source_year": {
+          "type": "short"
+        },
+        "location_id": {
+          "type": "keyword"
+        },
+        "location_name": {
+          "type": "keyword"
+        },
+        "location": {
+          "type": "geo_point"
+        },
+        "elevation_m": {
+          "type": "double"
+        },
+        "utc_offset_seconds": {
+          "type": "integer"
+        },
+        "source_timezone": {
+          "type": "keyword"
+        },
+        "source_timezone_abbreviation": {
+          "type": "keyword"
+        },
+        "weather_date": {
+          "type": "date",
+          "format": "strict_date"
+        },
+        "timestamp_utc": {
+          "type": "date",
+          "format": "strict_date_time_no_millis"
+        },
+        "source_time": {
+          "type": "keyword"
+        },
+        "temperature_2m_c": {
+          "type": "double"
+        },
+        "relative_humidity_2m_pct": {
+          "type": "short"
+        },
+        "apparent_temperature_c": {
+          "type": "double"
+        },
+        "precipitation_mm": {
+          "type": "double"
+        },
+        "cloud_cover_pct": {
+          "type": "short"
+        },
+        "wind_speed_10m_kmh": {
+          "type": "double"
+        },
+        "wind_speed_100m_kmh": {
+          "type": "double"
+        }
+      }
+    }
+  }
+}

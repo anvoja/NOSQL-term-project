@@ -1,0 +1,52 @@
+{
+  "index_patterns": [
+    "energy-consumption"
+  ],
+  "priority": 200,
+  "template": {
+    "settings": {
+      "number_of_shards": 1,
+      "number_of_replicas": 0
+    },
+    "mappings": {
+      "dynamic": "strict",
+      "properties": {
+        "region_code": {
+          "type": "keyword"
+        },
+        "source_year": {
+          "type": "short"
+        },
+        "timestamp_utc": {
+          "type": "date",
+          "format": "strict_date_time_no_millis"
+        },
+        "interval_end_utc": {
+          "type": "date",
+          "format": "strict_date_time_no_millis"
+        },
+        "source_file": {
+          "type": "keyword"
+        },
+        "source_start": {
+          "type": "keyword"
+        },
+        "source_end": {
+          "type": "keyword"
+        },
+        "grid_load_mwh": {
+          "type": "double"
+        },
+        "grid_load_including_pumping_mwh": {
+          "type": "double"
+        },
+        "pumped_storage_consumption_mwh": {
+          "type": "double"
+        },
+        "residual_load_mwh": {
+          "type": "double"
+        }
+      }
+    }
+  }
+}

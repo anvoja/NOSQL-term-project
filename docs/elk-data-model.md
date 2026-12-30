@@ -1,16 +1,16 @@
-# Návrh datového modelu pro Elastic Stack
+# Datový model pro Elastic Stack
 
-Německá síťová zátěž a výroba za roky 2023–2024 mají hodinové rozlišení. Historická meteorologická data obsahují šest lokalit, hodinová měření a samostatné denní úhrny záření. Návrh vychází z [ověření vstupních CSV v notebooku](../2%20-%20Elastic%20Stack/data/analyza_dat.ipynb) a slouží jako podklad pro další etapu. [Původ a licence dat](../2%20-%20Elastic%20Stack/data/sources.md).
+Německá síťová zátěž a výroba za roky 2023–2024 mají hodinové rozlišení. Historická meteorologická data obsahují šest lokalit, hodinová měření a samostatné denní úhrny záření. Datový model vychází z [ověření vstupních CSV v notebooku](../2%20-%20Elastic%20Stack/data/analyza_dat.ipynb). Pět [indexových šablon](../2%20-%20Elastic%20Stack/elk/logstash/template/) definuje typy polí a zakazuje dynamické přidávání polí. [Původ a licence dat](../2%20-%20Elastic%20Stack/data/sources.md).
 
 ## Granularita a identita dokumentů
 
-| Index | Jeden dokument | Obchodní klíč | Návrh deterministického `_id` |
+| Index | Jeden dokument | Obchodní klíč | Deterministické `_id` |
 | --- | --- | --- | --- |
-| `energy-consumption` | Hodina síťové zátěže v Německu | `region_code`, `timestamp_utc` | `DE|{utc}` |
-| `energy-generation` | Hodina výroby v Německu, zdroje ve sloupcích | `region_code`, `timestamp_utc` | `DE|{utc}` |
-| `energy-weather` | Hodinové pozorování jednoho bodu | `region_code`, `location_id`, `timestamp_utc` | `DE|{location_id}|{utc}` |
-| `energy-weather-daily` | Úhrn záření jednoho bodu za zdrojový kalendářní den | `region_code`, `location_id`, `weather_date` | `DE|{location_id}|{date}` |
-| `energy-hourly` | Integrovaná hodina Německa | `region_code`, `timestamp_utc` | `DE|{utc}` |
+| `energy-consumption` | Hodina síťové zátěže v Německu | `region_code`, `timestamp_utc` | `DE\|{utc}` |
+| `energy-generation` | Hodina výroby v Německu, zdroje ve sloupcích | `region_code`, `timestamp_utc` | `DE\|{utc}` |
+| `energy-weather` | Hodinové pozorování jednoho bodu | `region_code`, `location_id`, `timestamp_utc` | `DE\|{location_id}\|{utc}` |
+| `energy-weather-daily` | Úhrn záření jednoho bodu za zdrojový kalendářní den | `region_code`, `location_id`, `weather_date` | `DE\|{location_id}\|{date}` |
+| `energy-hourly` | Integrovaná hodina Německa | `region_code`, `timestamp_utc` | `DE\|{utc}` |
 
 Pro `{utc}` použít jednotný tvar `YYYY-MM-DDTHH:mm:ssZ`, pro `{date}` tvar `YYYY-MM-DD`. Oddělovač je součástí identity a vstupní hodnoty oblasti a lokality ho neobsahují. `_id` je jedinečné v rámci indexu. Opakování importu stejného intervalu má zapsat stejný klíč. Duplicitu **uvnitř dávky** je přitom potřeba odhalit před zápisem, protože pouhé přepsání dokumentu by ji skrylo. Číselné ID lokality je stabilní v obou souborech až po kontrole metadat a do indexu vstupuje jako řetězec.
 
@@ -69,7 +69,7 @@ Obnovitelné zdroje jsou biomasa, voda bez přečerpávání, obě větrné kate
 
 ## `energy-weather` a `energy-weather-daily`
 
-Meteorologická pipeline připojí ke každému dokumentu metadata ze stejného zdrojového souboru podle `location_id`. Denní i hodinové indexy mohou používat stejnou sadu geografických polí.
+Python připojí ke každému meteorologickému řádku metadata ze stejného zdrojového souboru podle `location_id`. Denní i hodinové indexy používají stejnou sadu geografických polí.
 
 | Vstup | Cílové pole | Typ | Jednotka nebo pravidlo |
 | --- | --- | --- | --- |
@@ -118,9 +118,9 @@ Kalendářní pole vycházejí z převodu **UTC začátku** do zóny IANA `Europ
 
 Podíl obnovitelné výroby či pokrytí zátěže za období vzniká jako **podíl agregovaných součtů**. Geografický hodinový průměr popisuje šest bodů. Jeho využití v analytice je aproximace, zejména u srážek nebo větru nad konkrétními elektrárnami. `mean_precipitation_mm` zachovává význam zdrojové časové značky jako konce srážkového intervalu. Pokud budoucí analýza má porovnat srážky s energií za stejný fyzický interval, musí explicitně zohlednit hodinový posun a znovu ověřit hraniční záznamy. [Open-Meteo – hodinové veličiny](https://open-meteo.com/en/docs/historical-weather-api#hourly_parameter_definition), [Elasticsearch – numerické typy](https://www.elastic.co/docs/reference/elasticsearch/mapping-reference/number), [Elasticsearch – typ keyword](https://www.elastic.co/docs/reference/elasticsearch/mapping-reference/keyword).
 
-## Návrh předzpracování a rozdělení do pipeline
+## Předzpracování a rozdělení do pipeline
 
-| Původní soubor | Samostatná pipeline | Možné směrování výstupu |
+| Původní soubor | Samostatná pipeline | Směrování výstupu |
 | --- | --- | --- |
 | `consumption/consumption_2023.csv` | Spotřeba 2023 | `energy-consumption` |
 | `consumption/consumption_2024.csv` | Spotřeba 2024 | `energy-consumption` |
@@ -130,10 +130,14 @@ Podíl obnovitelné výroby či pokrytí zátěže za období vzniká jako **pod
 | `weather/weather_2024.csv` | Počasí 2024 | `energy-weather` a `energy-weather-daily` podle typu řádku |
 | Odvozená celonárodní hodinová tabulka | Integrované hodiny 2023–2024 | `energy-hourly` |
 
-Jednoduché operace po řádcích, jako deklarace sloupců CSV, přejmenování, převod doložených typů, validace jednoho dokumentu a směrování podle označeného typu záznamu, jsou vhodné pro Logstash. Práce s BOM, ověření skupin oddělovačů tisíců a rozlišení původní pomlčky musí proběhnout před obecnou typovou konverzí. Při deklaraci hlaviček je potřeba respektovat omezení pluginu na počet pracovníků při `skip_header`. [Logstash – filtr CSV](https://www.elastic.co/docs/reference/logstash/plugins/plugins-filters-csv).
+Jednorázová služba `preprocess` ověří otisk SHA-256 každého archivního souboru a použije UTF-8 s volitelným BOM. Anglické desetinné zápisy s čárkami tisíců ověří před převodem. Pomlčka je přípustná pouze v doložené části jaderné řady 2024. Při jiné verzi vstupu se import zastaví a vyžaduje novou revizi pravidel a otisků. Pořadí fyzických hodin SMARD určuje převod při přechodu mezi letním a standardním časem.
 
-Automatické předzpracování zajistí operace závislé na více řádcích nebo souborech. Určí pořadí opakované hodiny v SMARD, rozdělí meteorologický export podle hlaviček a prázdných řádků, připojí metadata a ověří spojení i geografickou agregaci. Každý z šesti zdrojů má vlastní mezivýstup a vlastní pipeline. Sedmá pipeline převezme ověřený integrovaný hodinový výstup. V Logstashi se u každého vstupu parsují předaná pole, převádějí číselné a časové typy, skládá identita dokumentu a směruje záznam podle datasetu a granularity. Každý aplikační dokument vstoupí do Elasticsearch přes některou ze sedmi pipeline.
+Sedm mezivýstupů používá CSV bez hlavičky, oddělovač čárku a konce řádků LF. První sloupec `record_type` určuje typ. Meteorologický soubor obsahuje typy `weather` a `weather-daily` ve společném rozložení se sloupci nepříslušné granularity prázdnými. `source_files` nese JSON pole v jednom CSV sloupci. Sloupce a jejich pořadí jsou explicitní v [sedmi konfiguracích](../2%20-%20Elastic%20Stack/elk/logstash/pipeline/). Logstash z CSV provede typovou konverzi, sestaví `geo_point` ze souřadnic a propustí pouze pole cílového schématu. [Logstash – filtr CSV](https://www.elastic.co/docs/reference/logstash/plugins/plugins-filters-csv).
 
-Privilegovaný setup před zápisem připraví pět composable index templates a založí pět cílových indexů. Pro tuto velikost dat a jeden uzel navrhujeme jeden primární shard a nula replik na každý index. Výstupní plugin Logstashe bude mít vlastní účet a `manage_template => false`, `ilm_enabled => false`. V konfiguraci výstupu se dokumentují i `template`, `template_name` a `template_overwrite` podle zadání. Při vypnuté správě šablon plugin jejich instalaci ani přepis neprovádí. Pro `action => "create"` používáme deterministické `document_id` a oprávnění `create_doc`. Opakované zpracování stejných dat se řeší bez zdvojení ID a bez tichého přepisu jiného obsahu. Rozpor se záznamem dříve uloženým pod stejným ID bude při implementaci potřeba auditovat. [Logstash – výstup do Elasticsearch](https://www.elastic.co/docs/reference/logstash/plugins/plugins-outputs-elasticsearch).
+### Příklady ze vstupních souborů
 
-Před importem musí kontrola doložit schéma, rozsahy a typy, úplnost obou let, shodu šesti metadatových bodů, unikátnost klíčů, nulový neočekávaný počet nespárovaných řádků a zachování energetických součtů po spojení. Při chybě má být záznam a důvod dohledatelný. Původních šest CSV zůstává místním vstupem. Výhledové spuštění přes Compose musí předzpracování a import provést automaticky, bez ručního spouštění notebooku.
+- První řádek `consumption_2023.csv` začíná `Jan 1, 2023 12:00 AM` a zátěží `38,346.00`. V `energy-consumption` má ID `DE|2022-12-31T23:00:00Z`, `source_year: 2023`, `grid_load_mwh: 38346.0` a `interval_end_utc: "2023-01-01T00:00:00Z"`.
+- První hodinový řádek `weather_2023.csv` pro lokalitu `0` má `source_time: "2023-01-01T00:00"`, teplotu `15.3` °C a souřadnice `{"lat": 53.532513, "lon": 9.980879}` z metadat. ID v `energy-weather` je `DE|0|2022-12-31T23:00:00Z`. Denní záření stejné lokality má samostatné ID `DE|0|2023-01-01` v `energy-weather-daily`, datum bez UTC posunu a jednotku MJ/m². Meteorologická data poskytuje [Open-Meteo.com](https://open-meteo.com/).
+- Hodina `2024-01-30T11:00:00Z` v `energy-generation` má `nuclear_source_token: "-"`, `nuclear_generation_mwh: null`, `nuclear_missing_in_source: true` a `nuclear_generation_analytical_mwh: 0.0`. Analytický součet v `energy-hourly` používá poslední hodnotu.
+
+[Tok importu, oprávnění a obnova](elk-architecture.md).

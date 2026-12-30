@@ -1,0 +1,310 @@
+{
+  "project": "energy-import-2912b",
+  "commands": {
+    "clean": "docker compose --env-file .env.example -p energy-import-2912b up -d",
+    "repeated": "docker compose --env-file .env.example -p energy-import-2912b up -d",
+    "recreated": "docker compose --env-file .env.example -p energy-import-2912b up -d --force-recreate --wait"
+  },
+  "sampling": "docker stats --no-stream",
+  "phases": [
+    {
+      "up_observed_seconds": 80.01,
+      "sample_max_mib": {
+        "preprocess": 120,
+        "logstash": 1463.296,
+        "elasticsearch": 2959.36,
+        "setup": 30.45,
+        "verify": 191
+      },
+      "phase": "clean",
+      "after_kibana_healthy": [
+        "energy-import-2912b-kibana-1 1.131GiB / 1.5GiB",
+        "energy-import-2912b-logstash-1 1.391GiB / 2GiB",
+        "energy-import-2912b-elasticsearch-1 2.999GiB / 4GiB"
+      ],
+      "kibana_healthy_observed_seconds": 108.97,
+      "samples": 61,
+      "preprocess_measurements": [
+        {
+          "preprocess_seconds": 7.16,
+          "process_peak_rss_kib": 162456
+        }
+      ],
+      "containers": [
+        {
+          "name": "/energy-import-2912b-elasticsearch-1",
+          "id": "d03ecea82d1d",
+          "status": "running",
+          "exit_code": 0,
+          "restart_count": 0,
+          "oom_killed": false,
+          "started": "2026-12-29T10:57:58.141158804Z",
+          "finished": "0001-01-01T00:00:00Z"
+        },
+        {
+          "name": "/energy-import-2912b-kibana-1",
+          "id": "d037cd5f5ee7",
+          "status": "running",
+          "exit_code": 0,
+          "restart_count": 0,
+          "oom_killed": false,
+          "started": "2026-12-29T10:59:13.535792762Z",
+          "finished": "0001-01-01T00:00:00Z"
+        },
+        {
+          "name": "/energy-import-2912b-logstash-1",
+          "id": "8ad128e86eba",
+          "status": "running",
+          "exit_code": 0,
+          "restart_count": 0,
+          "oom_killed": false,
+          "started": "2026-12-29T10:58:27.190027503Z",
+          "finished": "0001-01-01T00:00:00Z"
+        },
+        {
+          "name": "/energy-import-2912b-preprocess-1",
+          "id": "b14e38dda9ea",
+          "status": "exited",
+          "exit_code": 0,
+          "restart_count": 0,
+          "oom_killed": false,
+          "started": "2026-12-29T10:57:58.410777199Z",
+          "finished": "2026-12-29T10:58:06.115828628Z"
+        },
+        {
+          "name": "/energy-import-2912b-setup-1",
+          "id": "499bc1db78a6",
+          "status": "exited",
+          "exit_code": 0,
+          "restart_count": 0,
+          "oom_killed": false,
+          "started": "2026-12-29T10:58:24.412032459Z",
+          "finished": "2026-12-29T10:58:26.693357756Z"
+        },
+        {
+          "name": "/energy-import-2912b-verify-1",
+          "id": "74b26f1eedb9",
+          "status": "exited",
+          "exit_code": 0,
+          "restart_count": 0,
+          "oom_killed": false,
+          "started": "2026-12-29T10:58:43.445284402Z",
+          "finished": "2026-12-29T10:59:13.244908317Z"
+        }
+      ]
+    },
+    {
+      "up_observed_seconds": 18.62,
+      "sample_max_mib": {
+        "preprocess": 153.5,
+        "logstash": 1423.36,
+        "elasticsearch": 3203.072,
+        "verify": 189.9,
+        "kibana": 1152
+      },
+      "phase": "repeated",
+      "after_kibana_healthy": [
+        "energy-import-2912b-kibana-1 1.116GiB / 1.5GiB",
+        "energy-import-2912b-logstash-1 1.39GiB / 2GiB",
+        "energy-import-2912b-elasticsearch-1 3.128GiB / 4GiB"
+      ],
+      "kibana_healthy_observed_seconds": 23.56,
+      "samples": 25,
+      "preprocess_measurements": [
+        {
+          "preprocess_seconds": 7.16,
+          "process_peak_rss_kib": 162456
+        },
+        {
+          "preprocess_seconds": 6.3,
+          "process_peak_rss_kib": 162416
+        }
+      ],
+      "containers": [
+        {
+          "name": "/energy-import-2912b-elasticsearch-1",
+          "id": "d03ecea82d1d",
+          "status": "running",
+          "exit_code": 0,
+          "restart_count": 0,
+          "oom_killed": false,
+          "started": "2026-12-29T10:57:58.141158804Z",
+          "finished": "0001-01-01T00:00:00Z"
+        },
+        {
+          "name": "/energy-import-2912b-kibana-1",
+          "id": "d037cd5f5ee7",
+          "status": "running",
+          "exit_code": 0,
+          "restart_count": 0,
+          "oom_killed": false,
+          "started": "2026-12-29T10:59:13.535792762Z",
+          "finished": "0001-01-01T00:00:00Z"
+        },
+        {
+          "name": "/energy-import-2912b-logstash-1",
+          "id": "8ad128e86eba",
+          "status": "running",
+          "exit_code": 0,
+          "restart_count": 0,
+          "oom_killed": false,
+          "started": "2026-12-29T10:58:27.190027503Z",
+          "finished": "0001-01-01T00:00:00Z"
+        },
+        {
+          "name": "/energy-import-2912b-preprocess-1",
+          "id": "b14e38dda9ea",
+          "status": "exited",
+          "exit_code": 0,
+          "restart_count": 0,
+          "oom_killed": false,
+          "started": "2026-12-29T10:59:48.220468156Z",
+          "finished": "2026-12-29T10:59:55.155755907Z"
+        },
+        {
+          "name": "/energy-import-2912b-setup-1",
+          "id": "499bc1db78a6",
+          "status": "exited",
+          "exit_code": 0,
+          "restart_count": 0,
+          "oom_killed": false,
+          "started": "2026-12-29T10:59:48.60535727Z",
+          "finished": "2026-12-29T10:59:49.157979098Z"
+        },
+        {
+          "name": "/energy-import-2912b-verify-1",
+          "id": "74b26f1eedb9",
+          "status": "exited",
+          "exit_code": 0,
+          "restart_count": 0,
+          "oom_killed": false,
+          "started": "2026-12-29T10:59:55.555026746Z",
+          "finished": "2026-12-29T11:00:03.772724366Z"
+        }
+      ]
+    },
+    {
+      "phase": "recreated",
+      "ready_seconds": 104.19,
+      "volumes": [
+        "energy-import-2912b_elasticsearch-data 2026-12-29T11:57:56+01:00",
+        "energy-import-2912b_kibana-data 2026-12-29T11:57:56+01:00",
+        "energy-import-2912b_logstash-data 2026-12-29T11:57:56+01:00",
+        "energy-import-2912b_normalized-data 2026-12-29T11:57:56+01:00",
+        "energy-import-2912b_verification-data 2026-12-29T11:57:56+01:00"
+      ],
+      "unchanged_normalized_inodes_mtimes": true,
+      "all_container_ids_changed": true,
+      "same_volumes": true,
+      "stats": [
+        {
+          "Name": "energy-import-2912b-kibana-1",
+          "MemUsage": "1.124GiB / 1.5GiB"
+        },
+        {
+          "Name": "energy-import-2912b-logstash-1",
+          "MemUsage": "1.322GiB / 2GiB"
+        },
+        {
+          "Name": "energy-import-2912b-elasticsearch-1",
+          "MemUsage": "2.995GiB / 4GiB"
+        }
+      ],
+      "preprocess_measurements": [
+        {
+          "preprocess_seconds": 5.86,
+          "process_peak_rss_kib": 161992
+        }
+      ],
+      "containers": [
+        {
+          "name": "/energy-import-2912b-elasticsearch-1",
+          "id": "edcd8e7a5afa",
+          "status": "running",
+          "exit_code": 0,
+          "restart_count": 0,
+          "oom_killed": false,
+          "started": "2026-12-29T11:10:06.054927021Z",
+          "finished": "0001-01-01T00:00:00Z"
+        },
+        {
+          "name": "/energy-import-2912b-kibana-1",
+          "id": "dbe4e5773951",
+          "status": "running",
+          "exit_code": 0,
+          "restart_count": 0,
+          "oom_killed": false,
+          "started": "2026-12-29T11:11:12.953423587Z",
+          "finished": "0001-01-01T00:00:00Z"
+        },
+        {
+          "name": "/energy-import-2912b-logstash-1",
+          "id": "88dd3b94887c",
+          "status": "running",
+          "exit_code": 0,
+          "restart_count": 0,
+          "oom_killed": false,
+          "started": "2026-12-29T11:10:33.218353933Z",
+          "finished": "0001-01-01T00:00:00Z"
+        },
+        {
+          "name": "/energy-import-2912b-preprocess-1",
+          "id": "f0ae0b91ec39",
+          "status": "exited",
+          "exit_code": 0,
+          "restart_count": 0,
+          "oom_killed": false,
+          "started": "2026-12-29T11:10:05.801500126Z",
+          "finished": "2026-12-29T11:10:12.150111351Z"
+        },
+        {
+          "name": "/energy-import-2912b-setup-1",
+          "id": "9bcedba40d6e",
+          "status": "exited",
+          "exit_code": 0,
+          "restart_count": 0,
+          "oom_killed": false,
+          "started": "2026-12-29T11:10:31.768845022Z",
+          "finished": "2026-12-29T11:10:32.829455675Z"
+        },
+        {
+          "name": "/energy-import-2912b-verify-1",
+          "id": "7c09a92aed37",
+          "status": "exited",
+          "exit_code": 0,
+          "restart_count": 0,
+          "oom_killed": false,
+          "started": "2026-12-29T11:10:50.55735634Z",
+          "finished": "2026-12-29T11:11:12.430565883Z"
+        }
+      ]
+    },
+    {
+      "phase": "clean_final",
+      "preprocess": [
+        "preprocess-1  | {\"preprocess_seconds\": 5.92, \"process_peak_rss_kib\": 162224}"
+      ],
+      "kibana_healthy_observed_seconds": 104.24,
+      "up_observed_seconds": 77.25,
+      "verification_seconds": 27.14,
+      "sample_max_mib": {
+        "kibana": 1228.8,
+        "logstash": 1444.864,
+        "preprocess": 136.3,
+        "verify": 186.6,
+        "elasticsearch": 3141.632
+      },
+      "output_observed_seconds": 20.68,
+      "sample_count": 94,
+      "project": "energy-final-2912d",
+      "containers": [
+        "/energy-final-2912d-elasticsearch-1|running|0|0|false",
+        "/energy-final-2912d-kibana-1|running|0|0|false",
+        "/energy-final-2912d-logstash-1|running|0|0|false",
+        "/energy-final-2912d-preprocess-1|exited|0|0|false",
+        "/energy-final-2912d-setup-1|exited|0|0|false",
+        "/energy-final-2912d-verify-1|exited|0|0|false"
+      ]
+    }
+  ]
+}

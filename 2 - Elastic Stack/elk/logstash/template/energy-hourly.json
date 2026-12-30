@@ -1,0 +1,136 @@
+{
+  "index_patterns": [
+    "energy-hourly"
+  ],
+  "priority": 200,
+  "template": {
+    "settings": {
+      "number_of_shards": 1,
+      "number_of_replicas": 0
+    },
+    "mappings": {
+      "dynamic": "strict",
+      "properties": {
+        "region_code": {
+          "type": "keyword"
+        },
+        "source_year": {
+          "type": "short"
+        },
+        "timestamp_utc": {
+          "type": "date",
+          "format": "strict_date_time_no_millis"
+        },
+        "interval_end_utc": {
+          "type": "date",
+          "format": "strict_date_time_no_millis"
+        },
+        "source_files": {
+          "type": "keyword"
+        },
+        "grid_load_mwh": {
+          "type": "double"
+        },
+        "grid_load_including_pumping_mwh": {
+          "type": "double"
+        },
+        "pumped_storage_consumption_mwh": {
+          "type": "double"
+        },
+        "residual_load_mwh": {
+          "type": "double"
+        },
+        "biomass_mwh": {
+          "type": "double"
+        },
+        "hydropower_mwh": {
+          "type": "double"
+        },
+        "wind_offshore_mwh": {
+          "type": "double"
+        },
+        "wind_onshore_mwh": {
+          "type": "double"
+        },
+        "photovoltaics_mwh": {
+          "type": "double"
+        },
+        "other_renewables_mwh": {
+          "type": "double"
+        },
+        "nuclear_generation_mwh": {
+          "type": "double"
+        },
+        "lignite_mwh": {
+          "type": "double"
+        },
+        "hard_coal_mwh": {
+          "type": "double"
+        },
+        "fossil_gas_mwh": {
+          "type": "double"
+        },
+        "pumped_storage_generation_mwh": {
+          "type": "double"
+        },
+        "other_conventional_mwh": {
+          "type": "double"
+        },
+        "nuclear_generation_analytical_mwh": {
+          "type": "double"
+        },
+        "nuclear_missing_in_source": {
+          "type": "boolean"
+        },
+        "weather_location_count": {
+          "type": "short"
+        },
+        "mean_temperature_2m_c": {
+          "type": "double"
+        },
+        "mean_relative_humidity_2m_pct": {
+          "type": "double"
+        },
+        "mean_apparent_temperature_c": {
+          "type": "double"
+        },
+        "mean_precipitation_mm": {
+          "type": "double"
+        },
+        "mean_cloud_cover_pct": {
+          "type": "double"
+        },
+        "mean_wind_speed_10m_kmh": {
+          "type": "double"
+        },
+        "mean_wind_speed_100m_kmh": {
+          "type": "double"
+        },
+        "renewable_generation_mwh": {
+          "type": "double"
+        },
+        "total_generation_mwh": {
+          "type": "double"
+        },
+        "wind_generation_mwh": {
+          "type": "double"
+        },
+        "generation_load_difference_mwh": {
+          "type": "double"
+        },
+        "local_hour": {
+          "type": "byte"
+        },
+        "local_weekday": {
+          "type": "byte"
+        },
+        "local_month": {
+          "type": "byte"
+        },
+        "is_weekend": {
+          "type": "boolean"
+        }
+      }
+    }
+  }
+}

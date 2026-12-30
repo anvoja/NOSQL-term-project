@@ -1,0 +1,54 @@
+{
+  "index_patterns": [
+    "energy-weather-daily"
+  ],
+  "priority": 200,
+  "template": {
+    "settings": {
+      "number_of_shards": 1,
+      "number_of_replicas": 0
+    },
+    "mappings": {
+      "dynamic": "strict",
+      "properties": {
+        "region_code": {
+          "type": "keyword"
+        },
+        "source_file": {
+          "type": "keyword"
+        },
+        "source_year": {
+          "type": "short"
+        },
+        "location_id": {
+          "type": "keyword"
+        },
+        "location_name": {
+          "type": "keyword"
+        },
+        "location": {
+          "type": "geo_point"
+        },
+        "elevation_m": {
+          "type": "double"
+        },
+        "utc_offset_seconds": {
+          "type": "integer"
+        },
+        "source_timezone": {
+          "type": "keyword"
+        },
+        "source_timezone_abbreviation": {
+          "type": "keyword"
+        },
+        "weather_date": {
+          "type": "date",
+          "format": "strict_date"
+        },
+        "shortwave_radiation_sum_mj_m2": {
+          "type": "double"
+        }
+      }
+    }
+  }
+}

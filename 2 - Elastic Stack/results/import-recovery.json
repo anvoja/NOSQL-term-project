@@ -1,0 +1,76 @@
+{
+  "total": 162282,
+  "incompatible": {
+    "exit": 1,
+    "preserved_docs": 17544,
+    "message": "energy-consumption: incompatible setting number_of_replicas.",
+    "preserved_replicas": 1
+  },
+  "interrupted_exit": 137,
+  "interrupted_oom": false,
+  "recovery_seconds_preprocess_start_to_verifier_exit": 48.08,
+  "counts": {
+    "energy-consumption": 17544,
+    "energy-generation": 17544,
+    "energy-weather": 105264,
+    "energy-weather-daily": 4386,
+    "energy-hourly": 17544
+  },
+  "kibana_recovered_health": "healthy",
+  "states_after_stop": [
+    "/energy-recovery-2912c-elasticsearch-1|exited|0|false",
+    "/energy-recovery-2912c-kibana-1|exited|0|false",
+    "/energy-recovery-2912c-logstash-1|exited|0|false",
+    "/energy-recovery-2912c-preprocess-1|exited|0|false",
+    "/energy-recovery-2912c-setup-1|exited|0|false",
+    "/energy-recovery-2912c-verify-1|exited|0|false"
+  ],
+  "replay_conflicts": 11500.0,
+  "replay_created": 150782.0,
+  "interrupted_weather_docs": 3250,
+  "invalid_fixture": {
+    "digest_exit": 1,
+    "parser_message": "ValueError: consumption_2023.csv:2: invalid decimal",
+    "digest_message": "Preprocessing failed: consumption_2023.csv: SHA-256 mismatch",
+    "parser_exit": 1
+  },
+  "status": "passed",
+  "project": "energy-recovery-2912c",
+  "pipeline_outcomes": {
+    "generation-2024": {
+      "created": 7284,
+      "create_conflicts": 1500,
+      "retried": 0
+    },
+    "consumption-2023": {
+      "created": 6885,
+      "create_conflicts": 1875,
+      "retried": 0
+    },
+    "generation-2023": {
+      "created": 7010,
+      "create_conflicts": 1750,
+      "retried": 0
+    },
+    "consumption-2024": {
+      "created": 7034,
+      "create_conflicts": 1750,
+      "retried": 0
+    },
+    "weather-2024": {
+      "created": 53275,
+      "create_conflicts": 1625,
+      "retried": 0
+    },
+    "weather-2023": {
+      "created": 53125,
+      "create_conflicts": 1625,
+      "retried": 0
+    },
+    "energy-hourly": {
+      "created": 16169,
+      "create_conflicts": 1375,
+      "retried": 0
+    }
+  }
+}

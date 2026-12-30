@@ -2,7 +2,7 @@
 
 ## Úvod
 
-Práce zkoumá spotřebu a výrobu elektřiny a počasí v Německu v letech 2023 a 2024. Datová etapa ověřila šest původních CSV a jejich časové propojení. Infrastrukturní etapa připravuje lokální Elastic Stack se zabezpečeným přístupem a automatickým nastavením účtů. [Postup spuštění a ověření](HOWTO.md).
+Práce zkoumá spotřebu a výrobu elektřiny a počasí v Německu v letech 2023 a 2024. Zabezpečený Elastic Stack automaticky připraví šest původních CSV, načte je sedmi pipeline Logstashe a ověří všech pět indexů. [Postup spuštění a ověření](HOWTO.md).
 
 ## Data
 
@@ -61,24 +61,57 @@ Používáme oficiální obrazy Elasticsearch, Kibany a Logstashe v jednotné ve
 
 ### Popis docker-compose.yml
 
-| Služba a obraz 9.6.0 | Úloha | Interní API a výchozí přístup z hostitele |
+| Služba | Úloha | Interní API a výchozí přístup z hostitele |
 | --- | --- | --- |
 | `elasticsearch` · `elasticsearch/elasticsearch` | Jeden uzel, bezpečnost a uložení dat | 9200, `127.0.0.1:9200` |
-| `setup` · `kibana/kibana` | Jednorázová inicializace hesel, role a účtu Logstashe | Klient uvnitř projektové sítě |
+| `setup` · `kibana/kibana` | Inicializace účtů, role, pěti composable šablon a indexů | Klient uvnitř projektové sítě |
 | `kibana` · `kibana/kibana` | Přístup ke clusteru přes služební účet | 5601, `127.0.0.1:5601` |
-| `logstash` · `logstash/logstash` | Inicializovaná pipeline `readiness` s ověřením výstupu | API 9600 a vstup 8080 jen na loopbacku kontejneru |
+| `logstash` · `logstash/logstash` | Parsování CSV, převod a kontrola typů, směrování a zápis | API 9600 uvnitř projektové sítě |
+| `preprocess` · `python` | SHA-256, převod časů, kontrola vazeb, agregace a spojení | Jednorázový proces |
+| `plan` · `python` | Porovnání dokumentů před importem a příprava chybějících řádků | Jednorázový proces |
+| `verify` · `python` | Úplná kontrola obsahu Elasticsearch, šablon, shardů a chyb | Jednorázový proces |
 
-Compose vytváří vlastní bridge síť a používá DNS jména služeb. K Dockeru jsou připojena pojmenovaná volumes `elasticsearch-data` pro data i systémové indexy, `kibana-data` pro identitu instance a `logstash-data` pro identitu a stav Logstashe. Soubor `elk/setup/security.mjs`, konfigurační soubory Logstashe a adresář pipeline jsou bind mounty pro čtení.
+Compose vytváří vlastní bridge síť a používá DNS jména služeb. Elasticsearch, Kibana a Logstash mají vlastní pojmenovaná volumes. Sedm normalizovaných CSV a jejich manifest zůstávají v `normalized-data`. Logstash čte změnovou dávku z `pending-data`. Výsledky předběžné a závěrečné kontroly `import-plan.json` a `import-check.json` jsou ve `verification-data`. Aplikační vstupy a konfigurace jsou připojeny pro čtení.
 
-V `.env` určuje `STACK_VERSION` všechny image tagy, `ELASTICSEARCH_PORT` a `KIBANA_PORT` porty na localhostu a proměnné s koncovkou `_PASSWORD` údaje pro účty `elastic`, `kibana_system` a `energy_logstash`. Proměnné `_HEAP`, `KIBANA_HEAP_MB` a `_MEMORY` nastavují haldy a kontejnerové limity. Elasticsearch má výchozí haldu 2 GiB a limit 4 GiB, Logstash haldu 1 GiB a limit 2 GiB, Kibana limit 1,5 GiB a setup 192 MiB.
+V `.env` určuje `STACK_VERSION` tagy Elastic Stacku a `PYTHON_VERSION` tag a otisk pomocného obrazu. Python používá standardní knihovnu a časové zóny dodané přesným obrazem. Porty, účty, haldy a kontejnerové limity lze nastavit podle `.env.example`. Elasticsearch má výchozí haldu 2 GiB a limit 4 GiB, Logstash haldu 1 GiB a limit 2 GiB a Kibana limit 1,5 GiB.
 
-Připravenost Elasticsearch dokládá autentizovaný dotaz na stav clusteru. `setup` pak trvale nakonfiguruje heslo správce, zkontroluje účet Kibany a vytvoří samostatný účet a roli Logstashe. Platné přihlašovací údaje a shodnou roli při opakování přeskočí. Kibana i Logstash čekají na dokončení setupu a jejich healthchecky se ptají na vlastní stavové API. Sondy běží každých 8 s, s limitem 6 s, počáteční tolerancí 60 s u Elasticsearch a 75 s u Kibany a Logstashe a až 20 neúspěšnými pokusy po toleranci. [Pořadí startu a bezpečnostní nastavení](../docs/elk-architecture.md).
+Proměnné s koncovkou `_HOST_DIR` nastavují hostitelské cesty k CSV, skriptům a konfiguraci. Výchozí hodnoty směřují do struktury repozitáře. Cesty uvnitř kontejnerů jsou součástí rozhraní mezi skripty a pipeline. [Přehled proměnných a cest](HOWTO.md#konfigurovatelné-cesty).
 
-Zabezpečení Elasticsearch je zapnuté. V jednouzlové lokální konfiguraci používáme HTTP uvnitř projektové sítě a služby pro hostitele publikujeme na loopbacku. Zadání u jednoho uzlu HTTPS ponechává jako volbu. Logstash má pouze `monitor` pro spojení pluginu a `create_doc` pro pět jmen projektu. Výstupní plugin má vypnutou správu šablon, ILM a data streams. Připravenost ověřuje spojení bez událostí z projektových CSV. [Role a schéma úložišť](../docs/elk-architecture.md#účty-síť-a-úložiště).
+Po připravenosti Elasticsearch služba `setup` ověří účty a účinná mapování. Služba `plan` čeká na úspěch setupu i předzpracování. Před zápisem porovná existující dokumenty podle ID a všech hodnot `_source`. Logstash dostane pouze chybějící řádky. Pokud stejnému ID odpovídá jiný obsah, plánování skončí s chybou a uvede index, ID a rozdíl. Služba `verify` po importu nezávisle znovu čte a kontroluje kompletní data. Kibana čeká na její úspěch. [Pořadí startu a bezpečnostní nastavení](../docs/elk-architecture.md).
 
-### Návrh další datové etapy
+Zabezpečení Elasticsearch je zapnuté. V jednouzlové lokální konfiguraci používáme HTTP uvnitř projektové sítě a služby pro hostitele publikujeme na loopbacku. Zadání u jednoho uzlu HTTPS ponechává jako volbu. Logstash má `monitor` pro spojení pluginu a `create_doc` pro pět jmen projektu. [Role a volby správy šablon](../docs/elk-architecture.md#oprávnění-výstupu-logstashe).
 
-[Datový model](../docs/elk-data-model.md) popisuje čtyři zdrojové indexy `energy-consumption`, `energy-generation`, `energy-weather` a `energy-weather-daily` a integrovaný `energy-hourly`. Plán počítá se šesti pipeline pro původní soubory, sedmou pro integrované hodiny, pěti composable templates a automatickým předzpracováním. Budoucí privilegovaný setup připraví šablony a indexy před zápisem. Cestou všech dokumentů je Logstash.
+### Volby šablon ve výstupu Logstashe
+
+| Volba | Význam a účinek v projektu |
+| --- | --- |
+| `template` | Cesta k souboru JSON šablony určenému k instalaci pluginem. Například `/templates/energy-consumption.json`. Při vypnuté správě šablon plugin tento soubor k instalaci nepoužívá. |
+| `template_name` | Jméno šablony v Elasticsearch, pod kterým by ji plugin spravoval. Odpovídá názvu projektové šablony. Při vypnuté správě je pro plugin neaktivní. Cíl udává samostatná volba `index`. |
+| `template_overwrite` | Určuje, zda by plugin mohl přepsat šablonu téhož jména. Hodnota `false` by při zapnuté správě ponechala existující šablonu. V naší konfiguraci je volba neaktivní. |
+| `manage_template` | Hodnota `false` vypíná instalaci a aktualizaci šablon pluginem. Tím může účet Logstashe zůstat omezený na zápis nových projektových dokumentů a monitoring. |
+
+Privilegovaný `setup` čte stejné soubory JSON a porovná existující šablony i mapování a nastavení indexů. Chybějící composable šablonu založí přes `PUT /_index_template/{name}`. Přes `POST /_index_template/_simulate_index/{index}` ověří konfiguraci aplikovanou na název cílového indexu. Potom založí chybějící index a ověří účinné mapování a nastavení. Při nesouladu zastaví start a zachová existující index. [Výstupní plugin Logstashe](https://www.elastic.co/docs/reference/logstash/plugins/plugins-outputs-elasticsearch), [simulace šablony](https://www.elastic.co/docs/api/elasticsearch/operation/operation-indices-simulate-index-template).
+
+### Indexy a tok importu
+
+| Index | Granularita | Očekávaný počet |
+| --- | --- | ---: |
+| `energy-consumption` | Hodina spotřeby | 17 544 |
+| `energy-generation` | Hodina výroby | 17 544 |
+| `energy-weather` | Hodina a lokalita | 105 264 |
+| `energy-weather-daily` | Den a lokalita | 4 386 |
+| `energy-hourly` | Propojená hodina | 17 544 |
+| **Celkem** | | **162 282** |
+
+Každý index má vlastní přesnou šablonu, jeden primární shard a nula replik. Zápisy procházejí výhradně Logstashem. Šest pipeline odpovídá původním souborům, sedmá integrovanému hodinovému výstupu. Meteorologické pipeline směrují denní a hodinové řádky podle typu. [Datový model a příklady skutečných řádků](../docs/elk-data-model.md), [souborové pipeline](elk/logstash/pipeline/), [definice šablon](elk/logstash/template/).
+
+Při ověřeném opakovaném startu s úplnými daty se přeskočilo všech 162 282 dokumentů a Logstash neprovedl žádný pokus o zápis. Totéž platilo po znovuvytvoření kontejnerů. [Výsledky zkoušek importu a obnovy](HOWTO.md#ověření-přeskakování-dokončených-zápisů).
+
+### Kontrola rozložení dat
+
+V izolovaném projektu se po obnově a ověření všech 162 282 dokumentů spustily `GET _cat/indices?v`, `GET _cat/shards?v` a `GET _cat/allocation?v`. Všech pět aplikačních indexů je `green`. Jejich primární shardy `0` jsou `STARTED` na `energy-node`. Výpis uváděl velikosti 3,2 MB pro spotřebu, 6,1 MB pro výrobu, 15,8 MB pro hodinové počasí, 255,9 KB pro denní počasí a 11,4 MB pro integrovaný index. `docs.deleted: 2` u spotřeby zachycuje dvě předchozí verze dokumentu při izolované zkoušce konfliktu a návratu původní hodnoty.
+
+Na uzlu bylo 61 přidělených shardů včetně systémových a 46,5 MB v indexech. Celkový využitý prostor disku dle `_cat/allocation` byl 90,2 GB z 1 006,8 GB, tedy 8 %. Tři repliky systémových indexů `.kibana-threat-intel-sources`, `.kibana-threat-reports` a `.threat-intel-indicators` zůstaly `UNASSIGNED`. Elasticsearch nepřidělí repliku na stejný uzel jako její primární shard. Cluster proto hlásí `yellow`, při zachování dostupnosti všech primárních shardů. Stav `green` vyžaduje vhodný další uzel nebo nastavení nulového počtu replik u dotčených indexů. Nula replik znamená jedinou uloženou kopii. [Výpisy CAT a ověření oprávnění](results/import-diagnostics.json), [měření běhu](HOWTO.md#výsledky-izolované-zkoušky-importu).
 
 ## Dotazy
 
@@ -98,6 +131,10 @@ Codex (OpenAI) pomohl rozebrat zadání, vytvořit notebook, ověřit výsledky 
 
 V infrastrukturní etapě jsem Codex využila k ověření dostupnosti image tagů, návrhu jediného uzlu, přípravě Compose a sekvence zabezpečení a k izolovanému měření a kontrole oprávnění. První běh odhalil chybnou cestu k přibalenému Node.js. Po kontrole obrazu Kibany byla cesta opravena v setupu i healthchecku. Sonda Logstashe původně očekávala `status` jako první klíč JSON. Podle skutečné odpovědi API byla upravena tak, aby přečetla celkový stav za metadaty odpovědi.
 
+V etapě importu jsem Codex využila k přípravě reprodukovatelného předzpracování, mapování, pipeline, kontrole idempotence a k provedení izolovaných běhových zkoušek. První spuštění ukázalo chybu v shellové sondě připravenosti. Po opravě sondy měření API upřesnilo, že prázdná dead letter queue hlásí jeden bajt záhlaví. Při zkoušce obnovy se ukázalo, že plugin započítává odpovědi 409 do souhrnného čítače `non_retryable_failures`. Ověřovač proto posuzuje tento čítač spolu se stavem DLQ a ověřuje celý uložený obsah.
+
+Při kontrole souladu jsem Codex využila k porovnání implementace s původním zadáním, doplnění předběžného porovnání dokumentů a přesunu hostitelských cest do `.env.example`. První izolovaný běh odhalil chybu při zpracování nedostupného API před startem Logstashe. Po opravě se název metody požadavku získává funkcí `get_method()`.
+
 ## Zdroje a nástroje
 
 - [Bundesnetzagentur / SMARD – energetická data](https://www.smard.de/en/downloadcenter/download-market-data/)
@@ -106,11 +143,16 @@ V infrastrukturní etapě jsem Codex využila k ověření dostupnosti image tag
 - [Creative Commons – CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
 - [Docker – named volumes](https://docs.docker.com/engine/storage/volumes/)
 - [Docker – pořadí při spuštění](https://docs.docker.com/compose/how-tos/startup-order/)
+- [Elastic – dead letter queue](https://www.elastic.co/docs/reference/logstash/dead-letter-queues)
 - [Elastic – dokumentace mapování](https://www.elastic.co/docs/manage-data/data-store/mapping)
 - [Elastic – Elasticsearch 9.6.0 v registru](https://www.docker.elastic.co/r/elasticsearch/elasticsearch:9.6.0)
 - [Elastic – Kibana 9.6.0 v registru](https://www.docker.elastic.co/r/kibana/kibana:9.6.0)
 - [Elastic – kompatibilita verzí](https://www.elastic.co/docs/deploy-manage/deploy/self-managed/installing-elasticsearch)
 - [Elastic – Logstash 9.6.0](https://www.elastic.co/downloads/logstash)
+- [Elastic – Logstash CSV filtr](https://www.elastic.co/docs/reference/logstash/plugins/plugins-filters-csv)
+- [Elastic – Logstash souborový vstup](https://www.elastic.co/docs/reference/logstash/plugins/plugins-inputs-file)
+- [Elastic – oprávnění](https://www.elastic.co/docs/reference/elasticsearch/security-privileges)
+- [Elastic – simulace indexové šablony](https://www.elastic.co/docs/api/elasticsearch/operation/operation-indices-simulate-index-template)
 - [Elastic – výstupní plugin Logstashe](https://www.elastic.co/docs/reference/logstash/plugins/plugins-outputs-elasticsearch)
 - [IPython](https://ipython.org/)
 - [Jupyter – nbconvert](https://nbconvert.readthedocs.io/)
@@ -118,5 +160,6 @@ V infrastrukturní etapě jsem Codex využila k ověření dostupnosti image tag
 - [NumPy](https://numpy.org/)
 - [Open-Meteo – Historical Weather API](https://open-meteo.com/en/docs/historical-weather-api)
 - [pandas](https://pandas.pydata.org/)
+- [Python – oficiální obraz](https://hub.docker.com/_/python)
 - [Python – zoneinfo](https://docs.python.org/3/library/zoneinfo.html)
 - [Rancher Desktop – rdctl](https://docs.rancherdesktop.io/references/rdctl-command-reference/)

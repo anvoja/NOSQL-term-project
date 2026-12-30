@@ -1,0 +1,166 @@
+{
+  "cat": {
+    "shards": "index                                                                  shard prirep state        docs   store dataset ip          node\n.apm-agent-configuration                                               0     p      STARTED         0    249b    249b 192.168.0.3 energy-node\n.apm-custom-link                                                       0     p      STARTED         0    249b    249b 192.168.0.3 energy-node\n.kibana-threat-intel-sources                                           0     p      STARTED         7   9.3kb   9.3kb 192.168.0.3 energy-node\n.kibana-threat-intel-sources                                           0     r      UNASSIGNED                                    \n.ds-ilm-history-7-2026.12.29-000001                                    0     p      STARTED        48  27.1kb  27.1kb 192.168.0.3 energy-node\n.internal.alerts-observability.threshold.alerts-default-000001         0     p      STARTED         0    249b    249b 192.168.0.3 energy-node\n.kibana-siem-rule-migrations-prebuiltrules                             0     p      STARTED         0    249b    249b 192.168.0.3 energy-node\n.entity_analytics.watchlists.default                                   0     p      STARTED         0    249b    249b 192.168.0.3 energy-node\n.ds-.slo-observability.health-v3.6-2026.12.29-000001                   0     p      STARTED         0    249b    249b 192.168.0.3 energy-node\n.internal.alerts-default.alerts-default-000001                         0     p      STARTED         0    249b    249b 192.168.0.3 energy-node\n.kibana_usage_counters_9.6.0_001                                       0     p      STARTED        11   136kb   136kb 192.168.0.3 energy-node\n.internal.alerts-observability.uptime.alerts-default-000001            0     p      STARTED         0    249b    249b 192.168.0.3 energy-node\n.internal.alerts-dataset.quality.alerts-default-000001                 0     p      STARTED         0    249b    249b 192.168.0.3 energy-node\nenergy-generation                                                      0     p      STARTED     17544   6.1mb   6.1mb 192.168.0.3 energy-node\n.secrets-inference                                                     0     p      STARTED         3   4.7kb   4.7kb 192.168.0.3 energy-node\n.chat-agents-000001                                                    0     p      STARTED         5    15kb    15kb 192.168.0.3 energy-node\n.internal.alerts-security.alerts-default-000001                        0     p      STARTED         0    249b    249b 192.168.0.3 energy-node\n.internal.alerts-ml.anomaly-detection.alerts-default-000001            0     p      STARTED         0    249b    249b 192.168.0.3 energy-node\nenergy-weather                                                         0     p      STARTED    105264  15.8mb  15.8mb 192.168.0.3 energy-node\n.workflows-step-executions                                             0     p      STARTED         0    249b    249b 192.168.0.3 energy-node\n.internal.alerts-security.attack.discovery.alerts-default-000001       0     p      STARTED         0    249b    249b 192.168.0.3 energy-node\n.security-7                                                            0     p      STARTED       381   1.1mb   1.1mb 192.168.0.3 energy-node\n.internal.alerts-observability.apm.alerts-default-000001               0     p      STARTED         0    249b    249b 192.168.0.3 energy-node\n.cases                                                                 0     p      STARTED         0    249b    249b 192.168.0.3 energy-node\n.kibana_locks-000001                                                   0     p      STARTED         0  48.7kb  48.7kb 192.168.0.3 energy-node\n.kibana_task_manager_9.6.0_001                                         0     p      STARTED        71 173.1kb 173.1kb 192.168.0.3 energy-node\n.kibana_alerting_cases_9.6.0_001                                       0     p      STARTED         1   9.1kb   9.1kb 192.168.0.3 energy-node\n.internal.adhoc.alerts-security.attack.discovery.alerts-default-000001 0     p      STARTED         0    249b    249b 192.168.0.3 energy-node\n.slo-observability.sli-v3.6                                            0     p      STARTED         0    249b    249b 192.168.0.3 energy-node\n.kibana-threat-reports                                                 0     p      STARTED         0    249b    249b 192.168.0.3 energy-node\n.kibana-threat-reports                                                 0     r      UNASSIGNED                                    \n.internal.alerts-observability.slo.alerts-default-000001               0     p      STARTED         0    249b    249b 192.168.0.3 energy-node\n.threat-intel-indicators                                               0     p      STARTED         0    249b    249b 192.168.0.3 energy-node\n.threat-intel-indicators                                               0     r      UNASSIGNED                                    \n.kibana_ingest_9.6.0_001                                               0     p      STARTED         0    249b    249b 192.168.0.3 energy-node\nenergy-weather-daily                                                   0     p      STARTED      4386 255.9kb 255.9kb 192.168.0.3 energy-node\n.ds-.edr-workflow-insights-default-2026.12.29-000001                   0     p      STARTED         0    249b    249b 192.168.0.3 energy-node\n.internal.alerts-observability.logs.alerts-default-000001              0     p      STARTED         0    249b    249b 192.168.0.3 energy-node\nenergy-consumption                                                     0     p      STARTED     17544   3.2mb   3.2mb 192.168.0.3 energy-node\n.ds-.kibana_change_history-2026.12.29-000001                           0     p      STARTED         0    249b    249b 192.168.0.3 energy-node\n.ds-.kibana-event-log-ds-2026.12.29-000001                             0     p      STARTED       282 126.7kb 126.7kb 192.168.0.3 energy-node\n.kibana_streams-000001                                                 0     p      STARTED         2   7.8kb   7.8kb 192.168.0.3 energy-node\n.internal.alerts-ml.anomaly-detection-health.alerts-default-000001     0     p      STARTED         0    249b    249b 192.168.0.3 energy-node\n.slo-observability.summary-v3.6                                        0     p      STARTED         0    249b    249b 192.168.0.3 energy-node\n.cases-attachments                                                     0     p      STARTED         0    249b    249b 192.168.0.3 energy-node\n.workflows-executions                                                  0     p      STARTED         0    249b    249b 192.168.0.3 energy-node\n.internal.alerts-transform.health.alerts-default-000001                0     p      STARTED         0    249b    249b 192.168.0.3 energy-node\n.ds-.workflows-events-2026.12.29-000001                                0     p      STARTED         0    249b    249b 192.168.0.3 energy-node\n.ds-.rule-events-2026.12.29-000001                                     0     p      STARTED         0    249b    249b 192.168.0.3 energy-node\n.kibana-siem-rule-migrations-integrations                              0     p      STARTED         0    249b    249b 192.168.0.3 energy-node\n.cases-activity                                                        0     p      STARTED         0    249b    249b 192.168.0.3 energy-node\n.kibana_security_session_1                                             0     p      STARTED         0    249b    249b 192.168.0.3 energy-node\n.kibana_security_solution_9.6.0_001                                    0     p      STARTED      2198     6mb     6mb 192.168.0.3 energy-node\n.inference                                                             0     p      STARTED         3   8.7kb   8.7kb 192.168.0.3 energy-node\n.ds-.logs-elasticsearch.deprecation-default-2026.12.29-000001          0     p      STARTED         8  37.4kb  37.4kb 192.168.0.3 energy-node\n.kibana_9.6.0_001                                                      0     p      STARTED         7  20.7kb  20.7kb 192.168.0.3 energy-node\n.kibana_analytics_9.6.0_001                                            0     p      STARTED         5   1.7mb   1.7mb 192.168.0.3 energy-node\nenergy-hourly                                                          0     p      STARTED     17544  11.4mb  11.4mb 192.168.0.3 energy-node\n.internal.alerts-stack.alerts-default-000001                           0     p      STARTED         0    249b    249b 192.168.0.3 energy-node\n.slo-observability.summary-v3.6.temp                                   0     p      STARTED         0    249b    249b 192.168.0.3 energy-node\n.internal.alerts-observability.metrics.alerts-default-000001           0     p      STARTED         0    249b    249b 192.168.0.3 energy-node\n.slo-observability.composite-summary-v1                                0     p      STARTED         0    249b    249b 192.168.0.3 energy-node\n.ds-.alert-actions-2026.12.29-000001                                   0     p      STARTED         0    249b    249b 192.168.0.3 energy-node\n.apm-source-map                                                        0     p      STARTED         0    249b    249b 192.168.0.3 energy-node\n",
+    "allocation": "shards shards.undesired write_load.forecast disk.indices.forecast disk.indices disk.used disk.avail disk.total disk.percent host        ip          node        node.role\n    61                0                 0.0                46.4mb       46.5mb    90.2gb    916.6gb   1006.8gb            8 192.168.0.3 192.168.0.3 energy-node cdfhilmrstw\n     3                                                                                                                                              UNASSIGNED  \n",
+    "indices": "health status index                                           uuid                   pri rep docs.count docs.deleted store.size pri.store.size dataset.size\ngreen  open   .ds-.kibana_change_history-2026.12.29-000001    2KkFQ7wMS7OWKevoklPjYQ   1   0          0            0       249b           249b         249b\ngreen  open   energy-consumption                              YpcmkZe3TzKjXVMld5CTgQ   1   0      17544            2      3.2mb          3.2mb        3.2mb\ngreen  open   energy-hourly                                   GKFOYJ4HTmajWe-47tzx9w   1   0      17544            0     11.4mb         11.4mb       11.4mb\ngreen  open   .internal.alerts-security.alerts-default-000001 CjI8FOdRRdGBptwEjsNIiw   1   0          0            0       249b           249b         249b\nyellow open   .threat-intel-indicators                        EiE-JIb5Q6Kyvqbzu5FTZA   1   1          0            0       249b           249b         249b\ngreen  open   .ds-.workflows-events-2026.12.29-000001         UBfOuft9S8q2nYbBAGsqQg   1   0          0            0       249b           249b         249b\ngreen  open   energy-generation                               Mnz_Dc-VS8yqlsQ5zD8k7Q   1   0      17544            0      6.1mb          6.1mb        6.1mb\ngreen  open   energy-weather                                  KHTFaFykQSON9cGRa53PEQ   1   0     105264            0     15.8mb         15.8mb       15.8mb\ngreen  open   energy-weather-daily                            5rVwt3XaQHWVTtDW-XdLCw   1   0       4386            0    255.9kb        255.9kb      255.9kb\n"
+  },
+  "kibana": {
+    "elasticsearch": "available",
+    "overall": "available"
+  },
+  "conflict": {
+    "exit": 1,
+    "output": "{\"result\": \"/verification/import-check.json\", \"status\": \"failed\", \"error\": \"energy-consumption/DE|2022-12-31T23:00:00Z: conflicting content in grid_load_mwh\"}"
+  },
+  "versions": {
+    "logstash": "9.6.0",
+    "elasticsearch": "9.6.0",
+    "kibana": "9.6.0"
+  },
+  "authorization": {
+    "privileges": {
+      "username": "energy_logstash",
+      "has_all_requested": false,
+      "cluster": {
+        "manage_index_templates": false,
+        "monitor": true,
+        "manage_security": false
+      },
+      "index": {
+        "energy-consumption": {
+          "auto_configure": false,
+          "create_doc": true,
+          "delete": false,
+          "manage": false,
+          "read": false,
+          "write": false
+        },
+        "energy-forbidden-probe": {
+          "create_doc": false
+        },
+        "energy-generation": {
+          "auto_configure": false,
+          "create_doc": true,
+          "delete": false,
+          "manage": false,
+          "read": false,
+          "write": false
+        },
+        "energy-hourly": {
+          "auto_configure": false,
+          "create_doc": true,
+          "delete": false,
+          "manage": false,
+          "read": false,
+          "write": false
+        },
+        "energy-weather": {
+          "auto_configure": false,
+          "create_doc": true,
+          "delete": false,
+          "manage": false,
+          "read": false,
+          "write": false
+        },
+        "energy-weather-daily": {
+          "auto_configure": false,
+          "create_doc": true,
+          "delete": false,
+          "manage": false,
+          "read": false,
+          "write": false
+        }
+      },
+      "application": {}
+    },
+    "administrator": 200,
+    "writer": 200,
+    "denied_document_read": 403,
+    "denied_document_update": 403,
+    "denied_template_removal": 403,
+    "denied_other_index_creation": 403,
+    "anonymous": 401,
+    "create_existing": 409
+  },
+  "pipeline_documents_after_recreation": {
+    "weather-2024": [
+      {
+        "non_retryable_failures": 52704
+      },
+      {
+        "non_retryable_failures": 2196
+      }
+    ],
+    "energy-hourly": [
+      {
+        "non_retryable_failures": 17544
+      }
+    ],
+    "weather-2023": [
+      {
+        "non_retryable_failures": 2190
+      },
+      {
+        "non_retryable_failures": 52560
+      }
+    ],
+    "consumption-2024": [
+      {
+        "non_retryable_failures": 8784
+      }
+    ],
+    "consumption-2023": [
+      {
+        "non_retryable_failures": 8760
+      }
+    ],
+    "generation-2024": [
+      {
+        "non_retryable_failures": 8784
+      }
+    ],
+    "generation-2023": [
+      {
+        "non_retryable_failures": 8760
+      }
+    ]
+  },
+  "application": {
+    "cluster_name": "energy-local",
+    "status": "green",
+    "timed_out": false,
+    "number_of_nodes": 1,
+    "number_of_data_nodes": 1,
+    "active_primary_shards": 5,
+    "active_shards": 5,
+    "relocating_shards": 0,
+    "initializing_shards": 0,
+    "unassigned_shards": 0,
+    "unassigned_primary_shards": 0,
+    "delayed_unassigned_shards": 0,
+    "number_of_pending_tasks": 0,
+    "number_of_in_flight_fetch": 0,
+    "task_max_waiting_in_queue_millis": 0,
+    "active_shards_percent_as_number": 100.0
+  },
+  "restored": "passed",
+  "project": "energy-import-2912b",
+  "cluster": {
+    "cluster_name": "energy-local",
+    "status": "yellow",
+    "timed_out": false,
+    "number_of_nodes": 1,
+    "number_of_data_nodes": 1,
+    "active_primary_shards": 61,
+    "active_shards": 61,
+    "relocating_shards": 0,
+    "initializing_shards": 0,
+    "unassigned_shards": 3,
+    "unassigned_primary_shards": 0,
+    "delayed_unassigned_shards": 0,
+    "number_of_pending_tasks": 0,
+    "number_of_in_flight_fetch": 0,
+    "task_max_waiting_in_queue_millis": 0,
+    "active_shards_percent_as_number": 95.3125
+  }
+}

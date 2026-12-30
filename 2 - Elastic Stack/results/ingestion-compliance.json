@@ -1,0 +1,176 @@
+{
+  "project": "energy-compliance-2912b",
+  "date": "2026-12-29",
+  "tooling": {
+    "compose": "5.7.0",
+    "docker": "29.9.2"
+  },
+  "scenarios": {
+    "clean": {
+      "writes": {
+        "attempted": 162282,
+        "created": 162282,
+        "skipped": 0,
+        "create_conflicts": 0,
+        "content_conflicts": 0,
+        "retried": 0
+      },
+      "verification_seconds": 28.18,
+      "planning_seconds": 6.62,
+      "containers": [
+        "/energy-compliance-2912b-elasticsearch-1 2cadb065618b1ef2f6c17d31f3713b80472308391c42e65a2780b8c93df35fdc false 0",
+        "/energy-compliance-2912b-kibana-1 df57e6da183ec9f50ed800f5f1ba46594f2649ad28fd17a6bee1fe24d0db900f false 0",
+        "/energy-compliance-2912b-logstash-1 367ffb2dc023022dc03c998021711c0de52db6fa5f67b140a87360e50ffa3907 false 0",
+        "/energy-compliance-2912b-plan-1 5cbbae2ef2ae1bacb2494bbccb07e4b79e9eb6afa33fef6166afd200e926d33e false 0",
+        "/energy-compliance-2912b-preprocess-1 f474e80b1466c9cfef784b76f01cfe4fe5c87b6824b29db6cf925575cb40ebc7 false 0",
+        "/energy-compliance-2912b-setup-1 f02482ff78f3a0fd80f41d604762a0bd910950dc7db45e0c9253e428925de7d7 false 0",
+        "/energy-compliance-2912b-verify-1 bc969406d3537bdb429bc66837bc57a75659a310576818212246712be3ca2e5f false 0"
+      ],
+      "documents": 162282,
+      "ready_seconds": 112.56
+    },
+    "complete_start": {
+      "writes": {
+        "attempted": 0,
+        "created": 0,
+        "skipped": 162282,
+        "create_conflicts": 0,
+        "content_conflicts": 0,
+        "retried": 0
+      },
+      "verification_seconds": 7.09,
+      "planning_seconds": 9.18,
+      "containers": [
+        "/energy-compliance-2912b-elasticsearch-1 2cadb065618b1ef2f6c17d31f3713b80472308391c42e65a2780b8c93df35fdc false 0",
+        "/energy-compliance-2912b-kibana-1 df57e6da183ec9f50ed800f5f1ba46594f2649ad28fd17a6bee1fe24d0db900f false 0",
+        "/energy-compliance-2912b-logstash-1 367ffb2dc023022dc03c998021711c0de52db6fa5f67b140a87360e50ffa3907 false 0",
+        "/energy-compliance-2912b-plan-1 5cbbae2ef2ae1bacb2494bbccb07e4b79e9eb6afa33fef6166afd200e926d33e false 0",
+        "/energy-compliance-2912b-preprocess-1 f474e80b1466c9cfef784b76f01cfe4fe5c87b6824b29db6cf925575cb40ebc7 false 0",
+        "/energy-compliance-2912b-setup-1 f02482ff78f3a0fd80f41d604762a0bd910950dc7db45e0c9253e428925de7d7 false 0",
+        "/energy-compliance-2912b-verify-1 bc969406d3537bdb429bc66837bc57a75659a310576818212246712be3ca2e5f false 0"
+      ],
+      "documents": 162282,
+      "ready_seconds": 68.4
+    },
+    "complete_running": {
+      "writes": {
+        "attempted": 0,
+        "created": 0,
+        "skipped": 162282,
+        "create_conflicts": 0,
+        "content_conflicts": 0,
+        "retried": 0
+      },
+      "verification_seconds": 6.6,
+      "planning_seconds": 6.34,
+      "containers": [
+        "/energy-compliance-2912b-elasticsearch-1 2cadb065618b1ef2f6c17d31f3713b80472308391c42e65a2780b8c93df35fdc false 0",
+        "/energy-compliance-2912b-kibana-1 df57e6da183ec9f50ed800f5f1ba46594f2649ad28fd17a6bee1fe24d0db900f false 0",
+        "/energy-compliance-2912b-logstash-1 367ffb2dc023022dc03c998021711c0de52db6fa5f67b140a87360e50ffa3907 false 0",
+        "/energy-compliance-2912b-plan-1 5cbbae2ef2ae1bacb2494bbccb07e4b79e9eb6afa33fef6166afd200e926d33e false 0",
+        "/energy-compliance-2912b-preprocess-1 f474e80b1466c9cfef784b76f01cfe4fe5c87b6824b29db6cf925575cb40ebc7 false 0",
+        "/energy-compliance-2912b-setup-1 f02482ff78f3a0fd80f41d604762a0bd910950dc7db45e0c9253e428925de7d7 false 0",
+        "/energy-compliance-2912b-verify-1 bc969406d3537bdb429bc66837bc57a75659a310576818212246712be3ca2e5f false 0"
+      ],
+      "documents": 162282,
+      "ready_seconds": 24.37
+    },
+    "recreated": {
+      "writes": {
+        "attempted": 0,
+        "created": 0,
+        "skipped": 162282,
+        "create_conflicts": 0,
+        "content_conflicts": 0,
+        "retried": 0
+      },
+      "verification_seconds": 7.56,
+      "planning_seconds": 9.66,
+      "containers": [
+        "/energy-compliance-2912b-elasticsearch-1 c459b0ed5867d33fbcde7ceb342c8f442e5a83295368065613d3cb4831a8c6cb false 0",
+        "/energy-compliance-2912b-kibana-1 562099289dcd0840cff36353684c3d43edb168c50e86d2585859e4ae6ccb3b76 false 0",
+        "/energy-compliance-2912b-logstash-1 01b263e8f802f12784412ab42a923ee620ae4b3180f2fee6889887782c776dc2 false 0",
+        "/energy-compliance-2912b-plan-1 e6c329339be9d1bbd6f0a6351ae65160577b9d2317778edf7b8329dd7c7f167b false 0",
+        "/energy-compliance-2912b-preprocess-1 ba30cd95a924539e27fb2e50294a60399f5303f4ef6a2df47377926a46d35832 false 0",
+        "/energy-compliance-2912b-setup-1 aaec8130048d2ba6da5d8cf6a61ec6e3960a9e3ec9921d119e50300c85507d33 false 0",
+        "/energy-compliance-2912b-verify-1 6bfd9a3116c08e435d67ad030f8a565caac099db624081fa86173c3b9df507b3 false 0"
+      ],
+      "documents": 162282,
+      "ready_seconds": 119.99
+    },
+    "conflicting_content": {
+      "writes": {
+        "attempted": 0,
+        "created": 0,
+        "create_conflicts": 0,
+        "skipped": 162281,
+        "content_conflicts": 1
+      },
+      "error": "energy-consumption/DE|2022-12-31T23:00:00Z: conflicting content in grid_load_mwh",
+      "compose_exit": 1
+    },
+    "restored": {
+      "writes": {
+        "attempted": 0,
+        "created": 0,
+        "skipped": 162282,
+        "create_conflicts": 0,
+        "content_conflicts": 0,
+        "retried": 0
+      },
+      "verification_seconds": 6.62,
+      "planning_seconds": 5.92,
+      "containers": [
+        "/energy-compliance-2912b-elasticsearch-1 c459b0ed5867d33fbcde7ceb342c8f442e5a83295368065613d3cb4831a8c6cb false 0",
+        "/energy-compliance-2912b-kibana-1 562099289dcd0840cff36353684c3d43edb168c50e86d2585859e4ae6ccb3b76 false 0",
+        "/energy-compliance-2912b-logstash-1 01b263e8f802f12784412ab42a923ee620ae4b3180f2fee6889887782c776dc2 false 0",
+        "/energy-compliance-2912b-plan-1 e6c329339be9d1bbd6f0a6351ae65160577b9d2317778edf7b8329dd7c7f167b false 0",
+        "/energy-compliance-2912b-preprocess-1 ba30cd95a924539e27fb2e50294a60399f5303f4ef6a2df47377926a46d35832 false 0",
+        "/energy-compliance-2912b-setup-1 aaec8130048d2ba6da5d8cf6a61ec6e3960a9e3ec9921d119e50300c85507d33 false 0",
+        "/energy-compliance-2912b-verify-1 6bfd9a3116c08e435d67ad030f8a565caac099db624081fa86173c3b9df507b3 false 0"
+      ],
+      "documents": 162282,
+      "ready_seconds": 23.19
+    },
+    "recovery": {
+      "project": "energy-compliance-recovery-2912c",
+      "interrupted_exit": 137,
+      "interrupted_oom": false,
+      "documents_before_recovery": 11750,
+      "per_index_before_recovery": {
+        "energy-weather": 2875,
+        "energy-hourly": 1375,
+        "energy-weather-daily": 0,
+        "energy-generation": 3500,
+        "energy-consumption": 4000
+      },
+      "writes": {
+        "attempted": 150532,
+        "created": 150532,
+        "skipped": 11750,
+        "create_conflicts": 0,
+        "content_conflicts": 0,
+        "retried": 0
+      },
+      "documents": 162282,
+      "planning_seconds": 6.75,
+      "verification_seconds": 25.63,
+      "ready_seconds": 80.55,
+      "retained_existing_volumes": true,
+      "absolute_host_csv_override_validated": true,
+      "containers": [
+        "/energy-compliance-recovery-2912c-elasticsearch-1 false 0",
+        "/energy-compliance-recovery-2912c-kibana-1 false 0",
+        "/energy-compliance-recovery-2912c-logstash-1 false 0",
+        "/energy-compliance-recovery-2912c-plan-1 false 0",
+        "/energy-compliance-recovery-2912c-preprocess-1 false 0",
+        "/energy-compliance-recovery-2912c-setup-1 false 0",
+        "/energy-compliance-recovery-2912c-verify-1 false 0"
+      ]
+    }
+  },
+  "mongo_healthy_before": 26,
+  "retained_volumes": true,
+  "recreated_container_ids": true,
+  "mongo_healthy_after": 26
+}
